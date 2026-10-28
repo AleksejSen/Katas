@@ -1,0 +1,68 @@
+# Kata: Docker Compose - Brief code, verbose comments
+#
+# RUN (from this directory):
+#   docker compose up -d --build        # build images, create network/volume, start
+#   curl localhost:8000                 # run it a few times
+#   docker compose ps                   # status + health
+#   docker compose logs -f web          # follow one service's logs
+#   docker compose exec redis redis-cli get hits
+#   docker compose down                 # stop + remove containers and network
+#   docker compose down -v              # ...and the named volume (data gone)
+#
+# Compose describes a multi-container app in one file: services (containers),
+# networks and volumes. All services share a default network where each
+# service name is a DNS hostname - that's how `web` reaches `redis`.
+#
+# Key concepts:
+# - services: build (local Dockerfile) vs image (from a registry)
+# - ports: publish to the host; container-to-container needs no ports
+# - environment / env_file: configuration (.env is read automatically for ${VARS})
+# - volumes: named volumes for persistent data
+# - depends_on + healthcheck: start web only after redis is healthy
+# - restart policies, scaling (docker compose up --scale web=3)
+
+services:
+  web:
+    build: ./web                      # Build from web/Dockerfile
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"   # ${VAR:-default} from shell or .env
+    environment:
+      REDIS_HOST: redis               # The service name is the hostname
+      GREETING: ${GREETING:-Hello}
+    depends_on:
+      redis:
+        condition: service_healthy    # Wait for redis healthcheck, not just start
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]   # Persist to disk
+    volumes:
+      - redis-data:/data              # Survives `down`, removed by `down -v`
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  redis-data:
+
+# === EXERCISES ===
+# 1. Hit the app 3 times, run `docker compose down` then `up -d`. Is the count
+#    kept? Now try `down -v`.
+# 2. Create a .env file with GREETING=Hej and WEB_PORT=8080; `up -d` again.
+#    Check the effective config with `docker compose config`.
+# 3. Remove the ports mapping from web and scale it: `up -d --scale web=3`.
+#    From inside redis's network, curl web repeatedly and watch the hostname
+#    change: docker compose run --rm --entrypoint sh redis -c 'for i in 1 2 3; do wget -qO- web:8000; done'
+# 4. Stop redis (`docker compose stop redis`) and curl the app. What happens?
+#    `docker compose ps` still shows web as healthy - why? Make /health in
+#    web/app.py check Redis too, rebuild, and repeat.
+# 5. Add a `compose.override.yaml` that bind-mounts ./web/app.py into the web
+#    container for live development (it's merged automatically).

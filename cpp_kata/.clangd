@@ -1,0 +1,5 @@
+CompileFlags:
+  # Use the exact flags from the CMake build (run `make build` once)
+  CompilationDatabase: katas/build
+  # Fallback/consistency: the project is C++23
+  Add: [-std=c++23]

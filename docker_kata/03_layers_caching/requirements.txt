@@ -1,0 +1,2 @@
+# Small, pure-Python dependency so the build is quick
+humanize==4.11.0
