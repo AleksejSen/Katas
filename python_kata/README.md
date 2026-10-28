@@ -40,11 +40,14 @@ comments. Read the file top to bottom, run it, then change things and re-run.
 - **kata_threading.py** - Threads, the GIL, locks, Queue, Event, ThreadPoolExecutor, ProcessPoolExecutor
 - **kata_asyncio.py** - Coroutines, gather, TaskGroup, timeouts, cancellation, async Queue, Semaphore
 - **kata_sockets.py** - TCP server/client, framing, socketserver
+- **kata_http_server.py** - http.server click counter: routing, GET vs POST, Post/Redirect/Get, JSON endpoint, thread-safe state, urllib client
+- **kata_linux_os.py** - Running terminal commands (subprocess, pipes, shell=True vs lists, shlex), env/users, stat/chmod/umask, links, atomic replace, fork/exec/pipe, signals, /proc
 - **kata_arg_parsing.py** - argparse: options, types, subcommands, mutually exclusive groups
 
 ## Running
 
 Requires Python 3.12+ (tested with 3.13). No third-party packages needed.
+`kata_linux_os.py` needs Linux; its file exercises run in a temporary directory that is removed afterwards.
 
 ```bash
 make run NAME=kata_basics       # run one kata
@@ -70,6 +73,9 @@ background thread). To use two terminals like the C++ version:
 python3 katas/kata_sockets.py server    # Terminal 1
 python3 katas/kata_sockets.py client    # Terminal 2 (or: nc localhost 8080)
 ```
+
+`kata_http_server.py` also runs a self-contained demo; `python3 katas/kata_http_server.py server`
+serves the click counter at http://localhost:8080/ for a real browser.
 
 `kata_arg_parsing.py` runs demo command lines when called without arguments;
 pass real arguments to try it yourself, e.g. `python3 katas/kata_arg_parsing.py greet Alice -n 2 --shout`.
