@@ -7,50 +7,55 @@ comments. Read the file top to bottom, run it, then change things and re-run.
 
 ## Kata List
 
-### 1. Basics (start here, in this order)
-- **kata_basics.py** - Variables, built-in types, operators, truthiness, if/for/while, for-else, f-string printing
-- **kata_strings.py** - Slicing, string methods, format spec, bytes vs str, textwrap, regular expressions
-- **kata_collections.py** - list, tuple, dict, set, deque, Counter, defaultdict, heapq, bisect, copying and aliasing
-- **kata_functions.py** - Parameters, defaults, `*args`/`**kwargs`, positional/keyword-only, mutable default pitfall, scope
-- **kata_classes.py** - Classes, properties, classmethod/staticmethod, inheritance, `super()`, ABCs, MRO, composition
-- **kata_exceptions.py** - try/except/else/finally, custom exceptions, chaining, `add_note`, ExceptionGroup and `except*`
-- **kata_modules_packages.py** - Imports, `__name__ == "__main__"`, packages, `__init__.py`, `__all__`, `sys.path`, `python -m`
-- **kata_venv_packaging.py** - Virtual environments, pip, activation, `pyproject.toml`, requirements, project layout
-- **kata_file_io.py** - pathlib, `open()` modes, line iteration, directories, shutil, JSON and CSV
+Numbered in learning order: work through them from 01 upwards.
 
-### 2. Language Features
-- **kata_comprehensions.py** - List/set/dict comprehensions, walrus `:=`, unpacking, zip/enumerate
-- **kata_lambdas_closures.py** - Lambdas, closures, late binding, `nonlocal`, partial, key functions
-- **kata_generators_iterators.py** - Iterator protocol, generators, `yield from`, pipelines, `send()`
-- **kata_decorators.py** - Function/class decorators, `functools.wraps`, decorators with arguments, `cache`
-- **kata_dunder_methods.py** - Operator overloading, `__eq__`/`__hash__`, container protocol, `__slots__`, `__call__`
-- **kata_dataclasses.py** - `@dataclass` (frozen, order, slots, kw_only), Enum/StrEnum/IntFlag, NamedTuple, TypedDict
-- **kata_type_hints.py** - Annotations, PEP 695 generics, Protocols (≈ C++ concepts), Literal, overload, TypeGuard
-- **kata_context_managers.py** - `with` as RAII, `__enter__`/`__exit__`, `@contextmanager`, ExitStack
-- **kata_pattern_matching.py** - `match`/`case`: literal, sequence, mapping and class patterns, guards
-- **kata_itertools_functools.py** - Lazy iterator tools, groupby, combinatorics, reduce, singledispatch, cached_property
-- **kata_bit_operations.py** - Bitwise operators, bit tricks, fixed-width masks, endianness, `struct`
+### Basics
+- **kata_01_basics.py** - Variables, types, operators, truthiness, if/for/while, f-strings
+- **kata_02_strings.py** - Slicing, string methods, format spec, bytes vs str, regex
+- **kata_03_collections.py** - list, tuple, dict, set, deque, Counter, defaultdict, aliasing vs copying
+- **kata_04_functions.py** - Defaults, keyword args, `*args`/`**kwargs`, mutable default pitfall, scope
+- **kata_05_comprehensions.py** - List/set/dict comprehensions, generator expressions, unpacking, zip/enumerate
+- **kata_06_lambdas_closures.py** - Lambdas, `key=`, closures, `nonlocal`, late binding
+- **kata_07_exceptions.py** - try/except/else/finally, custom exceptions, `raise ... from`
+- **kata_08_file_io.py** - pathlib, `open()` modes, directories, JSON and CSV
 
-### 3. Design Patterns
-- **kata_factory.py** - Simple factory, factory method, abstract factory, self-registering classes
-- **kata_observer.py** - Classic observer with weak references, callback events, event bus
-- **kata_visitor.py** - Double dispatch, getattr dispatch, singledispatchmethod, `match` over a union, `ast.NodeVisitor`
+### Classes and Projects
+- **kata_09_classes.py** - `__init__`, properties, classmethod/staticmethod, inheritance, ABCs
+- **kata_10_dunder_methods.py** - Operators, `__eq__`/`__hash__`, ordering, container protocol, `__call__`
+- **kata_11_dataclasses.py** - `@dataclass` (defaults, frozen, order), Enum, IntFlag
+- **kata_12_modules_packages.py** - Imports, packages, `__name__`, `sys.modules`, `sys.path`, `python -m`
+- **kata_13_venv_packaging.py** - Virtual environments, pip, `pyproject.toml`
 
-### 4. Systems
-- **kata_threading.py** - Threads, the GIL, locks, Queue, Event, ThreadPoolExecutor, ProcessPoolExecutor
-- **kata_asyncio.py** - Coroutines, gather, TaskGroup, timeouts, cancellation, async Queue, Semaphore
-- **kata_sockets.py** - TCP server/client, framing, socketserver
-- **kata_http_server.py** - http.server click counter: routing, GET vs POST, Post/Redirect/Get, JSON endpoint, thread-safe state, urllib client
-- **kata_linux_os.py** - Running terminal commands (subprocess, pipes, shell=True vs lists, shlex), env/users, stat/chmod/umask, links, atomic replace, fork/exec/pipe, signals, /proc
-- **kata_arg_parsing.py** - argparse: options, types, subcommands, mutually exclusive groups
+### Language Features
+- **kata_14_generators_iterators.py** - Iterator protocol, generators, `yield from`, lazy pipelines
+- **kata_15_decorators.py** - Decorators, `functools.wraps`, decorators with arguments, stacking, `cache`
+- **kata_16_context_managers.py** - `with`, `__enter__`/`__exit__`, `@contextmanager`, `suppress`
+- **kata_17_pattern_matching.py** - `match`/`case`: literal, sequence, mapping and class patterns, guards
+- **kata_18_type_hints.py** - Annotations, generics, Protocols, Literal
+- **kata_19_itertools_functools.py** - itertools building blocks, groupby, combinatorics, reduce, partial
+- **kata_20_bit_operations.py** - Bitwise operators, single-bit tricks, masks, endianness, `struct`
+
+### Design Patterns
+- **kata_21_factory.py** - Simple factory, decorator registry, factory method, alternative constructors
+- **kata_22_observer.py** - Callback events, unsubscribe, event bus
+- **kata_23_visitor.py** - getattr dispatch, `match`-based visitor, `ast.NodeVisitor`
+
+### Systems
+- **kata_24_arg_parsing.py** - argparse: positionals, options, types, flags, subcommands
+- **kata_25_linux_os.py** - subprocess, shell vs list, env, permissions, links, atomic replace, fork, signals
+- **kata_26_threading.py** - Threads, the GIL, locks, Queue, ThreadPoolExecutor, ProcessPoolExecutor
+- **kata_27_asyncio.py** - Coroutines, gather, TaskGroup, timeouts, async Queue, `to_thread`
+- **kata_28_sockets.py** - TCP echo server/client, line framing
+- **kata_29_http_server.py** - http.server click counter: routing, GET vs POST, redirect, lock, urllib client
+- **kata_30_gui_tkinter.py** - tkinter controls tour: Entry, Button, Checkbutton, Radiobutton, Combobox, Scale, Spinbox, Listbox, Text, messagebox
 
 ## Running
 
 Requires Python 3.12+ (tested with 3.13). No third-party packages needed.
-`kata_linux_os.py` needs Linux; its file exercises run in a temporary directory that is removed afterwards.
+`kata_25_linux_os.py` needs Linux; its file exercises run in a temporary directory that is removed afterwards.
 
 ```bash
-make run NAME=kata_basics       # run one kata
+make run NAME=kata_01_basics    # run one kata
 make list                       # list available katas
 make check                      # run every kata, report ok/FAIL
 make typecheck                  # optional: needs mypy (pip install mypy in a venv)
@@ -60,36 +65,40 @@ make clean                      # remove __pycache__ / .mypy_cache
 Or directly:
 
 ```bash
-python3 katas/kata_basics.py
-python3 -i katas/kata_basics.py   # run, then stay in a REPL to experiment
+python3 katas/kata_01_basics.py
+python3 -i katas/kata_01_basics.py   # run, then stay in a REPL to experiment
 ```
 
-## Socket and CLI Katas
+## Socket, CLI and GUI Katas
 
-`kata_sockets.py` is self-contained by default (it starts its own server in a
+`kata_28_sockets.py` is self-contained by default (it starts its own server in a
 background thread). To use two terminals like the C++ version:
 
 ```bash
-python3 katas/kata_sockets.py server    # Terminal 1
-python3 katas/kata_sockets.py client    # Terminal 2 (or: nc localhost 8080)
+python3 katas/kata_28_sockets.py server    # Terminal 1
+python3 katas/kata_28_sockets.py client    # Terminal 2 (or: nc localhost 8080)
 ```
 
-`kata_http_server.py` also runs a self-contained demo; `python3 katas/kata_http_server.py server`
+`kata_29_http_server.py` also runs a self-contained demo; `python3 katas/kata_29_http_server.py server`
 serves the click counter at http://localhost:8080/ for a real browser.
 
-`kata_arg_parsing.py` runs demo command lines when called without arguments;
-pass real arguments to try it yourself, e.g. `python3 katas/kata_arg_parsing.py greet Alice -n 2 --shout`.
+`kata_30_gui_tkinter.py` opens a window, drives it from code, prints what happened and
+closes it after a moment. To use it yourself:
+`python3 katas/kata_30_gui_tkinter.py gui`. Needs Tk: `sudo apt install python3-tk` if `import tkinter` fails.
+
+`kata_24_arg_parsing.py` runs demo command lines when called without arguments;
+pass real arguments to try it yourself, e.g. `python3 katas/kata_24_arg_parsing.py greet Alice -n 2 --shout`.
 
 ## C++ → Python Map
 
 | C++ kata | Python counterpart |
 |---|---|
-| lambdas | kata_lambdas_closures |
-| templates, concepts, sfinae | kata_type_hints (generics, Protocols) |
-| move semantics, pointers/smart pointers | kata_collections (aliasing/copying), kata_observer (weakref) |
-| raii | kata_context_managers |
-| containers, stl_algorithms, ranges | kata_collections, kata_itertools_functools, kata_generators_iterators |
-| string_operations, filesystem | kata_strings, kata_file_io |
-| crtp | kata_classes (MRO, mixins), kata_factory (`__init_subclass__`) |
+| lambdas | kata_06_lambdas_closures |
+| templates, concepts, sfinae | kata_18_type_hints (generics, Protocols) |
+| move semantics, pointers/smart pointers | kata_03_collections (aliasing/copying) |
+| raii | kata_16_context_managers |
+| containers, stl_algorithms, ranges | kata_03_collections, kata_19_itertools_functools, kata_14_generators_iterators |
+| string_operations, filesystem | kata_02_strings, kata_08_file_io |
+| crtp | kata_09_classes, kata_21_factory |
 | visitor, factory, observer | same names |
-| threading, sockets, arg_parsing, bit_operations | same names (+ kata_asyncio) |
+| threading, sockets, arg_parsing, bit_operations | same names (+ kata_27_asyncio) |

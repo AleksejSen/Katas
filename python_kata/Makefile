@@ -1,7 +1,7 @@
 KATA_DIR := katas
 PYTHON   ?= python3
 
-# Run a specific kata (usage: make run NAME=kata_decorators)
+# Run a specific kata (usage: make run NAME=kata_15_decorators)
 run:
 	@if [ -z "$(NAME)" ]; then \
 		echo "Usage: make run NAME=kata_name"; \
