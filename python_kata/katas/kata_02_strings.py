@@ -10,6 +10,48 @@
 # - Build big strings with "".join(parts), not += in a loop
 # - Raw strings r"..." keep backslashes (use them for regex)
 # - re: search, findall, sub with regular expressions
+#
+# THEORY
+#
+# str is Unicode text
+#   A str is a sequence of Unicode code points, not bytes. len() counts code
+#   points. CPython stores each string with 1, 2 or 4 bytes per character,
+#   depending on its widest character (PEP 393), so s[i] is O(1).
+#
+# Immutability
+#   Strings never change. That makes them hashable (usable as dict keys) and
+#   safe to share, and it is why every method returns a new string. `s +=
+#   piece` in a loop may copy the whole string each time: O(n^2).
+#   "".join(parts) measures the total once and copies once: O(n).
+#
+# Slicing is half-open
+#   s[start:stop] includes start, excludes stop. So s[:i] + s[i:] == s and
+#   len(s[a:b]) == b - a. An index out of range raises IndexError; a slice out
+#   of range just gets shorter. A slice is a new copy.
+#
+# Text vs bytes: the "Unicode sandwich"
+#   Files, sockets and pipes carry bytes. Decode once when data comes in, work
+#   with str inside the program, encode once on the way out. UTF-8 uses 1 byte
+#   for ASCII, 2 for "ï", 3 for "☕". decode(errors="replace") survives broken
+#   input instead of raising UnicodeDecodeError.
+#
+# Literals and escapes
+#   '...' and "..." are the same; triple quotes span lines. Backslash starts an
+#   escape: \n newline, \t tab, \\ a real backslash. r"..." turns escapes off,
+#   which is why regex patterns are raw: "\d" is not a valid str escape
+#   (SyntaxWarning since 3.12) but r"\d" passes the backslash to re.
+#
+# How f-strings format
+#   f"{value:spec}" calls format(value, spec), which calls the type's
+#   __format__. !r uses repr() instead of str(). The spec mini-language is
+#   [[fill]align][sign][width][,][.precision][type], e.g. {x:*>10,.2f}.
+#
+# Regular expressions
+#   re compiles the pattern into a matcher (and caches it). search() finds the
+#   first match anywhere, match() only at the start, fullmatch() the whole
+#   string. ( ) captures a group, (?:...) groups without capturing,
+#   (?P<name>...) names it. * and + are greedy; *? and +? take as little as
+#   possible. Prefer plain str methods when they are enough.
 
 import re
 

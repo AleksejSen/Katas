@@ -9,6 +9,48 @@
 # - [first, *rest] matches lists; {"key": value} matches dicts (extra keys ok)
 # - Point(x=0, y=y) matches a class and its attributes
 # - A bare name CAPTURES; compare against constants with dotted names (Color.RED)
+#
+# THEORY
+#
+# Not a switch statement
+#   Structural pattern matching (PEP 634, Python 3.10) tests the SHAPE of the
+#   subject and destructures it in one step. Patterns look like expressions but
+#   are not evaluated: they are a small language of their own.
+#
+# Pattern kinds
+#       200                literal: compared with == (None, True, False: `is`)
+#       x                  capture: always matches, binds the subject to x
+#       _                  wildcard: always matches, binds nothing
+#       Color.RED          value: a dotted name is compared with ==
+#       [a, b, *rest]      sequence: any Sequence of the right length, but
+#                          never str or bytes
+#       {"k": v, **rest}   mapping: only the listed keys must exist
+#       Point(x=0, y=y)    class: isinstance() check, then attributes
+#       int(x)             built-in class, one positional: matches the value
+#       p1 | p2            or: either pattern (both must bind the same names)
+#       pattern as name    binds what the sub-pattern matched
+#
+# Positional class patterns
+#   Point(0, y) maps positions to attributes through Point.__match_args__,
+#   which @dataclass generates as ("x", "y").
+#
+# Guards
+#   `case pattern if cond:` binds the names first, then checks cond. If cond is
+#   false the next case is tried.
+#
+# The capture pitfall
+#   `case RED:` with a bare name does NOT compare with a constant RED: it
+#   captures anything into a new variable named RED. Python refuses it if more
+#   cases follow ("makes remaining patterns unreachable"). Use a dotted name.
+#
+# No match is not an error
+#   If no case matches, nothing happens and execution continues after the
+#   block. Python does not check that every case is covered (Rust does);
+#   mypy/pyright can, using assert_never.
+#
+# When to use it
+#   Parsing commands, JSON-like data and trees (kata 23). For simple value
+#   dispatch a dict or if/elif is just as clear.
 
 from dataclasses import dataclass
 

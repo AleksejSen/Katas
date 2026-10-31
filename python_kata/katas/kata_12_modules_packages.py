@@ -16,6 +16,50 @@
 # - A module's code runs ONCE; later imports reuse the cached module (sys.modules)
 # - sys.path lists the folders Python searches for imports
 # - importlib.import_module("name") imports by a name in a string
+#
+# THEORY
+#
+# What `import x` does
+#   1. Look in sys.modules: if x was imported before, reuse it. 2. Find: ask
+#   the finders in sys.meta_path to search the folders in sys.path. 3. Load:
+#   create a module object and RUN the file top to bottom inside it. 4. Bind
+#   the name x in the importing module. A module is an object whose __dict__ is
+#   the file's global namespace.
+#
+# from x import y
+#   Still runs all of x, then copies the reference y into your namespace. If x
+#   later rebinds x.y, your y keeps the old object. `import x` + x.y always
+#   sees the current value.
+#
+# sys.path and shadowing
+#   Entries: the script's folder (or the current directory with -m / -c),
+#   PYTHONPATH, the standard library, then site-packages. A local file named
+#   random.py or json.py hides the standard module of the same name.
+#
+# Packages
+#   A folder with __init__.py. That file runs when the package or any of its
+#   submodules is first imported, and it is where a package chooses its public
+#   names (often listed in __all__, which controls `from x import *`). A folder
+#   without __init__.py can still be imported as a namespace package (PEP 420).
+#
+# Relative imports and python -m
+#   `from . import y` is resolved from __package__, so it works only inside a
+#   package. Running a module inside a package as a plain script breaks it; run
+#   it as `python -m package.module` instead.
+#
+# The main guard
+#   The file you run is named "__main__". `if __name__ == "__main__":` lets a
+#   file be both an importable module and a script.
+#
+# Circular imports
+#   If a imports b and b imports a, one sees the other half-initialised and
+#   names are missing (ImportError / AttributeError). Fix by moving shared code
+#   to a third module or importing inside the function that needs it.
+#
+# Bytecode cache
+#   Imported modules are compiled to __pycache__/name.cpython-3XX.pyc and
+#   recompiled only when the source changes. The script you run directly isn't
+#   cached.
 
 import importlib
 import subprocess

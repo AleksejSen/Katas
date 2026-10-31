@@ -16,6 +16,68 @@
 # - os.replace() swaps a file in atomically
 # - fork() copies the process: the child gets 0, the parent the child's PID
 # - Signals: SIGTERM asks a process to stop, SIGKILL forces it
+#
+# THEORY
+#
+# A process
+#   A running program: its own memory, open file descriptors, environment,
+#   current directory and user id. Unix starts programs in two steps: fork()
+#   copies the current process (memory is shared copy-on-write until changed),
+#   then exec() replaces the copy's program with a new one. subprocess does
+#   both for you (or uses posix_spawn).
+#
+# wait, zombies and orphans
+#   A finished child keeps its exit status until the parent collects it with
+#   wait(); until then it is a "zombie" in ps. If the parent dies first, the
+#   child is adopted by init (PID 1), which reaps it.
+#
+# File descriptors and buffering
+#   0 = stdin, 1 = stdout, 2 = stderr. Children inherit them, which is why a
+#   child's output lands in your terminal. capture_output=True replaces them
+#   with pipes. Python's stdout is line-buffered on a terminal but
+#   block-buffered into a pipe or file; fork() copies any unflushed buffer, so
+#   the text would print twice: hence flush() before fork.
+#
+# List vs shell
+#   With a list, Python calls execve() directly: no shell, every element is
+#   exactly one argument, nothing to inject. shell=True passes one string to
+#   /bin/sh -c: you get pipes and globs, and any untrusted text can run
+#   commands unless quoted with shlex.quote.
+#
+# Exit status
+#   0-255, 0 = success. A process killed by signal N shows as returncode -N in
+#   Python (the shell shows 128 + N).
+#
+# Environment
+#   Copied into a child when it starts. Changes inside a child never flow back
+#   to the parent, which is why a script can't change your shell's directory or
+#   variables.
+#
+# Permissions
+#   Three groups (user, group, others) of three bits: r = 4, w = 2, x = 1.
+#   0o755 = rwxr-xr-x. To run a script the kernel needs the x bit plus a "#!"
+#   (shebang) line naming the interpreter. umask removes bits from new files.
+#
+# Inodes and links
+#   An inode is a file's data and metadata; a directory entry maps a NAME to an
+#   inode. A hard link is a second name for the same inode (st_nlink counts
+#   them; the data goes away when the count reaches 0). A symlink is a tiny
+#   file containing a path: it can point anywhere, across filesystems, or
+#   nowhere ("dangling").
+#
+# Atomic replace
+#   rename() within one filesystem is atomic: readers see the old file or the
+#   new one, never half of each. Hence: write a temp file, then os.replace().
+#
+# Signals
+#   Asynchronous notifications from the kernel or kill. Python runs your
+#   handler in the main thread between bytecode instructions. SIGINT (Ctrl+C)
+#   becomes KeyboardInterrupt; SIGTERM's default is to terminate; SIGKILL and
+#   SIGSTOP can't be caught or ignored.
+#
+# /proc
+#   A virtual filesystem made by the kernel on demand: /proc/<pid>/status,
+#   /proc/cpuinfo, /proc/meminfo. Reading it is how ps and top get their data.
 
 import os
 import shlex

@@ -9,6 +9,45 @@
 # - Closures look variables up when CALLED, not when created (late binding)
 # - Loop pitfall: lambda i=i: i freezes the current value
 # - nonlocal lets an inner function change a captured variable
+#
+# THEORY
+#
+# lambda is just a smaller def
+#   `lambda x: x * 2` creates the same kind of function object as def. The only
+#   differences: no name (__name__ is '<lambda>'), one expression, no
+#   statements. PEP 8 says: if you give it a name, write a def instead.
+#
+# Higher-order functions
+#   Functions that take or return functions: sorted(key=), map, filter, and the
+#   decorators of kata 15. map() and filter() return lazy iterators, so wrap
+#   them in list() to see the values.
+#
+# How a closure works
+#   When an inner function uses a variable of the enclosing function, the
+#   compiler stores that variable in a "cell". The inner function keeps a
+#   reference to the cell in __closure__, so the variable survives after the
+#   outer function has returned:
+#       double.__closure__[0].cell_contents  ->  2
+#   The cell holds the VARIABLE, not a snapshot of its value.
+#
+# Late binding
+#   Because the cell is read at CALL time, every lambda made in `[lambda: i for
+#   i in range(3)]` shares one i, which is 2 when they finally run. Fixes: a
+#   default argument (evaluated at def time), functools.partial, or a factory
+#   function such as make_multiplier.
+#
+# nonlocal
+#   Assigning a name makes it local. `nonlocal count` says "assign to the
+#   enclosing function's variable instead". Mutating a captured object
+#   (items.append(x)) is not an assignment, so it needs no nonlocal.
+#
+# Closure or class?
+#   A closure is a small object with one method and private state. Once you
+#   need several operations on the same state, a class is clearer.
+#
+# operator module
+#   itemgetter, attrgetter and methodcaller build the common key= functions in
+#   C: shorter and slightly faster than the matching lambdas.
 
 from operator import itemgetter
 

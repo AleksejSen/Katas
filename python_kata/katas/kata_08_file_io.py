@@ -10,6 +10,51 @@
 # - Loop over a file to read it line by line
 # - mkdir, iterdir, glob for directories
 # - json and csv for structured data
+#
+# THEORY
+#
+# Layers under open()
+#   The OS gives Python a file descriptor (a small int). Python wraps it in
+#   layers: FileIO (raw bytes) -> BufferedReader/Writer (memory buffer) ->
+#   TextIOWrapper (decoding and newlines). Binary mode "b" stops before the
+#   text layer and gives you bytes.
+#
+# Buffering and closing
+#   write() fills a buffer in memory; the data reaches the OS on flush() or
+#   close(). If the program crashes before close, the tail can be lost. `with`
+#   closes the file even on an exception. Data handed to the OS reaches the
+#   disk later; os.fsync(f.fileno()) forces it.
+#
+# Always pass encoding=
+#   Text mode decodes with the locale's encoding when you don't say, so the
+#   same file reads differently on another machine. encoding="utf-8" makes it
+#   predictable (UTF-8 is planned to become the default, PEP 686).
+#
+# Newlines
+#   Text mode reads \n, \r\n and \r all as \n, and writes \n as the platform's
+#   line ending. The csv module writes its own \r\n, so open CSV files with
+#   newline="" to stop a second translation.
+#
+# Reading big files
+#   A file object is an iterator of lines that reads in chunks: `for line in f`
+#   uses constant memory even for a 10 GB log. read() and read_text() load
+#   everything at once; fine for small files only.
+#
+# Paths
+#   Path objects are immutable and join with /. PurePath does path math without
+#   touching the disk. A relative path is relative to the current working
+#   directory, NOT the script's folder: use Path(__file__).parent / "data.txt"
+#   for files next to the script.
+#
+# JSON
+#   JSON maps dict<->object, list<->array, str, int/float, True/False<->
+#   true/false, None<->null. Tuples come back as lists and dict keys always
+#   become strings. For arbitrary Python objects there is pickle, but never
+#   unpickle untrusted data: it can run code.
+#
+# Atomic writes
+#   Writing in place leaves a half-written file if the program dies midway.
+#   Write to a temporary file, then os.replace() it over the old one (kata 25).
 
 import csv
 import json

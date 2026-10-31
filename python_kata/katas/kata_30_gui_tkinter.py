@@ -16,6 +16,56 @@
 #   var.get() reads it, var.set() changes the control
 # - command=fn for buttons and friends, widget.bind("<Event>", fn) for the rest
 # - after(ms, fn) runs fn later on the GUI thread (timers)
+#
+# THEORY
+#
+# Event-driven programming
+#   A GUI inverts control: you don't call the steps in order. You register
+#   callbacks and hand control to the event loop (mainloop), which waits for
+#   events (clicks, keys, redraw requests, timers) and calls your code. The
+#   same idea as the observer (kata 22) and asyncio (kata 27).
+#
+# Never block the loop
+#   While a callback runs, nothing redraws and no clicks are handled: the
+#   window "freezes". Split long work into pieces with after(), or run it in a
+#   thread (kata 26) and pass results back through a queue that an after()
+#   timer polls. Only the main thread may touch Tk widgets.
+#
+# What tkinter is
+#   A Python wrapper around Tcl/Tk: tkinter embeds a Tcl interpreter and turns
+#   each widget call into a Tcl command. tk.* are the classic widgets; ttk.*
+#   are themed widgets that look native and are styled with ttk.Style.
+#
+# The widget tree
+#   Every widget has a parent, back to the root Tk() window. Destroying a
+#   parent destroys all its children. Frames group widgets into sub-layouts.
+#
+# Geometry managers
+#   pack stacks widgets along a side, grid places them in rows and columns,
+#   place uses exact coordinates. Never mix pack and grid in the same parent.
+#   sticky= stretches a widget inside its cell; columnconfigure/rowconfigure
+#   weight= decides who gets extra space when the window grows.
+#
+# Tk variables
+#   StringVar/IntVar/BooleanVar are really Tcl variables. A widget bound to one
+#   updates in both directions: change the widget and the variable changes,
+#   call set() and the widget changes. var.trace_add("write", fn) runs fn on
+#   every change, a built-in observer.
+#
+# Events
+#   Pattern format <Modifier-Type-Detail>: <Button-1>, <Control-q>, <Return>.
+#   <<Double brackets>> are virtual events that widgets generate themselves. A
+#   bind() callback gets an Event object (e.widget, e.x, e.keysym); a command=
+#   callback gets no arguments.
+#
+# Callbacks made in a loop
+#   Watch out for late binding (kata 06): `command=lambda: say(s)` in a loop
+#   would always see the last s. The radio buttons here avoid that by reading
+#   size.get(); otherwise use lambda s=s: ...
+#
+# Other toolkits
+#   PySide6/PyQt (large, professional), Kivy (touch), Dear PyGui, or a web UI
+#   served by Python (kata 29).
 
 import sys
 import tkinter as tk

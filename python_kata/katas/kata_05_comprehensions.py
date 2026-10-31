@@ -10,6 +10,44 @@
 # - Nested loops read left to right
 # - Unpacking: x, y = point; first, *rest = items; f(*args, **kwargs)
 # - zip walks several lists side by side, enumerate adds an index
+#
+# THEORY
+#
+# What a comprehension really is
+#   [f(x) for x in xs if p(x)] is a loop with append, written as one
+#   expression. It runs in its own scope, so x doesn't leak out, and it is
+#   usually faster than the same loop because the append is a single bytecode
+#   instruction.
+#
+# Lazy generator expressions
+#   (f(x) for x in xs) computes nothing up front. Each value is made when asked
+#   for, so memory stays constant however long the input is. It can be consumed
+#   only once (kata 14). As the only argument the brackets can go: sum(x * x
+#   for x in xs).
+#
+# When not to use one
+#   More than two for/if clauses, or a body with side effects, reads better as
+#   a plain loop. Never build a list only for side effects: [print(x) for x in
+#   xs] makes a useless list of Nones.
+#
+# Unpacking works on any iterable
+#   The number of names must match the number of values (else ValueError),
+#   unless one name has a *. Unpacking can nest: for i, (name, age) in ... `a,
+#   b = b, a` swaps because the right side becomes a tuple before anything is
+#   assigned.
+#
+# zip and enumerate are lazy too
+#   zip stops at the shortest input; zip(a, b, strict=True) (3.10+) raises if
+#   lengths differ. zip(*rows) transposes a matrix. enumerate(xs, start=1)
+#   yields (index, item) pairs.
+#
+# Merging dicts
+#   {**a, **b} and a | b (3.9+) build a new dict; for duplicate keys the LATER
+#   value wins. a |= b updates a in place.
+#
+# The walrus operator
+#   := assigns inside an expression, which avoids computing something twice: [y
+#   for x in xs if (y := slow(x)) > 0].
 
 print("=== Comprehensions & Unpacking Kata ===\n")
 nums = list(range(1, 11))

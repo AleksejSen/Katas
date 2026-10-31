@@ -10,6 +10,44 @@
 # - Loop over a COPY of the list: a handler may unsubscribe while running
 # - A property setter can notify on every change
 # - Event bus: listeners per topic name (publish/subscribe)
+#
+# THEORY
+#
+# Why
+#   The subject never imports or names its listeners: one-to-many notification
+#   with loose coupling. The same idea runs GUI callbacks (kata 30), Django
+#   signals, Qt signals/slots and JavaScript event emitters.
+#
+# Bound methods as handlers
+#   lobby.update is a bound method object: the function plus the instance. A
+#   new one is created each time you read the attribute, but two of them for
+#   the same object and function compare ==, which is why
+#   handlers.remove(lobby.update) still works.
+#
+# Strong references keep listeners alive
+#   The subject's list holds references, so a subscribed object is never freed
+#   while the subject lives: the "lapsed listener" leak. Unsubscribe when done,
+#   or store weakref.WeakMethod / weakref.WeakSet entries.
+#
+# Iterate over a copy
+#   Removing from a list while looping over it skips the next item. Looping
+#   over list(self.handlers) lets a handler unsubscribe safely.
+#
+# Synchronous by default
+#   emit() calls handlers one after another in the same thread, in subscribe
+#   order. A slow handler slows the subject; a handler that raises stops the
+#   remaining ones unless emit() catches per handler. For background work hand
+#   events to a queue (kata 26) or asyncio (kata 27).
+#
+# Readability note
+#   `lambda t: t > 30 and print(...)` uses short-circuit `and` as an if. It
+#   works because print only runs when the left side is true, but a small def
+#   with an if is clearer in real code.
+#
+# Topic-based pub/sub
+#   The EventBus decouples even more: publishers and subscribers share only a
+#   topic string. The cost: a typo in a topic fails silently, so keep topic
+#   names in constants.
 
 from collections import defaultdict
 

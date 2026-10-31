@@ -13,6 +13,47 @@
 # - nargs="+" collects one or more values into a list
 # - Subcommands (git-style) dispatch with set_defaults(func=...)
 # - parse_args(list) parses a given list instead of sys.argv (handy in tests)
+#
+# THEORY
+#
+# What a program receives
+#   The OS hands a program a list of strings. The shell has already split the
+#   words, removed the quotes and expanded *.txt, so Python never sees them.
+#   sys.argv[0] is the script name and the rest are arguments. Everything is
+#   text: converting to numbers is your job (or argparse's type=).
+#
+# Command-line conventions (POSIX / GNU)
+#       -n 2  or  -n2          short option with a value
+#       -vv                    short flags combined
+#       --times 2  or  --times=2
+#       --                     end of options: a later "-x" is a positional
+#   Options may come before or after positionals.
+#
+# Exit codes and streams
+#   0 means success, anything else failure; argparse uses 2 for usage errors.
+#   sys.exit("message") prints to stderr and exits with 1. Write results to
+#   stdout and messages/errors to stderr, so `prog | other` passes only data.
+#
+# How argparse works
+#   You DESCRIBE the arguments and it does the rest: parses, converts,
+#   validates, generates --help and usage, and returns a Namespace. type= can
+#   be any callable taking one string: int, float, pathlib.Path, or your own
+#   function that raises argparse.ArgumentTypeError. The attribute name comes
+#   from the long option: --dry-run becomes args.dry_run.
+#
+# Subcommands
+#   Each subparser is a complete parser of its own. set_defaults(func=...) is
+#   the usual dispatch idiom: after parsing, args.func(args) calls the right
+#   handler.
+#
+# Testable design
+#   Write main(argv=None) and call parser.parse_args(argv): None means
+#   sys.argv[1:], and tests pass a list.
+#
+# Configuration layers
+#   Common precedence: command line > environment variables > config file >
+#   defaults. Third-party alternatives: click and typer (typer builds the
+#   parser from type hints).
 
 import argparse
 import sys

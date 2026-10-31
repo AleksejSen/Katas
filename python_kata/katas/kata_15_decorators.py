@@ -12,6 +12,50 @@
 # - Decorator with arguments: a function that RETURNS a decorator
 # - Stacked decorators apply bottom-up
 # - functools.cache remembers results
+#
+# THEORY
+#
+# Built from two earlier ideas
+#   Functions are objects (kata 04) and closures remember variables (kata 06).
+#   A decorator is a function that takes a function and returns a closure
+#   (wrapper) that calls it.
+#
+# It runs once, at definition time
+#   `@log_calls` runs when the def is executed, usually at import, not on every
+#   call. Only `wrapper` runs on each call. Code in the decorator body outside
+#   the wrapper is therefore setup code.
+#
+# Syntax
+#   @ may be followed by any expression (3.9+). It is evaluated, called with
+#   the function, and the result is bound to the function's name.
+#
+# Decorators with arguments: three levels
+#   @retry(times=3) first CALLS retry(3), which returns `decorator`; that is
+#   then applied to the function and returns `wrapper`.
+#       retry(times) -> decorator(func) -> wrapper(*args, **kwargs)
+#
+# Stacking order
+#       @a
+#       @b
+#       def f(): ...      # f = a(b(f))
+#   b wraps first; at call time a's wrapper runs first, since it is outermost.
+#
+# functools.wraps
+#   Copies __name__, __qualname__, __doc__, __module__ and __dict__ from the
+#   original to the wrapper, and sets wrapper.__wrapped__ so inspect.unwrap()
+#   and inspect.signature() find the real function. Without it, logs,
+#   tracebacks, help() and test tools all show "wrapper".
+#
+# Caching
+#   cache and lru_cache keep results in a dict keyed by the arguments, so
+#   arguments must be hashable and the function should be pure (same input,
+#   same output, no side effects). @cache never forgets anything; use
+#   @lru_cache(maxsize=N) to bound memory.
+#
+# Not only functions
+#   A decorator can take a class (register in kata 21, @dataclass in kata 11).
+#   Built-in decorators: property, classmethod, staticmethod, contextmanager.
+#   On methods the wrapper receives self as the first item of args.
 
 import functools
 import time

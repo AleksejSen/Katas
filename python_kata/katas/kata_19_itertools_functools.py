@@ -13,6 +13,46 @@
 # - accumulate gives running totals
 # - permutations / combinations / product for combinatorics
 # - reduce folds a list into one value, partial pre-fills arguments
+#
+# THEORY
+#
+# Iterator algebra
+#   Every itertools function takes iterables and returns a lazy iterator.
+#   They're written in C, so they're fast and use little memory, and they
+#   compose like Unix pipes. Being iterators, the results are single-pass: wrap
+#   them in list() to look at them twice.
+#
+# groupby works like Unix `uniq`
+#   It starts a new group every time the key CHANGES, so equal keys must be
+#   next to each other: sort by the same key first. The group iterators share
+#   the underlying input; moving to the next group consumes the previous one,
+#   so turn each group into a list right away (as the kata does).
+#
+# Combinatorics grow fast
+#       permutations(n items, r)   n! / (n-r)!       order matters
+#       combinations(n items, r)   n! / (r! (n-r)!)  order doesn't
+#       product(n items, repeat=r) n ** r            every choice in every slot
+#   20 items, all permutations: 2.4 * 10**18. Keep them lazy and stop early.
+#
+# reduce
+#   reduce(f, [a, b, c], init) computes f(f(f(init, a), b), c). Without init it
+#   fails on an empty input. sum, max, any, all, math.prod or a plain loop are
+#   usually clearer, which is why Python 3 moved reduce out of the builtins.
+#
+# partial
+#   partial(f, base=2) stores the arguments NOW and returns a callable. Unlike
+#   a lambda it doesn't suffer from late binding (kata 06), it can be pickled
+#   (handy for multiprocessing, kata 26), and its .func/.args/.keywords are
+#   visible.
+#
+# More of functools
+#   cache / lru_cache (kata 15), wraps (kata 15), total_ordering (kata 10),
+#   cached_property (compute once per object), singledispatch (choose a
+#   function by argument type, kata 23).
+#
+# operator module
+#   operator.add, mul, itemgetter, attrgetter: the operators as C functions,
+#   ready for reduce, map and key=.
 
 import itertools as it
 import operator

@@ -11,6 +11,47 @@
 # - deque: fast at both ends (queues)
 # - Counter / defaultdict: counting and grouping
 # - Assignment never copies: two names, one object
+#
+# THEORY
+#
+# Containers hold references
+#   A list doesn't contain objects, it contains references to them. That is why
+#   one list can mix types, and why a copy of the list still shares its items.
+#
+# Cost of common operations (n = number of items)
+#       list:  x[i], append, pop()     O(1)    insert(0,..), pop(0), `in`  O(n)
+#       deque: append/pop at both ends O(1)    x[i] in the middle          O(n)
+#       dict:  d[k], d[k] = v, `in`    O(1) on average
+#       set:   add, remove, `in`       O(1) on average
+#   A list is a resizable array: append over-allocates spare room, so it is
+#   O(1) on average; inserting at the front shifts every item.
+#
+# Hash tables (dict, set)
+#   hash(key) picks a slot, so lookup doesn't scan. That needs two rules: a
+#   key's hash never changes, and equal keys have equal hashes. Immutable
+#   built-ins (int, str, tuple of immutables, frozenset) follow them; list and
+#   dict are unhashable. Since 3.7 a dict keeps insertion order. keys() /
+#   values() / items() are live views, not copies.
+#
+# Tuples
+#   A tuple is an immutable sequence: a fixed record, a dict key, several
+#   return values. The comma makes the tuple, not the brackets: (1) is an int,
+#   (1,) is a tuple. Immutable is shallow: a list inside a tuple can change.
+#
+# Shallow vs deep copy
+#   x.copy(), list(x) and x[:] copy only the outer container; the items are
+#   shared. copy.deepcopy(x) copies recursively. [[0] * 3] * 2 repeats the
+#   reference to one inner list, so both "rows" are the same object.
+#
+# Sorting
+#   sorted() and list.sort() use Timsort: O(n log n), fast on partly sorted
+#   data, and STABLE: equal items keep their order. So sort by the secondary
+#   key first, then by the primary key. key= is called once per item.
+#
+# The collections helpers
+#   Counter is a dict subclass that counts. defaultdict calls its factory from
+#   __missing__ when a key is absent. Also worth knowing: OrderedDict
+#   (move_to_end), ChainMap (layered lookups), namedtuple (tuple with names).
 
 from collections import Counter, defaultdict, deque
 

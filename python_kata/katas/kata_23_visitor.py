@@ -9,6 +9,37 @@
 # - Python style: look up "visit_" + class name with getattr (like ast.NodeVisitor)
 # - Simplest in modern Python: a function with match/case per operation
 # - The standard library uses it: ast.NodeVisitor walks Python code
+#
+# THEORY
+#
+# The expression problem
+#   With classes, adding a new TYPE is easy (write a class) but adding a new
+#   OPERATION means touching every class. A visitor flips that: operations live
+#   in their own class or function and the data classes stay untouched. The
+#   price: adding a new node type means updating every visitor.
+#
+# Double dispatch
+#   The classic visitor (node.accept(v) calls v.visit_Kind(node)) picks code by
+#   TWO types: the node's and the visitor's. Java and C++ need that trick
+#   because method overloads are chosen at compile time. Python looks methods
+#   up at runtime, so getattr(self, "visit_" + class name) does it in one step.
+#
+# Python alternatives
+#   match/case with class patterns (evaluate above) keeps an operation in one
+#   function. functools.singledispatch picks a registered function by the type
+#   of the first argument, and singledispatchmethod does the same for methods.
+#
+# Walking a tree
+#   Each visit calls visit on its children: a recursive depth-first walk.
+#   Visitors either RETURN a value per node (Printer, evaluate) or COLLECT
+#   state on self (NameCollector). ast.NodeVisitor.generic_visit visits all
+#   children when there's no visit_X; ast.NodeTransformer returns replacement
+#   nodes to rewrite a tree.
+#
+# Python's own pipeline
+#   source -> tokens -> AST (ast.parse) -> bytecode (compile) -> virtual
+#   machine. Linters, formatters, type checkers and pytest's assert rewriting
+#   are all AST visitors. ast.dump(tree, indent=2) shows the tree.
 
 import ast
 from dataclasses import dataclass

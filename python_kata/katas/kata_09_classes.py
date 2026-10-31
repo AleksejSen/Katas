@@ -11,6 +11,51 @@
 # - Inheritance with super(), isinstance()
 # - Abstract base classes force subclasses to implement methods
 # - __str__ for print(), __repr__ for debugging
+#
+# THEORY
+#
+# A class is an object too
+#   The class statement runs its body, collects the names into a dict, and
+#   calls type(name, bases, namespace) to build the class. So classes are
+#   objects (instances of `type`): you can pass them, store them, create them
+#   at runtime. Calling the class runs __new__ (create) then __init__ (set up).
+#
+# Attribute lookup
+#   Each instance stores its attributes in obj.__dict__. Reading obj.attr looks
+#   in the instance first, then in the class and its bases. Writing obj.attr
+#   always writes to the instance and can hide a class attribute of the same
+#   name. A mutable class attribute (a list) is shared by every instance.
+#
+# Methods and self
+#   A function inside a class becomes a BOUND METHOD when read through an
+#   instance: acct.deposit(5) is BankAccount.deposit(acct, 5). `self` is not a
+#   keyword, just the conventional name of that first parameter.
+#
+# Descriptors: the trick behind property
+#   property, classmethod and staticmethod are descriptors: objects on the
+#   class with __get__ / __set__ that Python calls when the attribute is
+#   accessed. That is how acct.balance can run a method while looking like
+#   plain data.
+#
+# Inheritance and the MRO
+#   Methods are found by walking the Method Resolution Order:
+#   SavingsAccount.__mro__ -> (SavingsAccount, BankAccount, object). With
+#   multiple inheritance it is computed by C3 linearization. super() calls the
+#   NEXT class in the MRO, which is not always the direct parent.
+#
+# No real privacy
+#   _name means "internal" by convention. __name (two underscores) is renamed
+#   to _ClassName__name to avoid clashes in subclasses; it is still reachable.
+#
+# Duck typing and ABCs
+#   Python cares what an object can DO, not what it IS: anything with .area()
+#   works in describe(). An ABC turns that into an explicit contract that fails
+#   early, when the object is created instead of when the method is called.
+#
+# Design tips
+#   Prefer composition (an object holding another) over deep inheritance trees.
+#   __repr__ should be unambiguous, ideally valid Python that rebuilds the
+#   object; __str__ is for users and falls back to __repr__.
 
 from abc import ABC, abstractmethod
 

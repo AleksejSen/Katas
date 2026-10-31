@@ -14,6 +14,49 @@
 # - Generics: def first[T](items: list[T]) -> T keeps the item type
 # - Protocol: "anything with these methods fits", no inheritance needed
 # - Literal["r", "w"]: only these exact values
+#
+# THEORY
+#
+# Gradual typing
+#   Hints are optional (PEP 484): code without them is treated as type Any. A
+#   static checker (mypy, pyright) reads them before the program runs. The
+#   interpreter only stores them in __annotations__; since 3.14 they are
+#   evaluated lazily, only when someone asks (PEP 649).
+#
+# Why bother
+#   Bugs found before running, better editor completion and refactoring, and
+#   documentation that the checker keeps honest.
+#
+# Narrowing
+#   A value of type str | None can't be used as a str until you rule out None.
+#   The checker follows `if x is None: return`, isinstance() and match, and
+#   narrows the type after them.
+#
+# Variance: why "accept general types"
+#   list[int] is NOT accepted where list[float] is expected: the function could
+#   append a float to your int list. Read-only types are safe, so Sequence[int]
+#   IS accepted as Sequence[float]. Taking Iterable / Sequence / Mapping makes
+#   a function accept more callers; returning list / dict gives callers more.
+#
+# Nominal vs structural
+#   Normal classes and ABCs are nominal: you must inherit to fit. A Protocol is
+#   structural, "static duck typing": any class with matching methods fits.
+#   @runtime_checkable also allows isinstance() checks against a Protocol.
+#
+# Generics
+#   A type variable connects types: first[T](items: list[T]) -> T means "you
+#   get back what the list holds". 3.12 syntax (PEP 695): def f[T], class
+#   Box[T], `type Pair[T] = tuple[T, T]`, and bounds such as [T: Hashable].
+#
+# Any vs object
+#   Any switches checking off: everything is allowed. object accepts every
+#   value but allows almost no operations until you narrow it. Prefer object
+#   for "anything".
+#
+# Also worth knowing
+#   Callable[[int], str], TypedDict, Self, @overload, cast(), and `if
+#   TYPE_CHECKING:` for imports needed only by the checker. For runtime
+#   validation of input data use a library such as pydantic.
 
 from collections.abc import Iterable
 from dataclasses import dataclass

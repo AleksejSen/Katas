@@ -10,6 +10,48 @@
 # - __lt__: enough for sorted() and max()
 # - __len__, __getitem__, __contains__, __iter__: act like a container
 # - __call__: call an object like a function
+#
+# THEORY
+#
+# The data model
+#   Python syntax turns into special method calls on the TYPE:
+#       a + b  -> type(a).__add__(a, b)       len(x) -> type(x).__len__(x)
+#       x[i]   -> type(x).__getitem__(x, i)   f(1)   -> type(f).__call__(f, 1)
+#   They are looked up on the class, not the instance: setting __len__ on one
+#   object has no effect on len(obj).
+#
+# Binary operators and NotImplemented
+#   a + b tries a.__add__(b). If that returns NotImplemented, Python tries the
+#   reflected b.__radd__(a). If both give up -> TypeError. That's why 3 * v
+#   fails here: int doesn't know Vector and Vector has no __rmul__. a += b
+#   tries __iadd__ first (in place) and falls back to a = a + b. NotImplemented
+#   is a value to return; NotImplementedError is an exception for "subclass
+#   must implement this". Don't mix them up.
+#
+# Equality and hashing
+#   By default == is identity and hash() comes from the identity. Defining
+#   __eq__ sets __hash__ to None (unhashable) to protect the rule:
+#       a == b  must imply  hash(a) == hash(b)
+#   Hash only data that never changes while the object sits in a set or dict
+#   key, otherwise it gets lost in the wrong slot.
+#
+# Ordering
+#   sorted(), min() and max() need only __lt__. For the full set (<, <=, >, >=)
+#   define __eq__ plus one of them and add @functools.total_ordering.
+#
+# Container protocols
+#   __len__ also decides truthiness when there's no __bool__ (empty = False).
+#   __getitem__ alone already makes an object iterable (indexes 0, 1, ... until
+#   IndexError) and supports `in`. __iter__ and __contains__ make those direct
+#   and faster. collections.abc.Sequence/Mapping fill in the rest for you.
+#
+# Callable objects
+#   __call__ gives a function with state; classes themselves are callable
+#   because type defines __call__.
+#
+# Others you'll meet
+#   __bool__, __format__, __enter__/__exit__ (kata 16), __iter__/__next__
+#   (kata 14), __getattr__ (called only when normal lookup fails), __slots__.
 
 import math
 

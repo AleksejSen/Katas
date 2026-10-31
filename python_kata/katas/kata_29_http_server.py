@@ -13,6 +13,52 @@
 # - GET reads, POST changes. Answer a POST with a 303 redirect so a browser
 #   refresh doesn't submit again
 # - ThreadingHTTPServer handles requests in threads, so shared state needs a Lock
+#
+# THEORY
+#
+# HTTP is text over TCP
+#   A request and a response, as they travel over the socket from kata 28:
+#       POST /click HTTP/1.1            HTTP/1.1 303 See Other
+#       Host: 127.0.0.1:8080            Location: /
+#       Content-Length: 0               Content-Length: 0
+#       <blank line>                    <blank line>
+#       <body>                          <body>
+#   Start line, headers, a blank line, then the body. Content-Length (or
+#   chunked encoding) tells the reader where the body ends: HTTP's framing.
+#
+# Methods and status codes
+#   GET is safe and idempotent: browsers and proxies may cache, prefetch or
+#   retry it, so it must never change data. POST changes things and is not
+#   idempotent. PUT and DELETE are idempotent: repeating them has the same
+#   effect as once. Status classes: 2xx success, 3xx redirect, 4xx the client
+#   got it wrong, 5xx the server failed.
+#
+# Stateless
+#   Each request stands alone; the server doesn't remember the client. State
+#   lives on the server (the count here, usually a database) or travels with
+#   every request in cookies or tokens.
+#
+# Post/Redirect/Get
+#   After a POST the server answers 303 + Location. The browser then GETs that
+#   page, so the last request in its history is a harmless GET and a refresh
+#   doesn't submit the form again.
+#
+# The handler model
+#   http.server reads and parses the request, creates a NEW handler object and
+#   calls do_<METHOD>(). ThreadingHTTPServer uses one thread per request
+#   (kata 26), so shared module-level state needs a Lock.
+#
+# Content-Type and escaping
+#   Content-Type (a MIME type) tells the browser how to treat the bytes. Any
+#   user-supplied text placed in HTML must go through html.escape(), otherwise
+#   it can inject scripts (XSS).
+#
+# Production
+#   http.server is for learning and local tools: few security checks, no TLS by
+#   default. Real apps use the WSGI interface (PEP 3333: app(environ,
+#   start_response)) via Flask or Django behind gunicorn, or ASGI for async
+#   (FastAPI on uvicorn). Clients: urllib in the standard library, or requests
+#   / httpx.
 
 import json
 import sys

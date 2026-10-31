@@ -10,6 +10,51 @@
 # - frozen=True: read-only and hashable; replace() makes a changed copy
 # - order=True: objects compare like tuples of their fields
 # - Enum members: .name and .value; IntFlag combines with |
+#
+# THEORY
+#
+# Code generation
+#   @dataclass reads the class's __annotations__ when the class is created and
+#   generates __init__, __repr__ and __eq__ as real methods. The annotations
+#   only declare fields: types are NOT checked at runtime. Names annotated with
+#   ClassVar[...] are not fields.
+#
+# Why default_factory
+#   It's kata 04's shared mutable default again: one list would be shared by
+#   every object. dataclass refuses list, dict and set defaults and asks for a
+#   factory that is called once per object.
+#
+# Equality, hashing and frozen
+#   eq=True (the default) compares field tuples and sets __hash__ to None,
+#   since a changeable object shouldn't be a dict key. frozen=True makes
+#   __setattr__ raise FrozenInstanceError and generates __hash__ from the
+#   fields. Frozen is shallow: a list field can still be mutated. In
+#   __post_init__ of a frozen class, set fields with object.__setattr__(self,
+#   "x", value).
+#
+# order=True
+#   Generates < <= > >= that compare (field1, field2, ...) in definition order.
+#
+# More options
+#   slots=True (3.10+) uses __slots__: less memory, no new attributes by
+#   mistake. kw_only=True forces keyword arguments. field(repr=False, compare=
+#   False) excludes a field.
+#
+# Choosing a record type
+#       dataclass   mutable by default, methods, the usual choice
+#       NamedTuple  immutable, is a tuple (unpacking, indexing)
+#       TypedDict   a plain dict with a known shape, for type checkers only
+#       pydantic    validates and converts input at runtime (third party)
+#
+# Enums
+#   Members are singletons created once, so `is` and == both work. Color.RED is
+#   not equal to 1 (an IntEnum member would be). Look members up by value
+#   Color(1) or by name Color["RED"]; iterate the class to list them; auto()
+#   picks values for you. A metaclass makes this work.
+#
+# IntFlag
+#   Members are ints that combine with |, & and ~ like the bit masks in
+#   kata 20, but print with readable names.
 
 from dataclasses import asdict, dataclass, field, replace
 from enum import Enum, IntFlag

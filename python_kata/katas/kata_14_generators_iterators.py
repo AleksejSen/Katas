@@ -11,6 +11,50 @@
 # - Generators can be infinite: take what you need with islice
 # - yield from passes on everything from another iterable
 # - A generator is used up after one pass
+#
+# THEORY
+#
+# Iterable vs iterator
+#   An ITERABLE has __iter__ and returns a fresh iterator each time: list, str,
+#   dict, range, file. An ITERATOR has __next__ and remembers its position; its
+#   __iter__ returns itself. That's why a list can be looped over twice but a
+#   generator only once.
+#
+# A for-loop, written out
+#       it = iter(items)
+#       while True:
+#           try:
+#               item = next(it)
+#           except StopIteration:
+#               break
+#           ...body...
+#
+# How a generator pauses
+#   Calling a generator function runs NONE of its body. It returns a generator
+#   object holding a suspended frame: local variables plus the position in the
+#   code. next() resumes it until the next yield, which hands out a value and
+#   freezes the frame again. A return (or falling off the end) raises
+#   StopIteration. The frame lives on the heap, which is why it can wait.
+#
+# Laziness
+#   Memory stays constant however many items flow through. In a pipeline each
+#   item passes through every stage before the next one is read, like a Unix
+#   pipe. The price: one pass only, no len(), no indexing, and errors show up
+#   late, when the values are finally pulled.
+#
+# yield from
+#   Delegates to another iterable: it yields every item, and for generators
+#   also forwards send()/throw() and returns the sub-generator's return value.
+#
+# send(), throw(), close()
+#   gen.send(x) resumes the generator and makes the paused yield evaluate to x.
+#   That two-way channel is the ancestor of async/await (kata 27). close()
+#   raises GeneratorExit at the paused yield, so try/finally inside a generator
+#   does run its cleanup.
+#
+# range is not a generator
+#   range is a lazy SEQUENCE: reusable, len() and `in` are O(1), and it
+#   supports indexing and slicing.
 
 from itertools import islice
 
