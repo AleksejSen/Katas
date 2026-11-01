@@ -48,6 +48,7 @@ Numbered in learning order: work through them from 01 upwards.
 - **kata_28_sockets.py** - TCP echo server/client, line framing
 - **kata_29_http_server.py** - http.server click counter: routing, GET vs POST, redirect, lock, urllib client
 - **kata_30_gui_tkinter.py** - tkinter controls tour: Entry, Button, Checkbutton, Radiobutton, Combobox, Scale, Spinbox, Listbox, Text, messagebox
+- **kata_31_tui_curses.py** - curses todo list: wrapper, windows, colors, keys, timeout, resize, line editor, pty-driven demo
 
 ## Running
 
@@ -56,6 +57,7 @@ Requires Python 3.12+ (tested with 3.13). No third-party packages needed.
 
 ```bash
 make run NAME=kata_01_basics    # run one kata
+make run NAME=kata_31_tui_curses ARGS=tui   # pass arguments to a kata
 make list                       # list available katas
 make check                      # run every kata, report ok/FAIL
 make typecheck                  # optional: needs mypy (pip install mypy in a venv)
@@ -69,7 +71,7 @@ python3 katas/kata_01_basics.py
 python3 -i katas/kata_01_basics.py   # run, then stay in a REPL to experiment
 ```
 
-## Socket, CLI and GUI Katas
+## Socket, CLI, GUI and TUI Katas
 
 `kata_28_sockets.py` is self-contained by default (it starts its own server in a
 background thread). To use two terminals like the C++ version:
@@ -85,6 +87,9 @@ serves the click counter at http://localhost:8080/ for a real browser.
 `kata_30_gui_tkinter.py` opens a window, drives it from code, prints what happened and
 closes it after a moment. To use it yourself:
 `python3 katas/kata_30_gui_tkinter.py gui`. Needs Tk: `sudo apt install python3-tk` if `import tkinter` fails.
+
+`kata_31_tui_curses.py` runs the app in a pseudo-terminal, types keys into it and prints the
+final screen. To use it yourself: `python3 katas/kata_31_tui_curses.py tui`. Needs Linux/macOS.
 
 `kata_24_arg_parsing.py` runs demo command lines when called without arguments;
 pass real arguments to try it yourself, e.g. `python3 katas/kata_24_arg_parsing.py greet Alice -n 2 --shout`.

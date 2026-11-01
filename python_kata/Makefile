@@ -1,14 +1,14 @@
 KATA_DIR := katas
 PYTHON   ?= python3
 
-# Run a specific kata (usage: make run NAME=kata_15_decorators)
+# Run a specific kata (usage: make run NAME=kata_15_decorators [ARGS="..."])
 run:
 	@if [ -z "$(NAME)" ]; then \
 		echo "Usage: make run NAME=kata_name"; \
 		$(MAKE) --no-print-directory list; \
 		exit 1; \
 	fi
-	@$(PYTHON) $(KATA_DIR)/$(NAME).py
+	@$(PYTHON) $(KATA_DIR)/$(NAME).py $(ARGS)
 
 # Run every kata and report which ones fail
 check:
