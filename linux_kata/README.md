@@ -2,6 +2,20 @@
 
 This directory contains comprehensive Linux command line exercises to help you master essential Linux skills.
 
+## 🐳 Hands-on Lab (Docker)
+
+The `lab/` folder contains a disposable "cloud VM" in Docker with 10 realistic
+sysadmin challenges: users/groups, permissions, finding big files, log
+analysis with pipes, resource-hogging processes, open ports, disk-full
+incidents, cron, backups and a security audit. Each one sets up a live
+scenario, checks your work automatically, and has a LEARN.md guide.
+
+```bash
+cd lab && ./lab.sh     # then: kata list / kata start 1
+```
+
+See [lab/README.md](lab/README.md).
+
 ## Exercise Structure
 
 Each exercise file contains:

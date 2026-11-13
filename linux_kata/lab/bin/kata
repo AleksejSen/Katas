@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# kata - challenge runner for the Linux Kata Lab
+set -euo pipefail
+
+KATA_DIR=/kata/challenges
+STATE_DIR=/var/lib/kata
+
+usage() {
+    cat <<'EOF'
+Usage: kata <command> [challenge]
+
+  list              list challenges and their status
+  start <n>         set up challenge <n> (fresh scenario) and show the task
+  task <n>          show the task again
+  learn <n>         read the learning guide (LEARN.md)
+  hint <n>          show hints
+  check <n>         check your work
+  solution <n>      show a reference solution
+  reset <n>         same as start: rebuild the scenario from scratch
+
+<n> can be the number (3, 03) or the full name (03-biggest-files).
+EOF
+}
+
+resolve() {
+    local arg=$1 match
+    [[ $arg =~ ^[0-9]$ ]] && arg="0$arg"
+    match=$(find "$KATA_DIR" -mindepth 1 -maxdepth 1 -type d -name "${arg}*" | sort | head -n1)
+    if [[ -z $match ]]; then
+        echo "kata: no challenge matches '$1' (try: kata list)" >&2
+        exit 1
+    fi
+    echo "$match"
+}
+
+show() {
+    # Render markdown in a pager; fall back to cat when not on a terminal
+    if [[ -t 1 ]]; then less -R "$1"; else cat "$1"; fi
+}
+
+status_of() {
+    local name=$1
+    if sudo test -f "$STATE_DIR/$name/passed"; then echo "passed"
+    elif [[ -d $STATE_DIR/$name ]]; then echo "started"
+    else echo "-"
+    fi
+}
+
+cmd=${1:-}
+[[ -z $cmd ]] && { usage; exit 0; }
+shift || true
+
+case $cmd in
+    list)
+        printf "\n  %-24s %-9s %s\n" "CHALLENGE" "STATUS" "TITLE"
+        printf "  %-24s %-9s %s\n" "---------" "------" "-----"
+        for d in "$KATA_DIR"/*/; do
+            name=$(basename "$d")
+            title=$(head -n1 "$d/README.md" | sed 's/^# *//')
+            printf "  %-24s %-9s %s\n" "$name" "$(status_of "$name")" "$title"
+        done
+        echo
+        ;;
+    start|reset)
+        dir=$(resolve "${1:?challenge required}")
+        name=$(basename "$dir")
+        echo "Setting up $name ..."
+        sudo rm -rf "$STATE_DIR/$name"
+        sudo mkdir -p "$STATE_DIR/$name"
+        sudo chmod 700 "$STATE_DIR/$name"
+        sudo STATE="$STATE_DIR/$name" bash "$dir/setup.sh"
+        echo "Ready. Showing the task (press q to close the pager)."
+        sleep 1
+        show "$dir/README.md"
+        ;;
+    task)    dir=$(resolve "${1:?challenge required}"); show "$dir/README.md" ;;
+    learn)   dir=$(resolve "${1:?challenge required}"); show "$dir/LEARN.md" ;;
+    hint)    dir=$(resolve "${1:?challenge required}"); show "$dir/HINTS.md" ;;
+    solution)
+        dir=$(resolve "${1:?challenge required}")
+        read -r -p "Show the solution? Try 'kata hint' first. [y/N] " ok
+        [[ $ok == [yY]* ]] && show "$dir/SOLUTION.md"
+        ;;
+    check)
+        dir=$(resolve "${1:?challenge required}")
+        name=$(basename "$dir")
+        if ! sudo test -d "$STATE_DIR/$name"; then
+            echo "Challenge not started yet. Run: kata start $name"
+            exit 1
+        fi
+        echo "Checking $name ..."
+        if sudo STATE="$STATE_DIR/$name" bash "$dir/check.sh"; then
+            sudo touch "$STATE_DIR/$name/passed"
+            echo -e "\n\e[32mAll checks passed. Well done!\e[0m"
+        else
+            echo -e "\n\e[31mSome checks failed. Keep going (kata hint $name).\e[0m"
+            exit 1
+        fi
+        ;;
+    -h|--help|help) usage ;;
+    *) echo "kata: unknown command '$cmd'" >&2; usage; exit 1 ;;
+esac

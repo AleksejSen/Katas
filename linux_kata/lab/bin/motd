@@ -1,0 +1,14 @@
+
+  ┌──────────────────────────────────────────────────────────────┐
+  │  cloud-vm-01  ·  Linux Kata Lab                              │
+  │                                                              │
+  │  kata list              show all challenges                  │
+  │  kata start <n>         set up challenge n and show the task │
+  │  kata learn <n>         read the guide for challenge n       │
+  │  kata check <n>         check your work                      │
+  │  kata hint <n>          get hints                            │
+  │  kata solution <n>      show a reference solution            │
+  │                                                              │
+  │  Answer files go in ~/answers/   ·   you have sudo           │
+  └──────────────────────────────────────────────────────────────┘
+
