@@ -11,6 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         vim nano less tree file bash-completion man-db \
         python3 cron rsync tar gzip bzip2 xz-utils zip unzip \
         gawk jq bc acl ncdu tzdata ca-certificates \
+        binutils xxd traceroute plocate logrotate \
     && rm -rf /var/lib/apt/lists/*
 
 # Replace the default "ubuntu" user with "student" (uid 1000, passwordless sudo)

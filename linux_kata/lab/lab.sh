@@ -17,16 +17,30 @@ up() {
     docker rm -f "$NAME" &>/dev/null || true
     # --init:      a real PID 1 that adopts and reaps background processes
     # SYS_PTRACE:  lets root inspect other users' processes (lsof, ss -p, /proc/PID/fd)
-    # challenges are mounted read-only so edits on the host show up instantly
+    # SYS_NICE:    lets root renice other users' processes
+    # challenges and exercises are mounted read-only so edits on the host show up instantly
     docker run -d --name "$NAME" --hostname "$HOSTNAME" --init \
-        --cap-add SYS_PTRACE \
+        --cap-add SYS_PTRACE --cap-add SYS_NICE \
         -v "$HERE/challenges:/kata/challenges:ro" \
+        -v "$HERE/exercises:/kata/exercises:ro" \
         "$IMAGE" >/dev/null
     echo "Lab is running."
 }
 
+# Warn when Dockerfile or bin/ changed after the image was built
+stale_warning() {
+    local built newest
+    built=$(date -d "$(docker image inspect -f '{{.Created}}' "$IMAGE")" +%s)
+    newest=$(stat -c %Y "$HERE/Dockerfile" "$HERE"/bin/* | sort -n | tail -n1)
+    if (( newest > built )); then
+        echo "NOTE: the lab image is older than lab/Dockerfile or lab/bin/."
+        echo "      Run './lab.sh rebuild' to get the latest version (resets the machine)."
+    fi
+}
+
 shell() {
     up
+    stale_warning
     docker exec -it -u student -w /home/student "$NAME" bash -l
 }
 

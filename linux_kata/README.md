@@ -4,37 +4,37 @@ This directory contains comprehensive Linux command line exercises to help you m
 
 ## 🐳 Hands-on Lab (Docker)
 
-The `lab/` folder contains a disposable "cloud VM" in Docker with 10 realistic
-sysadmin challenges: users/groups, permissions, finding big files, log
-analysis with pipes, resource-hogging processes, open ports, disk-full
-incidents, cron, backups and a security audit. Each one sets up a live
-scenario, checks your work automatically, and has a LEARN.md guide.
+Everything happens in `lab/`, a disposable "cloud VM" in Docker. You can't
+break your own machine there.
 
 ```bash
-cd lab && ./lab.sh     # then: kata list / kata start 1
+cd lab && ./lab.sh     # then: kata list / kata start e0 / kata learn e0
 ```
 
-See [lab/README.md](lab/README.md).
+**Exercises** (`e00`-`e15`) are drills, one tool family each. Every
+exercise has:
 
-## Exercise Structure
+- `LEARN.md`: a thorough guide to the commands, with examples and a cheat sheet
+- `README.md`: the tasks, run on **practice files** created in `~/practice/eNN/`
+- `HINTS.md`, `SOLUTION.md`, and an automatic checker (`kata check eN`)
 
-Each exercise file contains:
-- A problem description
-- A code block for your solution
-- Solutions in collapsible details at the bottom
+| | Exercise | | Exercise |
+|---|---|---|---|
+| e00 | terminal shortcuts, history, job control | e08 | sed |
+| e01 | navigation: cd, ls, tree, paths | e09 | awk |
+| e02 | file operations, links, globs | e10 | find |
+| e03 | shell environment: compgen, type, PATH, aliases | e11 | account lookups: getent, compgen, id |
+| e04 | viewing files: cat, less, head, tail, wc | e12 | archives: tar, gzip, xz, zip |
+| e05 | cut, sort, uniq, tr, paste | e13 | system monitoring: ps, free, df, du, renice |
+| e06 | pipes, redirection, tee, xargs | e14 | networking: ip, ss, curl, nc, DNS |
+| e07 | grep and regular expressions | e15 | packages, services and logs |
 
-## Topics Covered
+**Challenges** (`01`-`10`) are realistic incidents that combine the tools:
+users/groups, permissions, finding big files, log analysis, resource-hogging
+processes, open ports, disk-full incidents, cron, backups and a security
+audit.
 
-### Core Exercises
-
-1. **00_terminal_shortcuts.md** - Terminal shortcuts (Ctrl+A, Ctrl+E, Alt+B, history, etc.)
-2. **01_navigation.md** - Directory navigation, file listing, path understanding
-3. **02_file_operations.md** - Creating, copying, moving, deleting files, permissions
-4. **03_text_processing.md** - Pipes, redirection, text processing tools
-5. **04_archives.md** - tar, gzip, zip - Creating and extracting archives
-6. **05_grep_sed_awk.md** - Pattern matching, text transformation, data processing
-7. **06_system_monitoring.md** - System information, process monitoring, disk/memory usage
-8. **07_network_commands.md** - Network connectivity, configuration, remote access
+See [lab/README.md](lab/README.md) for details.
 
 ## Reference Documentation
 
@@ -45,43 +45,17 @@ Comprehensive reference documentation is available in the `reference/` folder:
 
 ## How to Use
 
-1. Start with **00_terminal_shortcuts.md** to learn terminal navigation shortcuts
-2. Progress through exercises in numerical order
-3. If you need help, check the corresponding reference documentation
-4. Try to solve each exercise before viewing the solution
-5. Practice regularly to build muscle memory
-
-## Learning Path
-
-### Beginner
-1. Terminal Shortcuts (00_terminal_shortcuts.md)
-2. Navigation (01_navigation.md)
-3. File Operations (02_file_operations.md)
-
-### Intermediate
-4. Text Processing (03_text_processing.md)
-5. Archives (04_archives.md)
-6. System Monitoring (06_system_monitoring.md)
-
-### Advanced
-7. Grep, Sed, Awk (05_grep_sed_awk.md)
-8. Network Commands (07_network_commands.md)
+1. Start the lab: `cd lab && ./lab.sh`
+2. Work through the exercises in order: `kata start e0`, `kata learn e0`,
+   solve, `kata check e0`
+3. Use `kata hint eN` before `kata solution eN`
+4. When the exercises feel easy, move on to the challenges (`kata start 1`)
+5. Keep `reference/` open as a quick lookup
 
 ## Prerequisites
 
-- Linux operating system (Ubuntu, Debian, Fedora, Arch, etc.)
+- Docker (the lab runs Ubuntu 24.04 in a container)
 - Terminal access
-- Basic computer literacy
-
-## Running Solutions
-
-Copy the commands from the solutions and run them in your terminal:
-
-```bash
-# Copy commands and paste in terminal
-# Or save to a script and run:
-bash script.sh
-```
 
 ## Tips for Success
 

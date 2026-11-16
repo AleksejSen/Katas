@@ -1,14 +1,19 @@
-
-  ┌──────────────────────────────────────────────────────────────┐
-  │  cloud-vm-01  ·  Linux Kata Lab                              │
-  │                                                              │
-  │  kata list              show all challenges                  │
-  │  kata start <n>         set up challenge n and show the task │
-  │  kata learn <n>         read the guide for challenge n       │
-  │  kata check <n>         check your work                      │
-  │  kata hint <n>          get hints                            │
-  │  kata solution <n>      show a reference solution            │
-  │                                                              │
-  │  Answer files go in ~/answers/   ·   you have sudo           │
-  └──────────────────────────────────────────────────────────────┘
-
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │  cloud-vm-01  ·  Linux Kata Lab                                        │
+  │                                                                        │
+  │  There are two kinds of tasks:                                         │
+  │    EXERCISES   e0 ... e15   learn a group of commands step by step     │
+  │    CHALLENGES  1 ... 10     real admin problems, use what you learned  │
+  │  Do the exercises first, in order, starting with e0.                   │
+  │                                                                        │
+  │                         exercise e0         challenge 1                │
+  │  set up + show task     kata start e0       kata start 1               │
+  │  read the guide         kata learn e0       kata learn 1               │
+  │  get hints              kata hint e0        kata hint 1                │
+  │  check your work        kata check e0       kata check 1               │
+  │  show the solution      kata solution e0    kata solution 1            │
+  │                                                                        │
+  │  kata list   all exercises and challenges, with your progress          │
+  │                                                                        │
+  │  Files: ~/practice/  ·  answers: ~/answers/  ·  you have sudo          │
+  └────────────────────────────────────────────────────────────────────────┘

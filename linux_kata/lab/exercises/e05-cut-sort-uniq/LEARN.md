@@ -1,0 +1,189 @@
+# Learn: cut, sort, uniq, tr, paste, wc
+
+These small tools each do one thing to **lines of text**. Chained with
+pipes, they answer most "how many / which / top N" questions in seconds.
+The classic pattern:
+
+```bash
+extract | sort | uniq -c | sort -rn | head
+```
+
+---
+
+## 1. `cut`: select columns
+
+```bash
+cut -d, -f1 file.csv          # field 1, fields separated by ","
+cut -d, -f1,4 file.csv        # fields 1 and 4
+cut -d, -f2-4 file.csv        # fields 2 to 4
+cut -d, -f3- file.csv         # field 3 to the end
+cut -d: -f1,7 /etc/passwd     # username and shell
+cut -d, -f2 --complement f    # everything EXCEPT field 2
+cut -d, -f1,3 --output-delimiter=' | ' f
+cut -c1-5 file                # characters 1 to 5 of every line
+cut -c4-7 ids.txt             # characters 4 to 7
+cut -c1,3,5 file              # characters 1, 3 and 5
+cut -f2 file.tsv              # the default delimiter is TAB
+```
+
+Limits of `cut`: the delimiter is **one character**, and every occurrence
+counts, so two spaces in a row make an empty field. For columns separated by
+"any amount of whitespace" (like `ps` or `ls -l` output) use `awk '{print $2}'`.
+Another option is `tr -s ' '` to squeeze the spaces first:
+
+```bash
+ls -l | tr -s ' ' | cut -d' ' -f5,9    # size and name
+```
+
+## 2. `sort`
+
+```bash
+sort file             # alphabetical (by the locale's rules)
+sort -r file          # reverse
+sort -n file          # numeric: 2 before 10 (plain sort puts "10" before "2")
+sort -h file          # human sizes: 512 < 12K < 3.5M < 1G
+sort -V file          # version numbers: 1.9 < 1.10 < 2.0
+sort -u file          # unique: drop duplicate lines
+sort -f file          # ignore case
+sort -M file          # month names: Jan < Feb < ...
+sort -R file          # random shuffle (also: shuf)
+sort -o out file      # write to a file (safe even if out == file)
+sort -c file          # check if already sorted
+```
+
+### Sorting by a column: `-t` and `-k`
+
+```bash
+sort -t, -k4 file                 # by field 4 TO THE END OF THE LINE (careful)
+sort -t, -k4,4 file               # by field 4 only
+sort -t, -k4,4n file              # field 4, numerically
+sort -t, -k4,4nr file             # field 4, numerically, highest first
+sort -t, -k3,3 -k1,1 file         # by field 3, then by field 1 for ties
+sort -t: -k3,3n /etc/passwd       # users by UID
+sort -k2 file                     # fields separated by blanks (the default)
+sort -t, -k2,2 -k4,4nr file       # dept A-Z, inside a dept salary high->low
+```
+
+`-k4,4` means "start at field 4, end at field 4". Without `,4` the key runs to
+the end of the line, which gives surprising results. Options after the key
+(`n`, `r`, `h`) apply to that key only.
+
+**Locale:** in `en_US.UTF-8`, sort ignores punctuation and case in odd ways.
+For byte-by-byte, predictable sorting use `LC_ALL=C sort`.
+
+## 3. `uniq`: collapse duplicates
+
+`uniq` only compares **adjacent** lines, so **sort first**.
+
+```bash
+sort file | uniq            # each line once (same as sort -u)
+sort file | uniq -c         # prefix each line with its count
+sort file | uniq -d         # only lines that occur more than once
+sort file | uniq -u         # only lines that occur exactly once
+sort file | uniq -i         # ignore case when comparing
+uniq -f1 file               # skip the first field when comparing
+```
+
+### The top-N pattern
+
+```bash
+cut -d, -f2 staff.csv | sort | uniq -c | sort -rn          # count per value, most first
+cut -d, -f2 staff.csv | sort | uniq -c | sort -rn | head -3 # top 3
+```
+
+`uniq -c` pads the count with spaces (`      7 Engineering`). That's fine
+for reading. For further processing, `awk '{print $1}'` handles the padding.
+
+## 4. `tr`: translate or delete characters
+
+`tr` works on **characters** (not words) and reads **only stdin**.
+
+```bash
+tr 'a-z' 'A-Z' < file          # to upper case
+tr '[:upper:]' '[:lower:]'     # to lower case (locale-aware classes)
+tr ',' '\t' < a.csv > a.tsv    # comma -> TAB
+tr ':' '\n' <<< "$PATH"        # one PATH entry per line
+tr -d '\r' < win.txt           # delete carriage returns (Windows line endings)
+tr -d '[:digit:]'              # delete all digits
+tr -s ' '                      # squeeze runs of spaces into one
+tr -s '\n'                     # remove empty lines
+tr -cd '[:print:]\n'           # keep only printable chars (-c = complement)
+tr ' ' '\n' < text | sort | uniq -c | sort -rn   # word frequency
+```
+
+Classes: `[:alpha:] [:digit:] [:alnum:] [:upper:] [:lower:] [:space:] [:punct:] [:print:]`.
+
+## 5. `paste`: join files side by side
+
+```bash
+paste a.txt b.txt              # line 1 of a TAB line 1 of b, ...
+paste -d' ' first.txt last.txt # separator: space
+paste -d, a b c                # three files, comma-separated
+paste -s file                  # all lines of the file into ONE line (TAB-separated)
+paste -sd, file                # ... comma-separated: a,b,c
+paste -sd+ nums | bc           # sum a column of numbers: 1+2+3 -> bc computes it
+seq 1 10 | paste - - -         # three per row ("-" = stdin)
+```
+
+## 6. `wc`: counting
+
+```bash
+wc -l file      # lines
+wc -w file      # words
+wc -c file      # bytes
+wc -l < file    # only the number
+```
+
+## 7. `column`: pretty tables
+
+```bash
+column -t -s, employees.csv     # align CSV columns for reading
+mount | column -t
+column -t -s: /etc/passwd | less -S
+```
+
+## 8. More helpers worth knowing
+
+```bash
+nl file                 # number lines
+rev file                # reverse each line's characters
+shuf -n 3 file          # 3 random lines
+fold -w 40 file         # wrap at 40 characters
+expand / unexpand       # tabs <-> spaces
+comm -12 a.sorted b.sorted   # lines in both sorted files (-23: only in a, -13: only in b)
+join -t, a.csv b.csv    # join two sorted files on the first field (like SQL)
+bc / awk                # arithmetic: echo '3.5*2' | bc -l
+```
+
+### Header lines
+
+```bash
+tail -n +2 data.csv | sort -t, -k4,4n         # skip the header
+(head -n1 data.csv; tail -n +2 data.csv | sort -t, -k4,4n)   # keep it on top
+```
+
+## 9. Worked examples
+
+```bash
+# Users with a real login shell, sorted
+cut -d: -f1,7 /etc/passwd | grep -v nologin | sort
+
+# How many users use each shell?
+cut -d: -f7 /etc/passwd | sort | uniq -c | sort -rn
+
+# The 5 biggest files in /var/log (du output: size TAB name)
+du -ah /var/log 2>/dev/null | sort -hr | head -5
+
+# Total of column 4 of a CSV without the header
+tail -n +2 data.csv | cut -d, -f4 | paste -sd+ | bc
+```
+
+## Cheat sheet
+
+```
+cut -d, -f1,3  -f2-  -c4-7  --complement  --output-delimiter
+sort -n -r -h -V -u -f  -t, -k3,3  -k4,4nr   LC_ALL=C sort
+sort | uniq -c | sort -rn | head      uniq -d -u -i
+tr a-z A-Z   tr -d '\r'   tr -s ' '   tr ',' '\t'   tr ':' '\n'
+paste -d' ' a b   paste -sd+ | bc   column -t -s,   comm  join
+```

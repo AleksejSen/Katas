@@ -2,32 +2,42 @@
 # kata - challenge runner for the Linux Kata Lab
 set -euo pipefail
 
-KATA_DIR=/kata/challenges
+KATA_DIRS=(/kata/exercises /kata/challenges)
 STATE_DIR=/var/lib/kata
 
 usage() {
     cat <<'EOF'
-Usage: kata <command> [challenge]
+Usage: kata <command> <id>
 
-  list              list challenges and their status
-  start <n>         set up challenge <n> (fresh scenario) and show the task
-  task <n>          show the task again
-  learn <n>         read the learning guide (LEARN.md)
-  hint <n>          show hints
-  check <n>         check your work
-  solution <n>      show a reference solution
-  reset <n>         same as start: rebuild the scenario from scratch
+  <id> is what the ID column of `kata list` shows:
+    e0 ... e15   exercises  - drills, one tool family each (start here)
+    1  ... 10    challenges - real admin problems, use what you learned
 
-<n> can be the number (3, 03) or the full name (03-biggest-files).
+  list              show every exercise and challenge with its ID
+  start <id>        set it up (fresh files) and show the task
+  learn <id>        read the guide: the commands explained with examples
+  task <id>         show the task again
+  hint <id>         show hints
+  check <id>        check your work
+  solution <id>     show a reference solution
+  reset <id>        same as start: rebuild it from scratch
+
+Example:  kata start e0   ->  kata learn e0   ->  kata check e0
 EOF
 }
 
 resolve() {
     local arg=$1 match
+    if [[ -z $arg ]]; then
+        echo "kata: give an ID, e.g. 'kata $cmd e0' (all IDs: kata list)" >&2
+        exit 1
+    fi
     [[ $arg =~ ^[0-9]$ ]] && arg="0$arg"
-    match=$(find "$KATA_DIR" -mindepth 1 -maxdepth 1 -type d -name "${arg}*" | sort | head -n1)
+    [[ $arg =~ ^[eE]([0-9])$ ]] && arg="e0${BASH_REMATCH[1]}"
+    arg=${arg,}
+    match=$(find "${KATA_DIRS[@]}" -mindepth 1 -maxdepth 1 -type d -name "${arg}*" | sort | head -n1)
     if [[ -z $match ]]; then
-        echo "kata: no challenge matches '$1' (try: kata list)" >&2
+        echo "kata: nothing matches '$1' (use an ID from: kata list)" >&2
         exit 1
     fi
     echo "$match"
@@ -36,6 +46,18 @@ resolve() {
 show() {
     # Render markdown in a pager; fall back to cat when not on a terminal
     if [[ -t 1 ]]; then less -R "$1"; else cat "$1"; fi
+}
+
+# Stop background processes left by other exercises (their cleanup.sh)
+cleanup_others() {
+    local kd d
+    for kd in "${KATA_DIRS[@]}"; do
+        for d in "$kd"/*/; do
+            d=${d%/}
+            [[ $d == "$1" || ! -f $d/cleanup.sh ]] && continue
+            sudo bash "$d/cleanup.sh" &>/dev/null || true
+        done
+    done
 }
 
 status_of() {
@@ -52,19 +74,30 @@ shift || true
 
 case $cmd in
     list)
-        printf "\n  %-24s %-9s %s\n" "CHALLENGE" "STATUS" "TITLE"
-        printf "  %-24s %-9s %s\n" "---------" "------" "-----"
-        for d in "$KATA_DIR"/*/; do
-            name=$(basename "$d")
-            title=$(head -n1 "$d/README.md" | sed 's/^# *//')
-            printf "  %-24s %-9s %s\n" "$name" "$(status_of "$name")" "$title"
+        for kd in "${KATA_DIRS[@]}"; do
+            [[ -d $kd ]] || continue
+            if [[ $kd == */exercises ]]; then
+                printf "\n  EXERCISES - drills, one tool family each. Start here.\n"
+            else
+                printf "\n  CHALLENGES - real admin problems. Do these after the exercises.\n"
+            fi
+            printf "\n  %-5s %-9s %s\n" "ID" "STATUS" "TITLE"
+            printf "  %-5s %-9s %s\n" "--" "------" "-----"
+            for d in "$kd"/*/; do
+                name=$(basename "$d")
+                num=${name%%-*}
+                if [[ $num == e* ]]; then id="e$((10#${num#e}))"; else id=$((10#$num)); fi
+                title=$(head -n1 "$d/README.md" | sed 's/^# *//')
+                printf "  %-5s %-9s %s\n" "$id" "$(status_of "$name")" "$title"
+            done
         done
-        echo
+        printf "\n  To begin:  kata start e0      (then: kata learn e0, kata check e0)\n\n"
         ;;
     start|reset)
-        dir=$(resolve "${1:?challenge required}")
+        dir=$(resolve "${1:-}")
         name=$(basename "$dir")
         echo "Setting up $name ..."
+        cleanup_others "$dir"
         sudo rm -rf "$STATE_DIR/$name"
         sudo mkdir -p "$STATE_DIR/$name"
         sudo chmod 700 "$STATE_DIR/$name"
@@ -73,16 +106,16 @@ case $cmd in
         sleep 1
         show "$dir/README.md"
         ;;
-    task)    dir=$(resolve "${1:?challenge required}"); show "$dir/README.md" ;;
-    learn)   dir=$(resolve "${1:?challenge required}"); show "$dir/LEARN.md" ;;
-    hint)    dir=$(resolve "${1:?challenge required}"); show "$dir/HINTS.md" ;;
+    task)    dir=$(resolve "${1:-}"); show "$dir/README.md" ;;
+    learn)   dir=$(resolve "${1:-}"); show "$dir/LEARN.md" ;;
+    hint)    dir=$(resolve "${1:-}"); show "$dir/HINTS.md" ;;
     solution)
-        dir=$(resolve "${1:?challenge required}")
+        dir=$(resolve "${1:-}")
         read -r -p "Show the solution? Try 'kata hint' first. [y/N] " ok
         [[ $ok == [yY]* ]] && show "$dir/SOLUTION.md"
         ;;
     check)
-        dir=$(resolve "${1:?challenge required}")
+        dir=$(resolve "${1:-}")
         name=$(basename "$dir")
         if ! sudo test -d "$STATE_DIR/$name"; then
             echo "Challenge not started yet. Run: kata start $name"
@@ -91,6 +124,7 @@ case $cmd in
         echo "Checking $name ..."
         if sudo STATE="$STATE_DIR/$name" bash "$dir/check.sh"; then
             sudo touch "$STATE_DIR/$name/passed"
+            [[ -f $dir/cleanup.sh ]] && sudo bash "$dir/cleanup.sh" &>/dev/null
             echo -e "\n\e[32mAll checks passed. Well done!\e[0m"
         else
             echo -e "\n\e[31mSome checks failed. Keep going (kata hint $name).\e[0m"

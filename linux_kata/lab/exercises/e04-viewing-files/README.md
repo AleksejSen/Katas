@@ -1,0 +1,38 @@
+# Viewing files: cat, less, head, tail, wc and friends
+
+**Scenario:** an application misbehaves. Its logs and config are in
+`~/practice/e04/`. Read them efficiently: the first lines, the last lines,
+a range in the middle, a live log, invisible characters, a binary blob.
+
+Practice files: `~/practice/e04/` · Answers: `~/answers/e04/`
+
+Save **command output** as the answer, e.g. `head -n 3 app.log > ~/answers/e04/q1`.
+
+---
+
+## Tasks
+
+All files are in `~/practice/e04/`.
+
+1. Save the **first 15 lines** of `app.log` to `q1`.
+2. Save the **last 5 lines** of `app.log` to `q2`.
+3. Save **lines 100 to 110** (inclusive, 11 lines) of `app.log` to `q3`.
+4. Save everything **from line 995 to the end** of `app.log` to `q4`.
+5. How many **lines** does `app.log` have? Save **just the number** to `q5`.
+6. How many **bytes** is `app.log`? Just the number, to `q6`.
+7. Open `app.log` in **`less`**, search for `checksum mismatch` and find
+   its **line number** (`less -N`, or press `=`). Save the number to `q7`.
+8. Save the **first 3 lines** of `app.log` **in reverse order** (last line
+   of the file first) to `q8`.
+9. `config.ini` contains one **TAB** character where everything else uses
+   spaces, and that breaks the parser. On which line is it? Show the
+   invisible characters, then save the line number to `q9`.
+10. `firmware.bin` is a binary file. Somewhere inside it there is a text
+    `FWVER=...`. Save the version (the part after `=`) to `q10`.
+11. `logs/` contains several `.log` files. Save the **total** number of lines
+    across all of them to `q11`.
+12. `live.log` is being written to **right now**. Follow it with `tail -f`.
+    Every few seconds an `ALERT` line with a code appears. Save the code
+    to `q12`. Stop following with `Ctrl+C`.
+
+When you are done: `kata check e4`. Stuck? `kata hint e4`.
