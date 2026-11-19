@@ -33,6 +33,8 @@ As this is an advanced exercise, there are no specific steps to follow and no si
 
 ## Commands explained
 
+### Inspecting the repo
+
 | Command | Useful variants | What it does |
 | --- | --- | --- |
 | `ls -l`, `tail -n +1 *` | | Shell commands, not git. They list the files and print every file with a `==> name <==` header so you can see the current content. |
@@ -40,13 +42,28 @@ As this is an advanced exercise, there are no specific steps to follow and no si
 | `git log --stat` | | Shows which files each commit changed. Use it to find the commit that added `private.secret` and the one that also added `other.code`. |
 | `git log --patch` (`-p`) | `git log -p -- hello.code` | Shows the full diff of each commit. You can limit it to one file with `-- <path>`. |
 | `git show <commit>` | `git show HEAD~3` | Shows a single commit and its diff. |
+
+### Running the rebase
+
+| Command | Useful variants | What it does |
+| --- | --- | --- |
 | `git rebase -i <ref>` | `git rebase --interactive v0.0` | Opens the todo list ("recipe") of all commits after `<ref>`, oldest first. Change the word in front of each line to tell git what to do, then save and close the editor. Git rebuilds the history and moves `master` to the result. |
-| todo command `pick` (`p`) | | Keep the commit as it is. |
-| todo command `reword` (`r`) | | Keep the changes, but open the editor so you can change the message. |
-| todo command `squash` (`s`) | | Melt this commit into the commit above it and open the editor with both messages so you can combine them. |
-| todo command `fixup` (`f`) | `fixup -C` (keep this commit's message instead) | Like `squash`, but silently discards this commit's message. |
-| todo command `drop` (`d`) | or delete the line | Remove the commit from the history completely. |
-| todo command `edit` (`e`) | | Apply the commit and then pause the rebase so you can amend or split it, for example with `git reset HEAD^` followed by several commits. |
+
+### Todo list commands
+
+| Command | Useful variants | What it does |
+| --- | --- | --- |
+| `pick` (`p`) | | Keep the commit as it is. |
+| `reword` (`r`) | | Keep the changes, but open the editor so you can change the message. |
+| `squash` (`s`) | | Melt this commit into the commit above it and open the editor with both messages so you can combine them. |
+| `fixup` (`f`) | `fixup -C` (keep this commit's message instead) | Like `squash`, but silently discards this commit's message. |
+| `drop` (`d`) | or delete the line | Remove the commit from the history completely. |
+| `edit` (`e`) | | Apply the commit and then pause the rebase so you can amend or split it, for example with `git reset HEAD^` followed by several commits. |
+
+### Controlling and recovering
+
+| Command | Useful variants | What it does |
+| --- | --- | --- |
 | `git rebase --continue` / `--abort` | | `--continue` resumes after an `edit` stop or a resolved conflict. `--abort` restores the branch exactly as it was before the rebase. |
 | `git reset HEAD^` | (mixed reset, which is the default) | During an `edit` stop, this moves HEAD back one commit and keeps that commit's changes as unstaged files, so you can commit them again in smaller pieces. |
 | `git reflog` / `git reset --hard ORIG_HEAD` | | Find the history from before the rebase, and jump back to it if you made a mess. |
