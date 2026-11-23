@@ -3,7 +3,7 @@
 Practice on a disposable Ubuntu 24.04 machine called `cloud-vm-01`. There
 are two tracks:
 
-- **Exercises** (`e00`-`e15`): one tool family each (navigation, cut/sort,
+- **Exercises** (`e00`-`e16`): one tool family each (navigation, cut/sort,
   grep, awk, find, getent/compgen, networking ...). Each one comes with a
   thorough guide to the commands and **practice files** to work on.
 - **Challenges** (`01`-`10`): realistic incidents that combine those tools.
@@ -62,8 +62,9 @@ checked by inspecting the machine. You have passwordless
 | e13 | System monitoring | `uname`, `nproc`, `free`, `df -T`, `du`, `/etc/os-release`, `ps -o/--sort`, `pgrep`, `renice`, `pkill` |
 | e14 | Networking | `ip addr/link/route`, `/etc/resolv.conf`, `ss -tlnp`, `curl -I/-w/-d/-O`, `nc`, `sha256sum -c`, `getent hosts`, `ping` |
 | e15 | Packages, services, logs | `dpkg -l/-S/-L`, `apt install`, `service`, `zcat -f`/`zgrep`, logrotate, `systemctl`/`journalctl` |
+| e16 | tmux | sessions (`new -s`, `attach -t`, `ls`, `kill-session`), detach, windows, panes, moving panes (`break-pane`, `join-pane`), copy mode, `capture-pane`, `send-keys`, `~/.tmux.conf` |
 
-Suggested order: e00 → e15, then the challenges.
+Suggested order: e00 → e16, then the challenges.
 
 ## Challenges
 
@@ -123,7 +124,7 @@ rather than `systemctl`.
 
 ### Adding an exercise
 
-Create `exercises/e16-something/` with the same six files. Scripts start
+Create `exercises/e17-something/ with the same six files. Scripts start
 with `source "$(dirname "$0")/../lib.sh"`. `fresh_dirs` creates
 `$P` (`~/practice/eNN`) and `$A` (`~/answers/eNN`), and `give_to_student`
 hands them to the student. In `check.sh`, use `check_output qN EXPECTED

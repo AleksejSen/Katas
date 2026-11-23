@@ -112,27 +112,9 @@ We found some resources that may assist you in understanding this feature of Git
 * https://github.com/git/git/blob/master/contrib/subtree/git-subtree.txt
 * https://blog.developer.atlassian.com/the-power-of-git-subtree/
 
-## Commands explained
+## Learn
 
-| Command | Variants used here | What it does |
-| --- | --- | --- |
-| `git remote add` | `git remote add component ../component/.git` | Saves a short name (`component`) for another repository's URL/path so you can fetch from and push to it by name. |
-| `git remote -v` | | Lists remotes with their fetch and push URLs. |
-| `git subtree add` | `git subtree add --prefix component component master`, add `--squash` | Fetches `master` from the `component` remote and creates a merge commit that puts its files under the folder `component/`. The component's full history becomes part of product's history (unless `--squash`, which adds it as one squashed commit). Needs a clean working tree. |
-| `git subtree pull` | `git subtree pull --prefix component component master`, `-m "msg"`, `--squash` | Fetches new commits from the component and merges them into the `component/` folder with a merge commit (an editor may open for the message). |
-| `git subtree push` | `git subtree push --prefix component component patch` | Splits out the commits of product that touched `component/`, rewrites them as if `component/` were the root folder, and pushes the result to branch `patch` of the component remote. |
-| `git subtree split` | `git subtree split --prefix component -b component-only` | Does the "extract" part of `push` without pushing: creates a branch containing only the history of that folder. Useful to turn a folder into its own repository. |
-| `git log` | `git log --graph --oneline --all` | Shows the graph; after `subtree add` you see two root commits joined by a merge commit. |
-| `git branch` | `git branch -a` (in `component`) | Lists branches. After `subtree push` the component repo has a new `patch` branch. |
-| `git merge` (in `component`) | `git merge patch` | Integrates the pushed patch into the component's `master`. |
-
-## Concepts
-
-- **Subtree = copied files + merged history**: Unlike a submodule, the component's files are stored directly in the product repository. Anyone who clones `product` gets everything, no extra commands needed.
-- **Prefix**: The folder (`component/`) where the other repository's root is placed. Git uses it to map paths between the two repositories when pulling and pushing.
-- **Unrelated histories joined by a merge**: `subtree add` creates a merge commit whose second parent is the component's tip. That is why `git log --graph` shows two separate roots (`1st product commit`, `1st component commit`).
-- **Splitting**: To give changes back, `subtree push`/`split` builds **new commits** that contain only the changes inside the prefix, with the prefix removed from the paths. Their ids differ from the product commits.
-- **`--squash`**: Keeps product's history small by storing each upstream update as one squashed commit. Use it consistently for `add` and `pull`, either always or never.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -203,8 +185,3 @@ cd exercise/product
 
 </details>
 
-## Real-world use
-
-- Use subtree to vendor a library into a project when consumers should get a single, self-contained repository, or use `git subtree split` to extract a folder of a monorepo into its own repository with its history.
-- Prefer `--squash` when you only care about the upstream's current state, not its full history.
-- `subtree push` creates new commits but never rewrites the upstream branch. Push to a new branch and let the upstream merge it, rather than forcing anything onto shared branches.

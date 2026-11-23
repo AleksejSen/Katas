@@ -72,6 +72,10 @@ Bash saves your commands to `~/.bash_history` when the shell exits.
 | `history -c` | clear this shell's history |
 | `history -r` | re-read `~/.bash_history` into this shell |
 | `history -a` | append this shell's new commands to the file now |
+| `fc` | open the last command in `$EDITOR`. Save and quit to run the edited version. Handy for fixing a multi-line heredoc |
+| `fc -2` / `fc 512` / `fc ssh` | same for the one before last (`-1` = last) / number 512 in `history` / the latest starting with `ssh` |
+| `fc -l` | list the last 16 commands (like `history`) |
+| `fc -s` | re-run the last command without editing. `fc -s foo=bar` swaps text first |
 
 Useful settings for `~/.bashrc`:
 
@@ -169,6 +173,7 @@ move     Ctrl+A start   Ctrl+E end   Alt+B / Alt+F word   Ctrl+XX toggle
 delete   Ctrl+U to start  Ctrl+K to end  Ctrl+W word back  Alt+D word fwd
 paste    Ctrl+Y   (Alt+Y cycles)        undo Ctrl+_
 history  Ctrl+R search  !! last cmd  !$ last arg  !* all args  ^a^b fix
+fc       fc edit last  fc -2 before last  fc 512 by number  fc -l list
 jobs     Ctrl+C stop  Ctrl+Z pause  bg  fg  jobs  cmd &  kill %1  disown
 screen   Ctrl+L clear  Ctrl+S freeze  Ctrl+Q unfreeze  Ctrl+D EOF/logout
 edit     Ctrl+X Ctrl+E open in $EDITOR   Alt+. last arg (repeat for older)

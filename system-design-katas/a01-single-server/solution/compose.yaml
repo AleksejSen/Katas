@@ -1,0 +1,16 @@
+# Kata A01 solution: copy it over the kata's compose.yaml to compare (cp solution/compose.yaml .)
+
+services:
+  web:
+    build: ../common/app
+    image: sdk-app
+    ports:
+      - "8080:8000"
+    environment:
+      DATABASE_URL: sqlite:///data/app.db
+    volumes:
+      - appdata:/data          # the database file now outlives the container
+    restart: unless-stopped    # restart after a crash; `on-failure` would also pass
+
+volumes:
+  appdata:

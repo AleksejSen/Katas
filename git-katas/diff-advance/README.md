@@ -30,27 +30,9 @@ Run `source setup.sh` or `bash setup.sh` or `./setup.sh` (or `.\setup.ps1` in Po
 - `grep`
 - `xargs`
 
-## Commands explained
+## Learn
 
-| Command | Important flags / variants | What it does |
-|---|---|---|
-| `git diff` | | With no arguments: compares the **working directory** with the **staging area** (unstaged changes only). With a clean working tree, as right after setup, it prints nothing. |
-| `git diff --staged` | `--cached` (same) | Compares the staging area with the last commit (what `git commit` would record). |
-| `git diff <commit>` | | Compares that commit with your **working directory**. Example: `git diff master` shows how your current files differ from `master`. |
-| `git diff <A> <B>` | `A..B` (same thing) | Compares two commits/branches; the output shows how to turn A into B (`-` lines are in A, `+` lines are in B). Example: `git diff master pipeline-improvement` |
-| `git diff A...B` | three dots | Compares B with the merge base of A and B, i.e. only what changed on B since it branched off A (what a pull request shows). |
-| `--word-diff` | `--word-diff=color`, `--word-diff=plain` | Shows changes word by word instead of whole lines: `[-removed-]{+added+}` in plain mode, or only colors in `color` mode. Example: `git diff --word-diff master` |
-| `--name-only` | `--name-status`, `--stat` | Prints only the names of changed files (`--name-status` adds `M`/`A`/`D`, `--stat` adds a change summary). Example: `git diff --name-only master` |
-| `git diff ... -- <path>` | | Limits the diff to certain files. Example: `git diff master -- step1.pipeline` |
-| `grep <pattern>` | | (Shell) keeps only input lines matching the pattern. |
-| `xargs <cmd>` | | (Shell) turns input lines into arguments for `<cmd>`, e.g. `xargs cat` runs `cat file1 file2 ...`. |
-
-## Concepts
-
-- **What is compared depends on the arguments**: no argument = working tree vs. index; `--staged` = index vs. HEAD; one commit = that commit vs. working tree; two commits = commit vs. commit.
-- **Direction matters**: `git diff A B` describes the change from A to B. Swapping the arguments swaps every `+` and `-`.
-- **Branch names are just pointers to commits**, so `git diff master pipeline-improvement` compares the snapshots at the tips of these branches.
-- **Diff output is machine friendly**: options like `--name-only` make it easy to pipe into other tools to act only on changed files.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -109,8 +91,3 @@ Start inside `exercise/` after `source setup.sh`. `master` has "Initial commit" 
 
 </details>
 
-## Real-world use
-
-- Review your work before committing (`git diff`, then `git diff --staged`) and before opening a pull request (`git diff master...my-branch`).
-- `--word-diff` is great for prose, docs and long config lines where a single word changed.
-- In CI, `git diff --name-only origin/main...HEAD` can select which services/tests to build. Tip: quote patterns in `grep` and prefer `grep '\.pipeline$'` to match the extension exactly.

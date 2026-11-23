@@ -27,24 +27,9 @@ You can use `git log -p` or `git show` to inspect the contents of commits and fi
 - `git show`
 - `git commit --amend`
 
-## Commands explained
+## Learn
 
-| Command | Useful variants | What it does |
-| --- | --- | --- |
-| `git status` | `git status -s` (short format) | Shows which files are untracked, modified, or staged. It only reads the repository and changes nothing. Example: after setup, `bar.txt` is listed as untracked (`?? bar.txt`). |
-| `git add <file>` | `git add bar.txt`, `git add .` | Copies the current content of a file from the working directory into the staging area (index), so it is included in the next commit. |
-| `git log` | `--oneline`, `--graph`, `-p` / `--patch`, `--stat` | Lists the commits reachable from HEAD. `-p` also prints the diff that each commit introduced, and `--stat` prints only the names of the changed files. Example: `git log -p`. |
-| `git show [<commit>]` | `git show`, `git show HEAD`, `git show --stat` | Shows one commit (HEAD by default): its metadata, message and diff. |
-| `git commit --amend` | `--no-edit` (keep the message), `-m "new message"` | Replaces the last commit with a new one. The new commit is made from the current staging area, has the same parent, and starts with the old message so you can edit it. The old commit is not deleted, but no branch points to it any more (you can still find it with `git reflog`). Example: `git add bar.txt && git commit --amend --no-edit`. |
-| `git reflog` | `git reflog show HEAD` | Lists every position HEAD has pointed to. Use it to find the commit as it was before you amended it. |
-
-## Concepts
-
-- **Commits are immutable.** `--amend` does not change the old commit. It creates a **new commit with a new hash** and moves the branch (`master`) to it. Anything that pointed at the old hash (a tag, a remote branch, a colleague's clone) still points at the old commit.
-- **Three trees.** The working directory holds your files, the staging area (index) holds what the next commit will contain, and HEAD is the last commit. `git commit --amend` builds the replacement commit from the index, so stage the change you forgot first.
-- **Amend only touches the tip.** It only rewrites the most recent commit. To change older commits, use `git rebase -i` (see the squashing and reorder-the-history katas).
-- **Amending with nothing staged** still rewrites the commit, which is a handy way to fix only the message. The commit normally gets a new hash because the committer timestamp changes. Within the same second, the hash can come out identical.
-- **The reflog is your safety net.** `git reflog` shows `commit (initial)` followed by one `commit (amend)` entry for each amend, so you can always go back with `git reset --hard <old-hash>`.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -107,8 +92,3 @@ You can use `git log -p` or `git show` to inspect the contents of commits and fi
 
 </details>
 
-## Real-world use
-
-- You just committed and noticed a forgotten file, a typo, or a bad commit message: stage the fix and run `git commit --amend` (add `--no-edit` to keep the message).
-- During code review, people often amend their latest commit and then update the pull request with `git push --force-with-lease`.
-- **Safety:** do not amend a commit that you have already pushed to a shared branch. Other people have the old hash, so their history and yours will diverge. If you must update a pushed commit, use `git push --force-with-lease` rather than `--force`, and only on branches that you own.

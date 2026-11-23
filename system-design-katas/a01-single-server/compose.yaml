@@ -1,0 +1,13 @@
+# Kata A01: the whole system on one server. The task is in README.md.
+#
+# One container runs the web app AND its database (an SQLite file at /data/app.db).
+# This is where every system starts, and where every weakness is easy to see.
+
+services:
+  web:
+    build: ../common/app
+    image: sdk-app
+    ports:
+      - "8080:8000"            # host:container
+    environment:
+      DATABASE_URL: sqlite:///data/app.db

@@ -1,0 +1,39 @@
+# Kata A02 solution: copy it over the kata's compose.yaml to compare (cp solution/compose.yaml .)
+
+services:
+  web:
+    build: ../common/app
+    image: sdk-app
+    ports:
+      - "8080:8000"
+    environment:
+      DATABASE_URL: postgresql://app:secret@db:5432/app   # "db" = service name, resolved by Docker DNS
+    depends_on:
+      db:
+        condition: service_healthy                      # wait until Postgres accepts connections
+    networks: [frontend, backend]
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret                         # fine for a kata, use secrets in real life
+      POSTGRES_DB: app
+    command: ["postgres", "-c", "log_connections=on", "-c", "log_min_duration_statement=100"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+    networks: [backend]                                 # not on frontend, no ports: unreachable from outside
+    restart: unless-stopped
+
+networks:
+  frontend:
+  backend:
+
+volumes:
+  pgdata:

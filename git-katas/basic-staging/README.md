@@ -61,27 +61,9 @@ You can set up aliases as such:
 `git config --global alias.lol 'log --oneline --graph --all'`
 This might be useful to you.
 
-## Commands explained
+## Learn
 
-| Command | Variants used here | What it does |
-| --- | --- | --- |
-| `git diff` | `git diff`, `git diff file.txt` | Shows the changes in the **working directory** that are **not yet staged** (working directory compared to the staging area). Empty output means everything you changed is already staged (or nothing changed). |
-| `git diff --staged` | also spelled `git diff --cached` | Shows the changes that are **staged** and will go into the next commit (staging area compared to the last commit, `HEAD`). |
-| `git add <file>` | `git add file.txt` | Copies the current working-directory version of the file into the staging area. |
-| `git status` | `git status`, `git status -s` | Summarises both diffs above: *Changes to be committed* (staged) and *Changes not staged for commit* (working directory). A file listed in both sections has different content in all three areas. |
-| `git restore --staged <file>` | `git restore --staged file.txt`. Older equivalent: `git reset HEAD file.txt` | **Unstages** the file: the staging area copy is reset to the version in `HEAD`. Your working directory is **not** touched, so no work is lost. |
-| `git restore <file>` | `git restore file.txt`. Older equivalent: `git checkout -- file.txt` | **Discards** unstaged changes: overwrites the working-directory file with the version from the staging area. This permanently throws away your uncommitted edits. |
-| `git commit -m "msg"` | `git commit -m "3"` | Records the staging area as a new commit and moves the branch forward. |
-| `git log` | `git log --oneline`, `git log -n 5`, `git log --oneline --graph` | Shows the commit history of the current branch. |
-| `git config --global alias.<name>` | `git config --global alias.lol 'log --oneline --graph --all'` | Creates a shortcut, so `git lol` runs `git log --oneline --graph --all`. |
-
-## Concepts
-
-- **Three trees:** every file can exist in three versions at once: in `HEAD` (last commit), in the staging area (index), and in the working directory. `git diff` compares working directory vs index, `git diff --staged` compares index vs `HEAD`.
-- **Why `git diff --staged` is empty at first:** right after `echo 2 > file.txt`, nothing has been staged, so the index still equals `HEAD`. Only the working directory differs.
-- **Staging stores content, not a reference to the file:** after `git add` (content `2`) followed by `echo 3 > file.txt`, the index holds `2` and the working directory holds `3`. A commit at this point would record `2`.
-- **Unstage vs discard:** `git restore --staged` is safe (it only changes the index), while `git restore` without `--staged` overwrites your working file and cannot be undone.
-- **`git restore` restores from the index by default:** if nothing is staged, the index equals `HEAD`, so the file goes back to its last committed content.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -153,8 +135,3 @@ All commands are run inside `basic-staging/exercise` after `source setup.sh`. Th
 
 </details>
 
-## Real-world use
-
-- Before committing, run `git diff --staged` to review exactly what will go into the commit, and `git diff` to see what you are leaving out.
-- Accidentally staged a file (for example a config file with secrets)? `git restore --staged <file>` takes it out of the next commit without losing your edits.
-- Be careful with `git restore <file>` (and `git checkout -- <file>`): uncommitted changes it discards cannot be recovered. If unsure, use `git stash` instead so you can get them back.

@@ -1,0 +1,41 @@
+# Kata A03 solution: copy it over the kata's compose.yaml to compare (cp solution/compose.yaml .)
+
+services:
+  web:
+    build: ../common/app
+    image: sdk-app
+    cpus: 1.0                  # vertical: one full core. More does not help this app (see LEARN.md)
+    deploy:
+      replicas: 3              # horizontal: three servers
+    ports:
+      - "8080-8082:8000"       # one host port per replica: clients must know all three
+    environment:
+      DATABASE_URL: postgresql://app:secret@db:5432/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [frontend, backend]
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: app
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+    networks: [backend]
+    restart: unless-stopped
+
+networks:
+  frontend:
+  backend:
+
+volumes:
+  pgdata:

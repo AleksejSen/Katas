@@ -13,7 +13,6 @@ Git can cherry pick either a single commit or a range of commits from a branch.
 
 ## The task
 
-
 We currently have this git history in our exercise repository :
 
     A - B - C - D         master
@@ -61,24 +60,9 @@ Reference: https://git-scm.com/docs/git-cherry-pick
 - `git reset --hard <ref>`
 - `git log --oneline --graph --all`
 
-## Commands explained
+## Learn
 
-| Command | Useful variants | What it does |
-| --- | --- | --- |
-| `git log` | `--oneline`, `--graph`, `--all` | Shows commit history. `--oneline` prints one short line per commit, `--graph` draws the branch lines, `--all` includes every branch, not just the one you are on. Example: `git log --oneline --graph --all` |
-| `git cherry-pick <commit>` | `git cherry-pick <hash>` | Takes the changes introduced by one commit and replays them as a **new** commit on top of your current branch (`HEAD`). The new commit has the same message and content change but a new hash, because it has a different parent. Example: `git cherry-pick 1a2b3c4` |
-| `git cherry-pick <from>^..<to>` | `A..B`, `A^..B` | Cherry-picks a range of commits, oldest first. `A..B` means "commits reachable from B but not from A", so A itself is excluded. Writing `A^..B` starts from A's parent so A is included. Example: `git cherry-pick 1a2b3c4^..5d6e7f8` |
-| `git cherry-pick --continue` / `--abort` | | If a cherry-pick hits a conflict, fix the files, `git add` them and run `--continue`, or run `--abort` to go back to how things were before. |
-| `git reset --hard <ref>` | `HEAD^`, `HEAD~1`, `<hash>` | Moves the current branch to `<ref>` and makes the staging area and working directory match it exactly. Commits after `<ref>` are no longer on the branch, and uncommitted changes are thrown away. Example: `git reset --hard HEAD^` |
-| `cat <file>` | | Not a git command. It prints a file's contents so you can see what a commit changed. Example: `cat names.txt` |
-
-## Concepts
-
-- **Cherry-picking copies a change, not a commit.** Git works out the diff that a commit introduced compared with its parent and applies that diff to your current branch, making a brand-new commit with a new hash. The original commit on `feature` stays where it is.
-- **Commit hashes depend on their parent.** The cherry-picked F on `master` has a different hash from F on `feature`, even though the change and message are the same, because its parent is different (D instead of E).
-- **Range notation `A..B`** means "everything reachable from B that is not reachable from A". The left side is therefore *excluded*, which is why `F^..G` (F's parent up to G) is needed to include F.
-- **`HEAD^` / `HEAD~1`** means "the parent of the commit HEAD points to". It is a handy relative reference that saves you copying hashes.
-- **`reset --hard` moves the branch pointer.** It is a quick way to undo local commits that you have not shared yet, but it also throws away uncommitted work, so use it carefully.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -133,8 +117,3 @@ Reference: https://git-scm.com/docs/git-cherry-pick
 
 </details>
 
-## Real-world use
-
-- Backporting a bug fix: a fix was committed on a development branch and you need just that commit on a release or `main` branch, without merging everything else.
-- Rescuing a single good commit from an abandoned or experimental branch.
-- Safety tip: cherry-picking creates duplicate changes with different hashes. If the source branch is merged later, git usually handles this fine, but conflicts can appear. Prefer merging when you need *all* of a branch's changes. Only `reset --hard` away commits you have not pushed yet.

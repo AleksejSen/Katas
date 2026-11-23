@@ -18,26 +18,9 @@ We'll do this by setting up `merge-tst-files.sh` as a _merge driver_ for `.tst` 
 5. Check the output to verify that the `merge-tst-files.sh` script was used to resolve the conflict.
 6. Can you commit/push your merge driver configuration? If not, how else would you distribute it?
 
-## Commands explained
+## Learn
 
-| Command | Variants used here | What it does |
-| --- | --- | --- |
-| `git config` | `git config merge.tst.name "TST merge driver"`, `git config merge.tst.driver "merge-tst-files.sh %O %A %B"` | Writes settings into `.git/config` (use `--global` for `~/.gitconfig`). A `merge.<name>.driver` entry defines a custom merge driver called `<name>`. Git runs the command through the shell and replaces `%O` (ancestor/base version), `%A` (current version, *ours*) and `%B` (other version, *theirs*) with temporary file names. `%P` gives the real path of the file. |
-| `.gitattributes` | `*.tst merge=tst` | Not a command but a file. Each line is `<pattern> <attribute>`. `merge=tst` tells Git to use the driver named `tst` for matching files. |
-| `export PATH` | `export PATH="$PATH:$(pwd)"` | Shell command (not Git) that adds the current folder to the places the shell looks for programs, so Git can find `merge-tst-files.sh`. It only lasts for the current terminal session. |
-| `git check-attr` | `git check-attr merge -- the-file.tst` | Shows which value an attribute has for a path. Handy to check that your `.gitattributes` pattern matches. |
-| `git merge` | `git merge feature/1` | Combines another branch into the current one. For each file changed on both sides Git runs a three-way merge, using your driver for `.tst` files. If the driver exits with `0` the file is considered resolved and Git creates the merge commit. A non-zero exit leaves the file conflicted. |
-| `git log` | `git log --oneline --graph --all` | Shows the two branches before the merge and the merge commit with two parents afterwards. |
-| `git branch` / `git switch` | `git branch -a`, `git switch feature/1` | List branches / move `HEAD` to another branch. Setup uses the older `git checkout -b feature/1 HEAD~1` to create `feature/1` from the parent commit. |
-| `git show` | `git show feature/1:the-file.tst` | Prints a file as it is in a given commit, without checking it out. |
-| `git reset` | `git reset --hard ORIG_HEAD` | Undo the merge commit to try again. `ORIG_HEAD` points to where `HEAD` was before the merge. `--hard` also resets the staging area and working directory. |
-
-## Concepts
-
-- **Three-way merge**: When both branches changed a file, Git compares three versions: the common ancestor (`%O`), ours (`%A`) and theirs (`%B`). The default text driver merges line by line and writes conflict markers when it cannot decide.
-- **Custom merge drivers**: For file types that a line-based merge handles badly (generated files, lock files, special formats), you can plug in your own program. Git calls it with the three versions, and the program must write the result into the `%A` file and exit `0` for success.
-- **Configuration vs. attributes**: The *driver definition* (what command to run) lives in Git config, which is **not** versioned or pushed. The *mapping* (which files use it) lives in `.gitattributes`, which **can** be committed and shared.
-- **Built-in merge attribute values**: `merge=text` (default), `merge=binary` (always conflict, keep ours in the working tree) and `merge=union` (keep lines from both sides, no markers) work without any configuration.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -109,8 +92,3 @@ After `source setup.sh` you are in `merge-driver/exercise` on `master`.
 
 </details>
 
-## Real-world use
-
-- Custom merge drivers are useful for files like changelogs, lock files, translation files or generated metadata where a smart tool can merge better than line-by-line text merging.
-- `merge=union` in `.gitattributes` is a simple built-in option for files where "keep both sides' lines" is always right (e.g. a list of entries).
-- Remember the driver runs arbitrary code during merges. Only configure drivers you trust, and note that hosting platforms (GitHub/GitLab merge buttons) ignore your local driver.

@@ -53,12 +53,10 @@ git config merge.conflictStyle zdiff3   # also show the BASE version inside conf
 
 What each setting does:
 
-| Setting | Effect |
-| --- | --- |
-| `merge.tool` / `diff.tool` | Picks the tool. `nvimdiff` is built in to Git, so you don't need to write a `cmd` yourself. Run `git mergetool --tool-help` to list all known tools. |
-| `mergetool.prompt` / `difftool.prompt` | Stops Git asking before it opens each file. |
-| `mergetool.keepBackup` | By default Git saves the conflicted file as `file.txt.orig`. Those backups end up as untracked clutter. |
-| `merge.conflictStyle zdiff3` | Adds a `\|\|\|\|\|\|\| base` section to the conflict markers, so you can see what the line looked like **before** either side changed it. Useful even when you don't use a merge tool. |
+- `merge.tool` / `diff.tool`: Picks the tool. `nvimdiff` is built in to Git, so you don't need to write a `cmd` yourself. Run `git mergetool --tool-help` to list all known tools.
+- `mergetool.prompt` / `difftool.prompt`: Stops Git asking before it opens each file.
+- `mergetool.keepBackup`: By default Git saves the conflicted file as `file.txt.orig`. Those backups end up as untracked clutter.
+- `merge.conflictStyle zdiff3`: Adds a `||||||| base` section to the conflict markers, so you can see what the line looked like **before** either side changed it. Useful even when you don't use a merge tool.
 
 You can try a tool once without configuring it: `git mergetool --tool=nvimdiff` or `git difftool --tool=nvimdiff`.
 
@@ -66,12 +64,10 @@ You can try a tool once without configuring it: `git mergetool --tool=nvimdiff` 
 
 `nvimdiff` comes in several layouts. You can choose a variant by name:
 
-| Tool name | Windows |
-| --- | --- |
-| `nvimdiff` | `LOCAL`, `BASE`, `REMOTE` across the top and `MERGED` across the bottom (default) |
-| `nvimdiff1` | Only `LOCAL` and `REMOTE`; you edit `LOCAL` |
-| `nvimdiff2` | `LOCAL`, `MERGED`, `REMOTE` side by side |
-| `nvimdiff3` | Only `MERGED` (the file with conflict markers) |
+- `nvimdiff`: `LOCAL`, `BASE`, `REMOTE` across the top and `MERGED` across the bottom (default)
+- `nvimdiff1`: Only `LOCAL` and `REMOTE`; you edit `LOCAL`
+- `nvimdiff2`: `LOCAL`, `MERGED`, `REMOTE` side by side
+- `nvimdiff3`: Only `MERGED` (the file with conflict markers)
 
 You can also write your own layout. `,` makes a vertical split, `/` makes a horizontal split, and `+` opens a new tab:
 
@@ -84,12 +80,10 @@ git config mergetool.nvimdiff.layout "LOCAL,BASE,REMOTE / MERGED + MERGED"
 
 ### The four versions of a conflicted file
 
-| Name | Buffer # | Content during a **merge** (`git merge feature-chocolate` on master) |
-| --- | --- | --- |
-| `LOCAL` | 1 | The version on the branch you are on (`HEAD` = master = your strawberry work) |
-| `BASE` | 2 | The common ancestor (`git merge-base master feature-chocolate`) |
-| `REMOTE` | 3 | The version on the branch you are merging in (`feature-chocolate`) |
-| `MERGED` | 4 | The real file in your working tree, with conflict markers. **This is the only file that gets saved.** |
+- `LOCAL`: 1 · The version on the branch you are on (`HEAD` = master = your strawberry work)
+- `BASE`: 2 · The common ancestor (`git merge-base master feature-chocolate`)
+- `REMOTE`: 3 · The version on the branch you are merging in (`feature-chocolate`)
+- `MERGED`: 4 · The real file in your working tree, with conflict markers. **This is the only file that gets saved.**
 
 `BASE` is what makes a three-way merge possible. If a line differs between `LOCAL` and `REMOTE`, `BASE` tells you **who changed it**:
 
@@ -143,14 +137,12 @@ Before you merge, look at what is coming in. `git difftool` takes the same argum
 
 Moving around in a two-way diff:
 
-| Key / command | Action |
-| --- | --- |
-| `]c` / `[c` | Jump to the next / previous change |
-| `Ctrl-w w`, `Ctrl-w h` / `Ctrl-w l` | Switch windows (next / left / right) |
-| `zo` / `zc` / `zR` / `zM` | Open fold / close fold / open all / close all unchanged lines |
-| `:diffupdate` | Re-scan the files if the highlighting gets out of date |
-| `:qa` | Close nvim. Git then opens the next file. |
-| `:cq` | Quit with an error. This aborts the **whole** `git difftool` run. |
+- `]c` / `[c`: Jump to the next / previous change
+- `Ctrl-w w`, `Ctrl-w h` / `Ctrl-w l`: Switch windows (next / left / right)
+- `zo` / `zc` / `zR` / `zM`: Open fold / close fold / open all / close all unchanged lines
+- `:diffupdate`: Re-scan the files if the highlighting gets out of date
+- `:qa`: Close nvim. Git then opens the next file.
+- `:cq`: Quit with an error. This aborts the **whole** `git difftool` run.
 
 ---
 
@@ -195,12 +187,10 @@ Flavor: Chocolate
 
 Here is what to expect. Not every difference is a conflict:
 
-| File | Conflicts | What is going on |
-| --- | --- | --- |
-| `dessert.txt` | 3 | `Flavor`, `Topping`/`Sauce`, `Container`. `Portion: Large` (yours only) and `Price: 4 EUR` (theirs only) were **merged automatically**. |
-| `menu.txt` | 2 | `Main` and `Drink`. `Appetizer: Bruschetta` was merged automatically. |
-| `ingredients.txt` | 1 | Both sides **appended** lines at the end of the file. |
-| `specials.txt` | modify/delete | You added a line and they deleted the file. There are no markers. You must choose to keep or delete the file. |
+- `dessert.txt`: 3 · `Flavor`, `Topping`/`Sauce`, `Container`. `Portion: Large` (yours only) and `Price: 4 EUR` (theirs only) were **merged automatically**.
+- `menu.txt`: 2 · `Main` and `Drink`. `Appetizer: Bruschetta` was merged automatically.
+- `ingredients.txt`: 1 · Both sides **appended** lines at the end of the file.
+- `specials.txt`: modify/delete · You added a line and they deleted the file. There are no markers. You must choose to keep or delete the file.
 
 ### 3.3 Resolve with nvimdiff
 
@@ -228,19 +218,17 @@ To give up on a file, use `:cq`. Git treats the file as **still unresolved** and
 
 Useful commands in the merge window:
 
-| Command | Action |
-| --- | --- |
-| `]c` / `[c` | Next / previous difference |
-| `:diffget LOCAL` / `:diffget REMOTE` / `:diffget BASE` | Take the hunk under the cursor from that version (a unique part of the buffer name is enough) |
-| `:diffget 1` / `2` / `3` | Same, by buffer number |
-| `:diffput 4` | From `LOCAL`/`BASE`/`REMOTE`, push the hunk under the cursor into `MERGED` |
-| `:1,$diffget REMOTE` | Take a range (here: the whole file) from `REMOTE` |
-| `:ls` | List the buffers and their numbers |
-| `Ctrl-w j` / `Ctrl-w k` | Move down to `MERGED` / up to the top row |
-| `Ctrl-w =` | Make all windows the same size again |
-| `:diffupdate` | Recalculate the diff after manual edits |
-| `:wqa` | Save and mark the file resolved |
-| `:cq` | Leave the file unresolved |
+- `]c` / `[c`: Next / previous difference
+- `:diffget LOCAL` / `:diffget REMOTE` / `:diffget BASE`: Take the hunk under the cursor from that version (a unique part of the buffer name is enough)
+- `:diffget 1` / `2` / `3`: Same, by buffer number
+- `:diffput 4`: From `LOCAL`/`BASE`/`REMOTE`, push the hunk under the cursor into `MERGED`
+- `:1,$diffget REMOTE`: Take a range (here: the whole file) from `REMOTE`
+- `:ls`: List the buffers and their numbers
+- `Ctrl-w j` / `Ctrl-w k`: Move down to `MERGED` / up to the top row
+- `Ctrl-w =`: Make all windows the same size again
+- `:diffupdate`: Recalculate the diff after manual edits
+- `:wqa`: Save and mark the file resolved
+- `:cq`: Leave the file unresolved
 
 ### 3.4 Exercises for each file
 
@@ -287,13 +275,11 @@ git show --cc HEAD        # how the merge result differs from both parents
 
 ### 3.6 Made a mess? Start over
 
-| Command | What it does |
-| --- | --- |
-| `git checkout -m dessert.txt` | Recreate the conflict markers in **one** file (your edits to it are lost) |
-| `git checkout --ours dessert.txt` | Use the **whole** file from `HEAD`. Careful: this also throws away the clean changes from the other side, such as `Price: 4 EUR`. |
-| `git checkout --theirs dessert.txt` | Use the **whole** file from the branch being merged. This drops `Portion: Large`. |
-| `git merge --abort` | Cancel the whole merge and go back to the state before `git merge` |
-| `git reset --hard ORIG_HEAD` | Undo a merge you already **committed** |
+- `git checkout -m dessert.txt`: Recreate the conflict markers in **one** file (your edits to it are lost)
+- `git checkout --ours dessert.txt`: Use the **whole** file from `HEAD`. Careful: this also throws away the clean changes from the other side, such as `Price: 4 EUR`.
+- `git checkout --theirs dessert.txt`: Use the **whole** file from the branch being merged. This drops `Portion: Large`.
+- `git merge --abort`: Cancel the whole merge and go back to the state before `git merge`
+- `git reset --hard ORIG_HEAD`: Undo a merge you already **committed**
 
 ---
 
@@ -338,12 +324,10 @@ What to do at each stop:
 
 Other rebase commands:
 
-| Command | When to use it |
-| --- | --- |
-| `git rebase --continue` | After resolving (and `git add`, which mergetool does for you) |
-| `git rebase --skip` | Drop the current commit completely, for example when master already contains the same change |
-| `git rebase --abort` | Go back to how the branch was before `git rebase` |
-| `git log --oneline --graph --all` | Afterwards, check that `feature-vanilla` now sits on top of the merge commit and has no merge commits of its own |
+- `git rebase --continue`: After resolving (and `git add`, which mergetool does for you)
+- `git rebase --skip`: Drop the current commit completely, for example when master already contains the same change
+- `git rebase --abort`: Go back to how the branch was before `git rebase`
+- `git log --oneline --graph --all`: Afterwards, check that `feature-vanilla` now sits on top of the merge commit and has no merge commits of its own
 
 The same `git mergetool` workflow also works for conflicts from `git cherry-pick`, `git revert`, `git stash pop` and `git pull`.
 
@@ -385,38 +369,9 @@ The script checks that:
 - `git rebase`, `git rebase --continue | --skip | --abort`: replay commits and handle conflicts
 - `git show --cc HEAD`, `git log --oneline --graph --all`: inspect the result
 
-## Commands explained
+## Learn
 
-The parts above already explain the commands in detail. This is a short summary of what each one does to your repository.
-
-| Command | What it does |
-| --- | --- |
-| `git config <key> <value>` | Writes a setting to `.git/config` (this repo) or `~/.gitconfig` with `--global`. Example: `git config merge.tool nvimdiff`. Changes nothing in history or files. |
-| `git difftool A...B [-- path]` | Same as `git diff`, but opens each file pair in a tool. Read only: no changes to working directory, index or history. Example: `git difftool master...feature-chocolate -- menu.txt`. |
-| `git diff --name-status A...B` | Lists changed files with a letter: `M` modified, `A` added, `D` deleted. Read only. |
-| `git merge <branch>` | Creates a merge commit joining `<branch>` into the current branch. On conflicts it stops **before** committing: clean changes are staged, conflicted files are left with markers in the working directory and as "unmerged" entries (stages 1/2/3 = base/ours/theirs) in the index. `MERGE_HEAD` records what is being merged. |
-| `git mergetool [file]` | Opens each unmerged file in the configured tool. After you save and quit successfully, it runs `git add` on the file (marks it resolved). |
-| `git status` | Shows `both modified`, `deleted by them` etc. during a merge or rebase, and which step of a rebase you are in. |
-| `git diff --name-only --diff-filter=U` | Lists only unmerged (conflicted) paths. |
-| `git log --merge` | During a conflict, shows only commits from either side that touched the conflicted files. |
-| `git checkout -m / --ours / --theirs <file>` | Recreates the conflict markers in a file, or replaces the file completely with one side. Newer equivalent: `git restore --merge` / `--ours` / `--theirs <file>`. Overwrites the working-directory file. |
-| `git add` / `git rm` | Marks a conflicted file as resolved (keep it / delete it). Used for `specials.txt`. |
-| `git commit` | Finishes the merge. The new commit has two parents (`HEAD` and `MERGE_HEAD`). |
-| `git merge --abort` | Throws away the merge in progress and restores the state before `git merge`. |
-| `git reset --hard ORIG_HEAD` | Moves the branch back to before the last merge/rebase and resets index and working directory. Destroys uncommitted work. |
-| `git switch <branch>` | Moves `HEAD` to another branch (older form: `git checkout <branch>`). |
-| `git rebase master` | Replays the current branch's commits one by one on top of `master`, creating **new** commits. Stops at each conflicting commit. |
-| `git rebase --continue / --skip / --abort` | Commit the resolved step and go on / drop this commit / return to the original branch state. |
-| `git show --cc HEAD` | Shows a merge commit as a *combined diff*: only lines that differ from both parents, i.e. how the conflicts were resolved. |
-| `git log --oneline --graph --all` | Draws the commit graph of all branches. |
-
-## Concepts
-
-- **Three-way merge and BASE**: Git compares both sides with their common ancestor (`git merge-base`). A change made on only one side is taken automatically; only lines changed differently on both sides become conflicts. That is why `Portion: Large` and `Price: 4 EUR` merge silently.
-- **Conflict state lives in the index**: An unmerged file has up to three entries in the index (base, ours, theirs; see `git ls-files -u`). Resolving means replacing them with one normal entry, which is what `git add`/`git rm` (or mergetool) do.
-- **Merge vs. rebase**: A merge resolves everything once and records a merge commit with two parents. A rebase rewrites your branch as new commits on top of the target, so you may resolve conflicts once per commit, and the result is a linear history.
-- **ours/theirs swap during rebase**: During a rebase `HEAD`/`LOCAL`/`--ours` is the branch you rebase *onto* and `REMOTE`/`--theirs` is *your* commit being replayed.
-- **Modify/delete conflicts**: When one side edits a file and the other deletes it there are no markers; you resolve by choosing to keep (`git add`) or delete (`git rm`) the file.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -496,8 +451,3 @@ After `source setup.sh` you are in `nvimdiff-exercise/exercise` on `master` (whi
 
 </details>
 
-## Real-world use
-
-- Use `git difftool A...B` to review a branch (or a pull request you fetched) before merging, and `git mergetool` whenever a merge, rebase, cherry-pick or `stash pop` stops with conflicts.
-- Set `merge.conflictStyle zdiff3` globally. Seeing BASE makes conflicts much easier to judge, with or without a tool.
-- Only rebase branches that nobody else has based work on. If you must update a rebased branch that is already pushed, use `git push --force-with-lease` instead of `--force`.

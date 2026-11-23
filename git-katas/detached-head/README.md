@@ -23,24 +23,9 @@ We want to have a branch called `the-beginning` that is made from the first comm
 - `git log --oneline --graph --all`
 - `git checkout <ref>` or `git switch --detach <ref>`
 
-## Commands explained
+## Learn
 
-| Command | Useful variants | What it does |
-| --- | --- | --- |
-| `git status` | | Tells you where `HEAD` is. In this kata it says `HEAD detached at <hash>` instead of `On branch master`. |
-| `git log --oneline --graph --all` | | Shows all commits and where every branch and `HEAD` point. `--all` matters here, because plain `git log` only shows history up to the detached commit. |
-| `git switch <branch>` | `git checkout <branch>` (older) | Attaches `HEAD` to a branch again and updates the working directory. Example: `git switch master` |
-| `git switch --detach <ref>` | `git checkout <ref>` (older) | Checks out a specific commit, not a branch, which puts you in detached HEAD on purpose. Example: `git switch --detach HEAD~3` |
-| `git switch -c <name>` | `git checkout -b <name>`, `git switch -c <name> <ref>` | Creates a new branch at the current commit (or at `<ref>`) and switches to it, which turns a detached HEAD back into a normal branch. Example: `git switch -c the-beginning` |
-| `git branch <name> <ref>` | | Creates a branch at `<ref>` without switching to it. Example: `git branch the-beginning <hash-of-A>` |
-| `HEAD~n` | `HEAD~3`, `master~3`, `HEAD^` | Relative references: `~3` means "go back three parents". Setup used `git checkout HEAD~3` to detach at commit A. |
-
-## Concepts
-
-- **HEAD is "where you are now".** Normally `HEAD` points at a branch (for example `HEAD -> master`), and the branch points at a commit. When you commit, the branch moves forward.
-- **Detached HEAD** means `HEAD` points straight at a commit, not at a branch. It is not an error. You can look around, build and even commit, but no branch will move to include those new commits.
-- **Commits made while detached can get lost.** Once you switch away, nothing refers to them (except the reflog for a while), and git may eventually garbage-collect them. Create a branch with `git switch -c <name>` if you want to keep them.
-- **Branches are cheap.** Creating `the-beginning` just writes a new label pointing at commit A. No files are copied.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -84,8 +69,3 @@ We want to have a branch called `the-beginning` that is made from the first comm
 
 </details>
 
-## Real-world use
-
-- Inspecting an old version or a tag (`git switch --detach v1.0`), for example to reproduce a bug. `git bisect` also works in detached HEAD.
-- If you made commits while detached and switched away, `git reflog` shows their hashes so you can rescue them with `git branch rescue <hash>`.
-- Tip: read the message git prints when you detach. It tells you how to create a branch if you want to keep your work.

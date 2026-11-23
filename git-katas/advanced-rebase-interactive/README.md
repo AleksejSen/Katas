@@ -31,50 +31,9 @@ As this is an advanced exercise, there are no specific steps to follow and no si
 - `git log --patch`       # log with diff
 - `git rebase -i <ref>`   # run the interactive rebase back to <ref>
 
-## Commands explained
+## Learn
 
-### Inspecting the repo
-
-| Command | Useful variants | What it does |
-| --- | --- | --- |
-| `ls -l`, `tail -n +1 *` | | Shell commands, not git. They list the files and print every file with a `==> name <==` header so you can see the current content. |
-| `git log --oneline` | `--decorate`, `--graph` | Prints a compact history, newest first. Use it to see the tag `v0.0` and the ten feature commits. |
-| `git log --stat` | | Shows which files each commit changed. Use it to find the commit that added `private.secret` and the one that also added `other.code`. |
-| `git log --patch` (`-p`) | `git log -p -- hello.code` | Shows the full diff of each commit. You can limit it to one file with `-- <path>`. |
-| `git show <commit>` | `git show HEAD~3` | Shows a single commit and its diff. |
-
-### Running the rebase
-
-| Command | Useful variants | What it does |
-| --- | --- | --- |
-| `git rebase -i <ref>` | `git rebase --interactive v0.0` | Opens the todo list ("recipe") of all commits after `<ref>`, oldest first. Change the word in front of each line to tell git what to do, then save and close the editor. Git rebuilds the history and moves `master` to the result. |
-
-### Todo list commands
-
-| Command | Useful variants | What it does |
-| --- | --- | --- |
-| `pick` (`p`) | | Keep the commit as it is. |
-| `reword` (`r`) | | Keep the changes, but open the editor so you can change the message. |
-| `squash` (`s`) | | Melt this commit into the commit above it and open the editor with both messages so you can combine them. |
-| `fixup` (`f`) | `fixup -C` (keep this commit's message instead) | Like `squash`, but silently discards this commit's message. |
-| `drop` (`d`) | or delete the line | Remove the commit from the history completely. |
-| `edit` (`e`) | | Apply the commit and then pause the rebase so you can amend or split it, for example with `git reset HEAD^` followed by several commits. |
-
-### Controlling and recovering
-
-| Command | Useful variants | What it does |
-| --- | --- | --- |
-| `git rebase --continue` / `--abort` | | `--continue` resumes after an `edit` stop or a resolved conflict. `--abort` restores the branch exactly as it was before the rebase. |
-| `git reset HEAD^` | (mixed reset, which is the default) | During an `edit` stop, this moves HEAD back one commit and keeps that commit's changes as unstaged files, so you can commit them again in smaller pieces. |
-| `git reflog` / `git reset --hard ORIG_HEAD` | | Find the history from before the rebase, and jump back to it if you made a mess. |
-
-## Concepts
-
-- **The todo list is a script.** It runs top to bottom, oldest commit first, starting from `v0.0`. Each line produces a new commit, and moving lines around reorders history.
-- **squash vs fixup.** Both combine a commit into the line above it. `squash` lets you edit the combined message, while `fixup` keeps only the message of the earlier commit. Use `fixup` for "oops" commits like `I forgot a semicolon`.
-- **Splitting a commit.** Mark it `edit`. When the rebase stops, `git reset HEAD^` turns its changes back into uncommitted files. Make several smaller commits, then run `git rebase --continue`. This is how you separate `other.code` from the Hello World work.
-- **Dropping commits removes them from the branch, not from the object store.** After you drop `important secret`, the file is gone from `master`'s history. The old commits remain reachable through the reflog until they are garbage-collected, and anyone who already fetched them still has them.
-- **Rebasing changes hashes.** Every rewritten commit gets a new hash. `v0.0` and `origin/master` stay where they are, which makes them good, stable bases.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -171,10 +130,3 @@ There are many valid solutions. This one uses two rebase passes.
 
 </details>
 
-## Real-world use
-
-- Before you open a pull request, clean up your "WIP", "fix typo" and "debugging" commits so that reviewers see a small number of logical commits, each with a clear message.
-- Split commits that mix unrelated changes, so that each one can be reviewed, reverted or cherry-picked on its own.
-- **Safety:**
-  - Only rewrite commits that have not been pushed to a shared branch. On your own feature branch, update the remote with `git push --force-with-lease`.
-  - If a secret was **ever pushed**, rewriting history is not enough. Revoke or rotate the secret, because other people (and the server) may already have it.

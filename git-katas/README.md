@@ -30,6 +30,19 @@ Exercises starting with _basic_ are entry-level - other exercises vary greatly i
 
 To get an overview of the exercises in here look in [Overview.md](Overview.md).
 
+New to Git, or confused by an output? Read [LEARN.md](LEARN.md): the concepts behind the katas, how to read `git status`/`git diff`/`git log`, and the everyday commands, each linked to the katas that practise it.
+
+Every kata also has its own `LEARN.md`, with the concepts and commands it practises.
+
+### The book (PDF)
+
+`utils/make-book.sh` puts everything into one PDF to use as a learning guide: the Git guide, every kata (Learn part + task) in the order of [Overview.md](Overview.md), and all walkthroughs as an appendix. It needs `python3`, `pandoc` and `weasyprint` (`sudo apt install pandoc weasyprint`).
+
+```bash
+utils/make-book.sh                 # writes Git_Kata_Book.pdf
+utils/make-book.sh ~/git-book.pdf  # or somewhere else
+```
+
 Feel free to use these exercises, that's why they're public!
 
 ## Suggested Learning Path
@@ -40,6 +53,7 @@ everything you need to be able to use Git effectively in your day to day life.
 
 - [Basic Commits](./basic-commits/README.md)
 - [Basic Staging](./basic-staging/README.md)
+- [Partial Staging](./partial-staging/README.md)
 - [Investigation](./investigation/README.md)
 - [Basic Branching](./basic-branching/README.md)
 - [Fast Forward Merge](./ff-merge/README.md)

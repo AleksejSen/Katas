@@ -1,0 +1,42 @@
+# Kata A03: vertical vs horizontal scaling. The task is in README.md.
+#
+# Starting point: the solution of A02, but the web server is a tiny machine
+# with a quarter of one CPU core.
+
+services:
+  web:
+    build: ../common/app
+    image: sdk-app
+    cpus: 0.25                 # the "size" of the server: try 0.5, 1.0, 2.0
+    ports:
+      - "8080:8000"
+    environment:
+      DATABASE_URL: postgresql://app:secret@db:5432/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [frontend, backend]
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: app
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+    networks: [backend]
+    restart: unless-stopped
+
+networks:
+  frontend:
+  backend:
+
+volumes:
+  pgdata:

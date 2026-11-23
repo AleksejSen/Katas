@@ -1,0 +1,22 @@
+# Kata A02: split the database out of the web server. The task is in README.md.
+#
+# Starting point: the solution of A01. The app still keeps its data in an
+# SQLite file next to the code. Your job is to add a separate database tier.
+
+services:
+  web:
+    build: ../common/app
+    image: sdk-app
+    ports:
+      - "8080:8000"
+    environment:
+      DATABASE_URL: sqlite:///data/app.db
+      # Postgres would be: postgresql://USER:PASSWORD@HOST:5432/DBNAME
+    volumes:
+      - appdata:/data
+    restart: unless-stopped
+
+  # TODO: add a "db" service using the image postgres:17-alpine
+
+volumes:
+  appdata:

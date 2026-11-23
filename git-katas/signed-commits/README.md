@@ -13,9 +13,7 @@ On the workstation, you need to setup a tool that can produce GPG keys.
 installed from [GPG4win.org](https://gpg4win.org/download.html) or via Chocolatey (`choco install Gpg4win`)
 - Basically just follow the [Github step by step guide](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key): or [Gitlab help GPG guide](https://docs.gitlab.com/ee/user/project/repository/signed_commits/gpg.html) or follow the shorter/longer instructions below.
 
-
 ### Generate key
-
 
 > :bulb: Note: Before generating a new GPG key, make sure you've verified your email address. If you haven't verified your email address, you won't be able to sign commits and tags with GPG. For more information, see "Verifying your email address." The email address used for your GPG key should match an email address in your git config. For more information, see [Setting your commit email address in Git](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address#setting-your-commit-email-address-in-git)
 
@@ -139,36 +137,13 @@ I have added a git alias for this with:
 git config --global alias.v log -1 --show-signature
 ```
 
-
-
 ### Further information
 
 - Blog on secure supply chain: https://www.eficode.com/blog/mitigate-against-attacks-secure-your-software-delivery-chain
 - An additional, informative, and entertaining view on these from Kelsey Hightower is available at: https://www.youtube.com/watch?v=VHcw4BUNsBc
-## Commands explained
+## Learn
 
-| Command | Variants | What it does |
-| --- | --- | --- |
-| `gpg --full-generate-key` | | Creates a new GPG key pair (private key stays in your keyring, the public key can be shared). |
-| `gpg --list-secret-keys` | `gpg --list-secret-keys --keyid-format=long` | Lists your private keys. The long key ID is the hex string after `rsa4096/` (or `ed25519/`) on the `sec` line. |
-| `gpg --armor --export` | `gpg --armor --export <KEY_ID>` | Prints the **public** key as text (`-----BEGIN PGP PUBLIC KEY BLOCK-----`) to paste into GitHub/GitLab. Copy it with `\| clip` (Windows), `\| pbcopy` (macOS) or `\| xclip -selection clipboard` (Linux). |
-| `git config user.signingkey` | `git config --global user.signingkey <KEY_ID>` | Tells Git which key to sign with. |
-| `git config commit.gpgsign` | `git config --global commit.gpgsign true` | Signs every commit automatically. `tag.gpgSign true` does the same for annotated tags. |
-| `git config gpg.program` | `git config --global gpg.program "C:/Program Files (x86)/GnuPG/bin/gpg.exe"` | Chooses which `gpg` executable Git calls (needed when Git's bundled gpg cannot see your keys). |
-| `git commit -S` | `git commit -S -m "Signed commit"` | Creates a commit and adds a signature over the commit object (tree, parents, author, message). `--no-gpg-sign` skips signing once. |
-| `git tag -s` | `git tag -s v1.0 -m "Release 1.0"` | Creates a signed annotated tag. |
-| `git log --show-signature` | `git log -1 --show-signature` | Shows commits and asks gpg to check each signature (`Good signature from ...`). |
-| `git log --format` | `git log --format="%h %G? %GS %s"` | Compact signature overview. `%G?` prints `G` (good), `B` (bad), `U` (good, untrusted key), `N` (no signature) among others; `%GS` is the signer. |
-| `git verify-commit` / `git verify-tag` | `git verify-commit HEAD`, `git verify-tag v1.0` | Verify one commit or tag; exit code is non-zero if the signature is missing or bad, so it can be used in scripts/CI. |
-| `git config alias.<name>` | `git config --global alias.v "log -1 --show-signature"` | Creates a shortcut so `git v` runs the given command. Quote the value when it contains spaces. |
-
-## Concepts
-
-- **Author is not proof**: `user.name` and `user.email` can be set to anything, so anyone can create commits that *look* like yours. A signature proves the commit was created by someone holding your private key.
-- **Public/private keys**: You sign with your private key (protected by a passphrase). Anyone with your public key, e.g. GitHub, can verify. That is why only the public key is uploaded.
-- **What is signed**: The signature covers the whole commit object, including the tree hash and parent hashes. Changing anything (amend, rebase, cherry-pick) creates a new commit that must be signed again, which happens automatically with `commit.gpgsign true`.
-- **Verified badge**: GitHub/GitLab show "Verified" when the signature is valid **and** the key's email matches a verified email on your account and the commit's committer email.
-- **SSH signing**: Since Git 2.34 you can also sign with an SSH key instead of GPG (`gpg.format ssh`), which many people find easier to set up.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -242,8 +217,3 @@ There is no setup script. Try it in a throw-away repository.
 
 </details>
 
-## Real-world use
-
-- Many organisations require signed commits on protected branches (GitHub "Require signed commits"), and release tags are commonly signed so users can verify them.
-- Keep your private key and passphrase safe, set an expiry date, and keep a revocation certificate. Never upload or commit the private key.
-- Rebasing or amending re-creates commits; with `commit.gpgsign true` they are re-signed with **your** key. If you rewrite someone else's pushed history, coordinate first and push with `--force-with-lease`.

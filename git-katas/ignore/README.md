@@ -8,7 +8,6 @@ Sometimes you add a file by accident that was not meant for Git e.g. binary file
 
 If you want to signal to Git that a file needs to be removed from git, but still want it in your working directory, then use `git rm --cached` to issue a remove command on the staging area, but not in your working directory.
 
-
 ## Setup:
 
 1. Run `source setup.sh` (or `.\setup.ps1` in PowerShell)
@@ -41,29 +40,14 @@ If you are using `zsh` instead of `bash`(default on Mac and some Linux') then `e
 - `git commit -m`
 - `git rm --cached`
 
-
 ## Aliases
 You can set up aliases as such:
 `git config --global alias.lol 'log --oneline --graph --all'`
 This might be useful to you.
 
-## Commands explained
+## Learn
 
-| Command | Important flags / variants | What it does |
-|---|---|---|
-| `git status` | `-s` (short), `--ignored` | Shows the state of the working directory and staging area: untracked (`??`), modified (` M`), staged (`M `, `A `, `D `). Ignored files are hidden unless you add `--ignored`. |
-| `git add <path>` | `-f` / `--force` | Stages a file (copies its current content into the index). Adding an ignored, untracked file is refused unless you use `-f`. Example: `git add .gitignore` |
-| `git commit -m "<msg>"` | | Records what is staged as a new commit on the current branch. Example: `git commit -m "Add .gitignore"` |
-| `git rm <file>` | | Deletes the file from the working directory **and** stages the deletion (same as `rm file` + `git add file`). |
-| `git rm --cached <file>` | `-r` for folders | Stages the deletion but keeps the file on disk. The file becomes untracked (and, if it matches `.gitignore`, ignored). Example: `git rm --cached file1.txt` |
-| `git check-ignore -v <path>` | | Tells you which `.gitignore` file and line ignores a path. Example: `git check-ignore -v file2.txt` prints `.gitignore:2:*.txt	file2.txt` |
-
-## Concepts
-
-- **Tracked vs. untracked vs. ignored**: a file is *tracked* once it is in the index/last commit. `.gitignore` only affects *untracked* files; it never hides changes to a file Git already tracks (that is why `file1.txt` still shows as modified).
-- **Patterns**: `*.s` matches by extension anywhere, `build/` matches a directory, a leading `/` anchors to the folder of the `.gitignore`, and `!pattern` re-includes something an earlier line excluded. Later lines win.
-- **Stop tracking without deleting**: `git rm --cached` removes a file from the index (the next commit deletes it from the repository) while leaving your local copy alone.
-- **`.gitignore` is a normal file**: commit it so everyone on the team ignores the same things. Personal ignores go in `.git/info/exclude` or a global excludes file.
+The concepts and commands behind this kata are explained in [LEARN.md](LEARN.md).
 
 ## Workflow walkthrough
 
@@ -149,8 +133,3 @@ Start inside `exercise/` after `source setup.sh`. The repo has no commits yet; `
 
 </details>
 
-## Real-world use
-
-- Ignore build output, dependencies and editor files (`build/`, `node_modules/`, `*.class`, `.idea/`); see [github/gitignore](https://github.com/github/gitignore) for templates.
-- Use `!` exceptions to keep one specific file, e.g. ignore `*.env` but keep `!example.env`.
-- Safety tip: if you accidentally committed a secret, `git rm --cached` only removes it from future commits; it is still in history, so rotate the secret.

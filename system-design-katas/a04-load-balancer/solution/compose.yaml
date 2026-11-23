@@ -1,0 +1,57 @@
+# Kata A04 solution: copy it over the kata's files to compare (cp solution/* .)
+
+x-app: &app                      # shared settings for the three app servers
+  build: ../common/app
+  image: sdk-app
+  environment:
+    DATABASE_URL: postgresql://app:secret@db:5432/app
+  depends_on:
+    db:
+      condition: service_healthy
+  networks: [private, data]     # no ports: the apps are only reachable through the proxy
+  restart: unless-stopped
+
+services:
+  proxy:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro   # your load balancer config
+    depends_on: [app1, app2, app3]
+    networks: [public, private]
+    restart: unless-stopped
+
+  app1:
+    <<: *app
+    hostname: app1
+  app2:
+    <<: *app
+    hostname: app2
+  app3:
+    <<: *app
+    hostname: app3
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: app
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+    networks: [data]
+    restart: unless-stopped
+
+networks:
+  public:
+  private:
+  data:
+
+volumes:
+  pgdata:

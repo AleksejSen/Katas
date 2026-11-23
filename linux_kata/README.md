@@ -11,7 +11,7 @@ break your own machine there.
 cd lab && ./lab.sh     # then: kata list / kata start e0 / kata learn e0
 ```
 
-**Exercises** (`e00`-`e15`) are drills, one tool family each. Every
+**Exercises** (`e00`-`e16`) are drills, one tool family each. Every
 exercise has:
 
 - `LEARN.md`: a thorough guide to the commands, with examples and a cheat sheet
@@ -28,6 +28,7 @@ exercise has:
 | e05 | cut, sort, uniq, tr, paste | e13 | system monitoring: ps, free, df, du, renice |
 | e06 | pipes, redirection, tee, xargs | e14 | networking: ip, ss, curl, nc, DNS |
 | e07 | grep and regular expressions | e15 | packages, services and logs |
+| | | e16 | tmux: sessions, windows, panes |
 
 **Challenges** (`01`-`10`) are realistic incidents that combine the tools:
 users/groups, permissions, finding big files, log analysis, resource-hogging
