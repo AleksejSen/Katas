@@ -31,7 +31,7 @@ Run every command from the kata's own directory.
 
 ## Related
 
-- `../make_kata/04_practical.mk` has `docker-build` / `docker-run` targets that use kata 02.
+- `../make_kata/07_practical/Makefile` has `docker-build` / `docker-run` targets that use kata 02.
 - `06_compose/web/app.py` speaks the Redis protocol over a raw socket. Compare it with
   `../python_kata/katas/kata_sockets.py`.
 

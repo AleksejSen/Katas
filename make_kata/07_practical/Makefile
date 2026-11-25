@@ -1,11 +1,11 @@
 # Kata: Practical Makefiles (task runner) - Brief code, verbose comments
 #
 # RUN:
-#   make -f 04_practical.mk            # default goal: help
-#   make -f 04_practical.mk venv test  # Python workflow (uses ../python_kata)
-#   make -f 04_practical.mk sub        # recursive make into project/
-#   make -f 04_practical.mk oneshell
-#   make -f 04_practical.mk clean
+#   make            # default goal: help
+#   make venv test  # Python workflow (uses ../../python_kata)
+#   make sub        # recursive make into ../04_c_project
+#   make oneshell
+#   make clean
 #
 # Most Makefiles you'll meet today aren't compiling C - they're task runners
 # for a project: set up a venv, lint, test, build a Docker image, deploy.
@@ -17,7 +17,7 @@
 # - Recursive make: $(MAKE) -C dir (passes -j, -n etc. correctly)
 # - .ONESHELL: run a whole recipe in one shell
 # - SHELL / .SHELLFLAGS: bash with strict mode for every recipe
-# - Variables for image names/tags; docker targets (see ../docker_kata)
+# - Variables for image names/tags; docker targets (see ../../docker_kata)
 # - Guarding required variables
 
 SHELL := bash
@@ -26,7 +26,7 @@ SHELL := bash
 .DEFAULT_GOAL := help
 .DELETE_ON_ERROR:
 
-PY_KATAS := ../python_kata/katas
+PY_KATAS := ../../python_kata/katas
 VENV     := .venv
 PY       := $(VENV)/bin/python
 IMAGE    ?= kata-app
@@ -66,8 +66,8 @@ lint: venv ## Byte-compile all katas to catch syntax errors
 
 # === Recursive make ===
 # Always use $(MAKE), never plain `make`: it forwards flags like -n and -j.
-sub: ## Build and run the C project in ./project
-	$(MAKE) -C project run
+sub: ## Build and run the C project in ../04_c_project
+	$(MAKE) -C ../04_c_project run
 
 # === .ONESHELL ===
 # Normally each line is a separate shell. With .ONESHELL (it applies to the
@@ -80,8 +80,8 @@ oneshell: ## Show a multi-line script in one shell
 	  echo "still in $$(pwd), hello $$NAME"'
 
 # === Docker targets ===
-docker-build: ## Build the image from ../docker_kata/02_first_dockerfile
-	docker build -t $(IMAGE):$(TAG) ../docker_kata/02_first_dockerfile
+docker-build: ## Build the image from ../../docker_kata/02_first_dockerfile
+	docker build -t $(IMAGE):$(TAG) ../../docker_kata/02_first_dockerfile
 
 docker-run: docker-build ## Run the image
 	docker run --rm $(IMAGE):$(TAG)
@@ -96,12 +96,7 @@ deploy: guard-ENV ## Pretend deploy (needs ENV=staging|prod)
 
 clean: ## Remove the venv and generated files
 	rm -rf $(VENV) requirements.txt
-	$(MAKE) -C project clean
+	$(MAKE) -C ../04_c_project clean
 
 # === EXERCISES ===
-# 1. Add a `format` target with a `## ...` comment; check it appears in help.
-# 2. Add `ruff` to requirements.txt; observe that only pip re-runs, not venv.
-# 3. Make `test` depend on `lint`. Run `make -f 04_practical.mk -n test`.
-# 4. Run `make -f 04_practical.mk -j2 lint sub` - both run in parallel.
-# 5. Write a `docker-push` target that requires REGISTRY via guard-REGISTRY
-#    and tags the image as $(REGISTRY)/$(IMAGE):$(TAG).
+# The task and exercises are in README.md, the concepts in LEARN.md.

@@ -1,10 +1,10 @@
 # Kata: Make Variables - Brief code, verbose comments
 #
 # RUN:
-#   make -f 02_variables.mk
-#   make -f 02_variables.mk NAME=Alex             # override from command line
-#   CC=clang make -f 02_variables.mk flavors       # from environment
-#   make -f 02_variables.mk automatic
+#   make
+#   make NAME=Alex             # override from command line
+#   CC=clang make flavors       # from environment
+#   make automatic
 #
 # Variables hold text. $(NAME) or ${NAME} expands them. Make has two
 # flavors of assignment that behave very differently, plus conditional and
@@ -39,7 +39,7 @@ LIST += two
 # Fine with :=
 LIST := $(LIST) three
 
-# ?= only assigns if the variable is unset. Try: CC=clang make -f 02_variables.mk
+# ?= only assigns if the variable is unset. Try: CC=clang make 
 # Note: CC has a built-in default "cc", so ?= won't apply!
 CC ?= gcc
 # A custom variable: ?= works as expected
@@ -56,9 +56,9 @@ flavors:
 NAME = Makefile-default
 precedence:
 	@echo "NAME = $(NAME)   (origin: $(origin NAME))"
-	@echo "Try: make -f 02_variables.mk precedence NAME=cli"
-	@echo "     NAME=env make -f 02_variables.mk precedence   (makefile wins over env)"
-	@echo "     NAME=env make -e -f 02_variables.mk precedence (-e: env wins)"
+	@echo "Try: make precedence NAME=cli"
+	@echo "     NAME=env make precedence   (makefile wins over env)"
+	@echo "     NAME=env make -e precedence (-e: env wins)"
 
 # === Automatic variables ===
 # Available inside recipes:
@@ -104,9 +104,4 @@ debug release:
 	@echo "$@ build uses CFLAGS='$(CFLAGS)'"
 
 # === EXERCISES ===
-# 1. Change GREETING to "hi" AFTER the flavors target and predict LAZY/EAGER.
-# 2. Write a variable VERSION that uses $(shell git describe --always 2>/dev/null || echo dev)
-#    with := and print it. Why is := better than = for $(shell ...)?
-# 3. Add a target that loops over $(LIST) in the shell and prints each item.
-# 4. Use `override NAME = forced` and check whether the command line can still change it.
-# 5. Print `make -p -f 02_variables.mk | grep '^CC '` - where does CC come from?
+# The task and exercises are in README.md, the concepts in LEARN.md.

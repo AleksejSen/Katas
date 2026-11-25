@@ -1,0 +1,9 @@
+out/
+hello
+hello.o
+words.txt
+*.upper
+*.count
+log.txt
+parser.c
+parser.h

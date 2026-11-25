@@ -1,9 +1,9 @@
 # Kata: Make Functions & Conditionals - Brief code, verbose comments
 #
 # RUN:
-#   make -f 03_functions_conditionals.mk
-#   make -f 03_functions_conditionals.mk MODE=release
-#   make -f 03_functions_conditionals.mk check-tools
+#   make
+#   make MODE=release
+#   make check-tools
 #
 # Make has built-in text functions: $(function arg1,arg2,...). They operate
 # on whitespace-separated words, and run when the Makefile is parsed (for :=)
@@ -29,7 +29,7 @@ all: files text control
 
 # === File-name functions ===
 files:
-	@echo "wildcard *.mk  : $(wildcard *.mk)"
+	@echo "wildcard ../0*   : $(notdir $(wildcard ../0*))"
 	@echo "notdir         : $(notdir $(SRCS))"
 	@echo "dir            : $(dir $(SRCS))"
 	@echo "basename       : $(basename $(SRCS))"
@@ -94,10 +94,4 @@ check-tools:
 	  printf '%-8s %s\n' $(tool) "$$(command -v $(tool) || echo MISSING)";)
 
 # === EXERCISES ===
-# 1. Using wildcard + patsubst, list every *.mk file in this directory as
-#    build/<name>.done
-# 2. Write a function `upper` using $(shell echo $(1) | tr a-z A-Z) and call it.
-# 3. Make MODE=bogus fail with a helpful $(error ...) (already done - read it,
-#    then add a `profile` mode with -pg).
-# 4. Make check-tools fail (exit 1) if any tool is MISSING.
-# 5. Run with VERBOSE=1 and observe the difference for check-tools.
+# The task and exercises are in README.md, the concepts in LEARN.md.

@@ -79,13 +79,4 @@ clean:
 -include $(DEPS)
 
 # === EXERCISES ===
-# 1. Add src/greet.c + include/greet.h with a greet() function, call it from
-#    main.c. Don't touch the Makefile - wildcard picks it up. Rebuild.
-# 2. Remove -MMD -MP, change include/util.h, run make. Is anything rebuilt?
-#    (That's the bug automatic dependencies fix.) Put them back.
-# 3. Replace `| $(BUILD)` with a normal prerequisite and add a new source file.
-#    Watch every object rebuild. Why?
-# 4. Add a `test` target that runs the app and checks its output with grep.
-# 5. Add an `install` target honoring PREFIX ?= /usr/local and DESTDIR
-#    (install -Dm755 $(TARGET) $(DESTDIR)$(PREFIX)/bin/app). Try
-#    make install DESTDIR=/tmp/stage
+# The task and exercises are in README.md, the concepts in LEARN.md.

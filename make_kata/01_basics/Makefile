@@ -1,9 +1,9 @@
 # Kata: Make Basics - Brief code, verbose comments
 #
 # RUN:
-#   make -f 01_basics.mk            # runs the default goal (first target)
-#   make -f 01_basics.mk hello      # run one target
-#   make -f 01_basics.mk -n all     # dry run: print commands without running them
+#   make            # runs the default goal (first target)
+#   make hello      # run one target
+#   make -n all     # dry run: print commands without running them
 #
 # Make builds TARGETS from PREREQUISITES using RECIPES. It compares file
 # timestamps: a target is rebuilt only if it doesn't exist or is older than
@@ -23,7 +23,7 @@
 # - Timestamps drive rebuilds: touch a prerequisite to force a rebuild
 
 # === Default goal ===
-# `all` is first, so plain `make -f 01_basics.mk` builds it.
+# `all` is first, so plain `make ` builds it.
 all: hello greeting.txt shout.txt
 
 # === Phony target ===
@@ -42,8 +42,8 @@ greeting.txt:
 	echo "hello from make" > greeting.txt
 
 # shout.txt depends on greeting.txt: rebuilt whenever greeting.txt is newer.
-# Try: make -f 01_basics.mk shout.txt   (twice - second time does nothing)
-#      touch greeting.txt; make -f 01_basics.mk shout.txt   (rebuilds)
+# Try: make shout.txt   (twice - second time does nothing)
+#      touch greeting.txt; make shout.txt   (rebuilds)
 shout.txt: greeting.txt
 	@echo "building shout.txt because greeting.txt changed (or shout.txt is missing)"
 	tr a-z A-Z < greeting.txt > shout.txt
@@ -65,10 +65,4 @@ clean:
 	rm -f greeting.txt shout.txt
 
 # === EXERCISES ===
-# 1. Add a target `count.txt` that depends on shout.txt and writes the number
-#    of characters in it (wc -c). Verify it only rebuilds when needed.
-# 2. Make `all` also build count.txt.
-# 3. Create a file named `clean` (touch clean) and remove clean from .PHONY.
-#    What happens with `make -f 01_basics.mk clean`? Why? Undo it.
-# 4. Run `make -f 01_basics.mk -n all` after `clean`. What is printed vs run?
-# 5. Set `.DEFAULT_GOAL := hello` at the top and check what plain make does.
+# The task and exercises are in README.md, the concepts in LEARN.md.

@@ -40,5 +40,5 @@ Run everything from this directory.
    Fix it with `debian:12-slim`... which may still fail, because the libstdc++
    in `gcc:14` is newer than the one in Debian 12. This is why static binaries or
    matching base images matter.
-5. Build `../../make_kata/project` the same way: copy the project in the build
+5. Build `../../make_kata/04_c_project` the same way: copy the project in the build
    stage, run `make MODE=release` and copy `build/release/app` into the final stage.
