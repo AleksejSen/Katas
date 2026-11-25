@@ -1,13 +1,6 @@
 # Kata: Layers & Build Cache - Brief code, verbose comments
 #
-# BUILD (from this directory), then compare the two Dockerfiles:
-#   docker build -t kata-cache .
-#   echo "# change" >> src/main.py
-#   docker build -t kata-cache .                     # pip step: CACHED
-#   docker build -t kata-cache-bad -f Dockerfile.bad .
-#   echo "# change" >> src/main.py
-#   docker build -t kata-cache-bad -f Dockerfile.bad .   # pip step re-runs!
-#   git checkout src/main.py  (or remove the added lines)
+# Task, run steps and exercises: README.md. Concepts: LEARN.md.
 #
 # Every instruction creates a layer. Docker reuses a cached layer if the
 # instruction AND everything it depends on (previous layers, copied files'
@@ -45,13 +38,3 @@ COPY src/ ./src/
 
 ENTRYPOINT ["tini", "--"]
 CMD ["python", "src/main.py"]
-
-# === EXERCISES ===
-# 1. Run both experiments in the header and compare the build output.
-# 2. Run `docker history kata-cache`. Which layer is the biggest?
-# 3. Split the apt RUN into three separate RUN lines (update / install /
-#    rm -rf). Compare image size. Why is it bigger?
-# 4. Create notes.txt in this directory, rebuild Dockerfile.bad with and without
-#    the .dockerignore entry. When does the cache break?
-# 5. Use BuildKit's cache mount instead of --no-cache-dir:
-#    RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt

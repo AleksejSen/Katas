@@ -2,6 +2,8 @@
 
 **Topics:** bind mounts, named volumes, tmpfs, user-defined networks, DNS between containers, port publishing
 
+The ideas and commands behind this kata are in [LEARN.md](LEARN.md); the general Docker guide is [../LEARN.md](../LEARN.md).
+
 A container's writable layer disappears with the container. Anything you want to keep, or
 share with the host, goes in a **mount**:
 

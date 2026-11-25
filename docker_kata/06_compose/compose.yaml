@@ -1,13 +1,6 @@
 # Kata: Docker Compose - Brief code, verbose comments
 #
-# RUN (from this directory):
-#   docker compose up -d --build        # build images, create network/volume, start
-#   curl localhost:8000                 # run it a few times
-#   docker compose ps                   # status + health
-#   docker compose logs -f web          # follow one service's logs
-#   docker compose exec redis redis-cli get hits
-#   docker compose down                 # stop + remove containers and network
-#   docker compose down -v              # ...and the named volume (data gone)
+# Task, run steps and exercises: README.md. Concepts: LEARN.md.
 #
 # Compose describes a multi-container app in one file: services (containers),
 # networks and volumes. All services share a default network where each
@@ -52,17 +45,3 @@ services:
 
 volumes:
   redis-data:
-
-# === EXERCISES ===
-# 1. Hit the app 3 times, run `docker compose down` then `up -d`. Is the count
-#    kept? Now try `down -v`.
-# 2. Create a .env file with GREETING=Hej and WEB_PORT=8080; `up -d` again.
-#    Check the effective config with `docker compose config`.
-# 3. Remove the ports mapping from web and scale it: `up -d --scale web=3`.
-#    From inside redis's network, curl web repeatedly and watch the hostname
-#    change: docker compose run --rm --entrypoint sh redis -c 'for i in 1 2 3; do wget -qO- web:8000; done'
-# 4. Stop redis (`docker compose stop redis`) and curl the app. What happens?
-#    `docker compose ps` still shows web as healthy - why? Make /health in
-#    web/app.py check Redis too, rebuild, and repeat.
-# 5. Add a `compose.override.yaml` that bind-mounts ./web/app.py into the web
-#    container for live development (it's merged automatically).

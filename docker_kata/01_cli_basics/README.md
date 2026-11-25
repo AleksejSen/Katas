@@ -2,6 +2,8 @@
 
 **Topics:** images vs containers, run, ps, logs, exec, stop/rm, inspect, cleanup
 
+The ideas and commands behind this kata are in [LEARN.md](LEARN.md); the general Docker guide is [../LEARN.md](../LEARN.md).
+
 An **image** is a read-only template (a filesystem snapshot + metadata such as the
 default command). A **container** is a running (or stopped) instance of an image
 with its own writable layer, process tree, network and hostname. One image, many
