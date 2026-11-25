@@ -51,7 +51,7 @@ checked by inspecting the machine. You have passwordless
 | e02 | File operations | `touch`, `cp -a`, `mv`, `rm --`, brace expansion, globs, `ln`/`ln -s`, `file`, `chmod` |
 | e03 | Shell environment | `compgen -c/-b/-a/-u/-g`, `type`, `command -v`, variables, `export`, `PATH`, `$?`, aliases, functions, `~/.bashrc`, `source` |
 | e04 | Viewing files | `cat -A`, `less`, `head`, `tail -n +N`, `tail -f`, `sed -n 'a,bp'`, `wc`, `tac`, `strings` |
-| e05 | Columns and counting | `cut`, `sort -t -k -n -h -V -u`, `uniq -c/-d`, `tr`, `paste`, `column`, sum with `paste -sd+ \| bc` |
+| e05 | Columns and counting | `cut`, `sort -t -k -n -h -V -u`, `uniq -c/-d`, `tr`, `paste`, `column`, `head`/`tail` on sorted data, `less -S`, sum with `paste -sd+ \| bc` |
 | e06 | Pipes and redirection | `>`, `>>`, `2>`, `2>&1`, `/dev/null`, here-docs, `<<<`, `tee`, `sudo tee`, `xargs -0`, `<(...)`, `pipefail` |
 | e07 | grep | `-i -v -c -n -w -o -A -r -l --include -F -E`, regular expressions, IPs/e-mails |
 | e08 | sed | `s///g`, `-n p`, `d`, `a`/`i`, addresses and ranges, capture groups, `-i.bak` |

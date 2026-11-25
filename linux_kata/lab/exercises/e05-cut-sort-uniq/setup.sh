@@ -39,4 +39,21 @@ printf '%s\n' SE-2024-00017-X NO-2023-00102-B SE-2021-00003-A DK-2024-00400-C \
 printf '%s\n' Ada Linus Grace Ken Margaret > first.txt
 printf '%s\n' Lovelace Torvalds Hopper Thompson Hamilton > last.txt
 
+# Wide inventory: too wide for one terminal line, made for column + less -S
+owners=(anna bjorn cecilia david elin fredrik greta hugo ida johan)
+oses=(debian-12 debian-13 ubuntu-22.04 ubuntu-24.04 rocky-9)
+sites=(sto-dc1 sto-dc2 got-dc1 mmx-edge)
+roles=(web db cache queue batch)
+{
+    echo 'host,ip,os,cpus,ram_gb,site,rack,role,notes,owner'
+    for i in $(seq 1 250); do
+        printf 'srv-%03d,10.%d.%d.%d,%s,%d,%d,%s,R%02d,%s,%s,%s\n' "$i" \
+            $(( i % 4 + 1 )) $(( i / 50 )) $(( i * 7 % 250 + 1 )) \
+            "${oses[i % 5]}" $(( (i % 4 + 1) * 4 )) $(( (i % 3 + 1) * 16 )) \
+            "${sites[i % 4]}" $(( i % 20 + 1 )) "${roles[i * 3 % 5]}" \
+            "patched $(( i % 28 + 1 )) days ago; backup policy B$(( i % 3 + 1 )); monitored by zabbix" \
+            "${owners[i * 7 % 10]}"
+    done
+} > servers.csv
+
 give_to_student

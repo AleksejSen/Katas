@@ -20,3 +20,9 @@ Start every CSV answer with `tail -n +2 employees.csv | ...` to drop the header.
 14. `paste -d' '`
 15. Cut the salary column, `paste -sd+` turns it into `a+b+c...`, and `bc`
     computes it.
+16. `column -t -s, employees.csv`. `-t` makes a table, `-s,` names the separator.
+17. Two commands in a subshell, one output: `(head -n1 file; tail -n +2 file | sort ... | head -n5)`.
+18. The start date is `YYYY-MM-DD`, so a plain `sort -t, -k5,5` puts it in
+    date order. Then `tail -n2` and `cut -d, -f1,5`.
+19. `column -t -s, servers.csv | less -S`. In less: `/srv-173` Enter, then the
+    right arrow key (or `→` several times) until you see `owner`. `q` quits.

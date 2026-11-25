@@ -25,7 +25,7 @@ exercise has:
 | e02 | file operations, links, globs | e10 | find |
 | e03 | shell environment: compgen, type, PATH, aliases | e11 | account lookups: getent, compgen, id |
 | e04 | viewing files: cat, less, head, tail, wc | e12 | archives: tar, gzip, xz, zip |
-| e05 | cut, sort, uniq, tr, paste | e13 | system monitoring: ps, free, df, du, renice |
+| e05 | cut, sort, uniq, tr, paste, column | e13 | system monitoring: ps, free, df, du, renice |
 | e06 | pipes, redirection, tee, xargs | e14 | networking: ip, ss, curl, nc, DNS |
 | e07 | grep and regular expressions | e15 | packages, services and logs |
 | | | e16 | tmux: sessions, windows, panes |

@@ -1,4 +1,4 @@
-# Columns and counting: cut, sort, uniq, tr, paste, wc
+# Columns and counting: cut, sort, uniq, tr, paste, column, head, tail, less
 
 **Scenario:** HR exported the staff list as CSV and wants quick answers:
 who earns most, how many people per department, the total payroll. No
@@ -42,5 +42,16 @@ Unless a task says otherwise, the header must **not** appear in your answer
 14. Join `first.txt` and `last.txt` **line by line**, separated by a
     space (`Ada Lovelace`). Save the result to `q14`.
 15. What is the **total** of all salaries? Save the number to `q15`.
+16. Print `employees.csv` (header included) as an **aligned table**, one
+    column per field, and save it to `q16`. Spacing does not matter to the
+    checker, but look at it on screen: that is how you read a CSV.
+17. Save the **header line** followed by the **5 lowest-paid** employees
+    (full lines, lowest salary first) to `q17`. The header must stay on top.
+18. Who were the **2 most recently hired** employees? Sort by start date and
+    take the **last** two lines. Save them as `name,start` (newest last) to `q18`.
+19. `servers.csv` has 250 rows and is too wide for one terminal line. View it
+    as a table **without line wrapping** in `less`, search (`/`) for the host
+    `srv-173` and scroll **right** to its `owner` column. Save the owner's
+    name to `q19`.
 
 When you are done: `kata check e5`. Stuck? `kata hint e5`.

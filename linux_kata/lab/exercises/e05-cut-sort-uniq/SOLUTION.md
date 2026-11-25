@@ -19,4 +19,9 @@ cut -c4-7 ids.txt | sort -u                                 > $A/q12
 tr ',' '\t' < employees.csv > employees.tsv
 paste -d' ' first.txt last.txt                              > $A/q14
 tail -n +2 employees.csv | cut -d, -f4 | paste -sd+ | bc    > $A/q15
+column -t -s, employees.csv                                 > $A/q16
+(head -n1 employees.csv; tail -n +2 employees.csv | sort -t, -k4,4n | head -n5) > $A/q17
+tail -n +2 employees.csv | sort -t, -k5,5 | tail -n2 | cut -d, -f1,5 > $A/q18
+column -t -s, servers.csv | less -S     # /srv-173, then → to the owner column
+echo <owner> > $A/q19                   # check: grep '^srv-173,' servers.csv | cut -d, -f10
 ```

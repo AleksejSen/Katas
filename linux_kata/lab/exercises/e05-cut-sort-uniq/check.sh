@@ -22,5 +22,9 @@ else
 fi
 check_output q14 "$(paste -d' ' first.txt last.txt)"               "14 first and last names joined"
 check_output q15 "$(body | cut -d, -f4 | paste -sd+ | bc)"          "15 total payroll"
+check_output q16 "$(column -t -s, employees.csv)"                 "16 employees as an aligned table"
+check_output q17 "$(head -n1 employees.csv; body | sort -t, -k4,4n | head -n5)" "17 header + 5 lowest salaries"
+check_output q18 "$(body | sort -t, -k5,5 | tail -n2 | cut -d, -f1,5)" "18 two newest hires"
+check_output q19 "$(grep '^srv-173,' servers.csv | cut -d, -f10)"   "19 owner of srv-173"
 
 finish

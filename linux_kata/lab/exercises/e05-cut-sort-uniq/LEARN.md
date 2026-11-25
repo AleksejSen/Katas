@@ -1,4 +1,4 @@
-# Learn: cut, sort, uniq, tr, paste, wc
+# Learn: cut, sort, uniq, tr, paste, wc, column, head, tail, less
 
 These small tools each do one thing to **lines of text**. Chained with
 pipes, they answer most "how many / which / top N" questions in seconds.
@@ -138,11 +138,67 @@ wc -l < file    # only the number
 
 ```bash
 column -t -s, employees.csv     # align CSV columns for reading
-mount | column -t
-column -t -s: /etc/passwd | less -S
+column -t -s$'\t' data.tsv      # TAB-separated (the $'...' makes a real TAB)
+column -t -s: /etc/passwd       # any one-character separator
+mount | column -t               # whitespace-separated output, re-aligned
+column -t -s, -o ' | ' f.csv    # output separator between columns
+column -t -s, -N a,b,c f.csv    # give the columns names (adds a header)
+column -t -s, -R 4 f.csv        # right-align column 4 (numbers)
+column -t -s, -J f.csv          # JSON output (needs -N for the keys)
+seq 1 30 | column               # no -t: fill the screen width in columns, like ls
 ```
 
-## 8. More helpers worth knowing
+`-t` decides how wide each column must be by reading **all** the input first,
+so it doesn't stream: on a huge file, look at a slice (`head -n 50 f | column -t -s,`).
+Empty fields collapse in some versions (`a,,c` loses its middle column);
+`sed 's/,,/, ,/g'` first if that matters.
+
+## 8. `head` and `tail` on tables
+
+The same tools as in e04, used for slicing sorted data:
+
+```bash
+head -n 1 data.csv                        # just the header
+tail -n +2 data.csv                       # everything except the header
+sort -t, -k4,4n data.csv | head -n 5      # the 5 smallest
+sort -t, -k4,4n data.csv | tail -n 5      # the 5 largest (largest last)
+sort -t, -k4,4nr data.csv | head -n 5     # the 5 largest (largest first)
+head -n 20 data.csv | tail -n 10          # rows 11 to 20
+(head -n1 data.csv; tail -n +2 data.csv | sort -t, -k4,4n)   # sorted, header on top
+```
+
+`( ... ; ... )` runs both commands in a subshell, and their outputs come out
+one after the other on the same stdout, so you can pipe or redirect them
+together: `( ... ) > sorted.csv`, `( ... ) | column -t -s,`.
+
+Dates in `YYYY-MM-DD` form sort correctly as plain text, so
+`sort -t, -k5,5 | tail -n 3` gives the 3 newest.
+
+## 9. `less` for wide tables
+
+Long lines wrap in the terminal and a table turns into noise. `less -S`
+**chops** long lines instead: each row stays on one line and you scroll sideways.
+
+```bash
+column -t -s, servers.csv | less -S       # aligned and unwrapped
+less -S +/srv-173 servers.csv             # open at the first match
+less -N -S file                           # with line numbers
+```
+
+| Key | Action |
+|---|---|
+| `→` / `←` | scroll right / left half a screen |
+| `/text` `n` `N` | search forward, next, previous |
+| `g` / `G` | top / bottom |
+| `-S` | toggle chopping **while in less** (type `-S` then Enter) |
+| `&text` | show only matching lines (`&` + Enter shows all again) |
+| `q` | quit |
+
+In `less`, pressing `-` followed by an option letter toggles it on the fly,
+so you can open a file normally and type `-S` when you notice it wraps.
+
+## 10. More helpers worth knowing
+
 
 ```bash
 nl file                 # number lines
@@ -162,7 +218,7 @@ tail -n +2 data.csv | sort -t, -k4,4n         # skip the header
 (head -n1 data.csv; tail -n +2 data.csv | sort -t, -k4,4n)   # keep it on top
 ```
 
-## 9. Worked examples
+## 11. Worked examples
 
 ```bash
 # Users with a real login shell, sorted
@@ -185,5 +241,8 @@ cut -d, -f1,3  -f2-  -c4-7  --complement  --output-delimiter
 sort -n -r -h -V -u -f  -t, -k3,3  -k4,4nr   LC_ALL=C sort
 sort | uniq -c | sort -rn | head      uniq -d -u -i
 tr a-z A-Z   tr -d '\r'   tr -s ' '   tr ',' '\t'   tr ':' '\n'
-paste -d' ' a b   paste -sd+ | bc   column -t -s,   comm  join
+paste -d' ' a b   paste -sd+ | bc   comm  join
+column -t -s,  -o ' | '  -R 4  -N a,b,c      column (no -t: fill width)
+head -n1 f   tail -n +2 f   sort ... | head -n5 / tail -n5   (head; tail | sort)
+less -S (→ ←)  less +/pat  less -N   inside less: -S toggles, &pat filters
 ```
