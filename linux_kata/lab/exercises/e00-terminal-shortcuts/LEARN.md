@@ -130,6 +130,8 @@ sudo !!                     # sudo apt install htop
 | `fg` / `fg %2` | bring a job back to the **foreground** |
 | `cmd &` | start a command in the background right away |
 | `kill %1` | kill job 1 (the `%` means job number, not PID) |
+| `kill -STOP %1` | pause a **background** job (Ctrl+Z only reaches the foreground). `-TSTP` is the catchable Ctrl+Z version |
+| `kill -STOP <pid>` / `kill -CONT <pid>` | pause / resume any process by PID, e.g. from another terminal |
 | `disown %1` | detach the job from the shell so it survives logout |
 | `nohup cmd &` | run cmd immune to hang-up; output goes to `nohup.out` |
 | `wait` | wait until all background jobs have finished |
@@ -137,6 +139,12 @@ sudo !!                     # sudo apt install htop
 Typical case: you started a long `tar` in the foreground and need your
 prompt back. Press `Ctrl+Z`, then `bg`. Now it keeps running and you can
 keep working.
+
+The other way round: a job runs in the background and you want to pause
+it. Ctrl+Z does nothing here, so send the signal yourself with
+`kill -STOP %1`, or use `fg %1` and then press `Ctrl+Z`. `jobs` now shows it
+as `Stopped`, and `bg` or `fg` resumes it. `kill -CONT` resumes it too, but
+leaves it in the background.
 
 Jobs belong to **your shell**. Other terminals see them only as processes
 (`ps`, `pgrep`). When you close the terminal, the jobs get SIGHUP and
@@ -175,6 +183,7 @@ paste    Ctrl+Y   (Alt+Y cycles)        undo Ctrl+_
 history  Ctrl+R search  !! last cmd  !$ last arg  !* all args  ^a^b fix
 fc       fc edit last  fc -2 before last  fc 512 by number  fc -l list
 jobs     Ctrl+C stop  Ctrl+Z pause  bg  fg  jobs  cmd &  kill %1  disown
+         kill -STOP %1 pause bg job   kill -CONT <pid> resume
 screen   Ctrl+L clear  Ctrl+S freeze  Ctrl+Q unfreeze  Ctrl+D EOF/logout
 edit     Ctrl+X Ctrl+E open in $EDITOR   Alt+. last arg (repeat for older)
 ```
