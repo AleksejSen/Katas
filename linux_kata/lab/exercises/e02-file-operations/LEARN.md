@@ -211,10 +211,59 @@ The three digits are **owner, group, others**.
 
 ## Cheat sheet
 
-```
-touch f   mkdir -p a/b   echo x > f   echo x >> f   printf   cat <<'EOF'
-cp -r -a -i -n -u -v      mv -i -n -v     rm -i -r -f -- ./name   rmdir
-ln f hard   ln -s f soft   ln -sfn   readlink   ls -li
-file  stat -c '%h %i %F %a'   chmod 700/755/644   u+x
-{1..5} {a,b} f{,.bak}   * ? [a-z] [!x]   "${f%.ext}" "${f#pre}" "${f// /_}"
-```
+**Create and write**
+
+| Command | Does |
+|---------|------|
+| `touch f` | create empty file |
+| `mkdir -p a/b/c` | create dirs with parents |
+| `echo x > f` | overwrite f |
+| `echo x >> f` | append to f |
+| `printf 'a\nb\n' > f` | write several lines |
+| `cat > f <<'EOF'` ... `EOF` | here-document |
+
+**Copy, move, delete**
+
+| Command | Does |
+|---------|------|
+| `cp a b` | copy file |
+| `cp -r dir copy` | copy directory |
+| `cp -a dir backup` | copy, keep everything (backups) |
+| `cp -i` / `-n` / `-u` | ask / never / only if newer |
+| `mv a b` | move or rename |
+| `rm f` | delete file (no trash) |
+| `rm -r dir` | delete directory |
+| `rmdir dir` | delete empty directory |
+| `rm -- -name` or `rm ./-name` | name starting with `-` |
+
+**Links**
+
+| Command | Does |
+|---------|------|
+| `ln f hard` | hard link (same inode) |
+| `ln -s f soft` | symlink (stores a path) |
+| `ln -sfn new link` | re-point a symlink |
+| `readlink link` | show symlink target |
+| `ls -li` | show inode numbers |
+
+**Inspect and permissions**
+
+| Command | Does |
+|---------|------|
+| `file f` | type from content |
+| `stat f` | all metadata |
+| `stat -c '%h %i %F %a' f` | links, inode, type, mode |
+| `chmod u+x f` | owner may execute |
+| `chmod 755` / `644` / `700` | `rwxr-xr-x` / `rw-r--r--` / `rwx------` |
+
+**Patterns**
+
+| Pattern | Gives |
+|---------|-------|
+| `f{1..3}` | `f1 f2 f3` |
+| `{a,b}-x` | `a-x b-x` |
+| `cp f{,.bak}` | `cp f f.bak` |
+| `*` `?` `[a-z]` `[!x]` | glob: any, one char, range, not x |
+| `${f%.txt}` | strip `.txt` from end |
+| `${f#IMG_}` | strip `IMG_` from start |
+| `${f// /_}` | replace all spaces with `_` |

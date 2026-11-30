@@ -169,9 +169,52 @@ sed -i 's/^#\?\(PasswordAuthentication\).*/\1 no/' /etc/ssh/sshd_config
 
 ## Cheat sheet
 
-```
-s/a/b/  s/a/b/g  s/a/b/2  s|/x|/y|g  & \1 \U \L   -E for ( ) + ? |
-N  N,M  $  /re/  /a/,/b/  addr!       p d a i c q = r y
--n '5,10p'   '1,3d'   '/^#/d'   '/re/a text'   '/re/i text'   '/re/c text'
--i  -i.bak  -e  -f script   sed 's/\r$//'   sed ... | diff file -
-```
+**Substitute**
+
+| Command | Does |
+|---|---|
+| `s/a/b/` | first a on each line |
+| `s/a/b/g` | every a |
+| `s/a/b/2` | second a |
+| `s\|/x\|/y\|g` | other delimiter for paths |
+| `&` | the whole match |
+| `\1` | first group |
+| `\U` / `\L` | upper / lower case after this |
+| `sed -E` | `( ) + ? \|` without backslash |
+
+**Addresses**
+
+| Address | Selects |
+|---|---|
+| `5` | line 5 |
+| `5,10` | lines 5–10 |
+| `$` | last line |
+| `/re/` | lines matching re |
+| `/a/,/b/` | from a to b |
+| `addr!` | lines NOT matching addr |
+
+**Commands**
+
+| Command | Does |
+|---|---|
+| `sed -n '5,10p'` | print lines 5–10 |
+| `sed '1,3d'` | delete lines 1–3 |
+| `sed '/^#/d'` | delete comments |
+| `/re/a text` | line after |
+| `/re/i text` | line before |
+| `/re/c text` | replace line |
+| `q` | quit |
+| `=` | print line number |
+| `r file` | insert file |
+| `y/abc/xyz/` | translate characters |
+
+**Running**
+
+| Command | Does |
+|---|---|
+| `sed -i` | edit file in place |
+| `sed -i.bak` | in place, keep backup |
+| `-e a -e b` | several commands |
+| `-f script` | commands from file |
+| `sed 's/\r$//'` | remove CR line ends |
+| `sed ... f \| diff f -` | preview changes |

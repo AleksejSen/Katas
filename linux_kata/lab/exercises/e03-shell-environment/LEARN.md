@@ -215,11 +215,58 @@ man bash         # everything (search with /)
 
 ## Cheat sheet
 
-```
-type -t/-a/-P   command -v   which   whereis   hash -r   \cmd
-compgen -c -b -k -a -v -e -u -g -A function   compgen -c PREFIX
-VAR=x  export VAR  env  printenv  unset  ${v:-def}  $((1+2))  $(cmd)
-echo $?   &&  ||  ;    'literal'  "expand $x"
-alias x='...'  unalias   f() { ...; }   source ~/.bashrc   help BUILTIN
-PATH="$HOME/bin:$PATH"
-```
+**What is this command?**
+
+| Command | Does |
+|---|---|
+| `type -t cmd` | alias, builtin, file, function, keyword |
+| `type -a cmd` | all definitions |
+| `type -P cmd` | path of the file |
+| `command -v cmd` | path or name, for scripts |
+| `which cmd` / `whereis cmd` | path / path + man pages |
+| `hash -r` | forget cached paths |
+| `\cmd` | run without alias |
+| `help BUILTIN` | help for a builtin |
+
+**Listing names: `compgen`**
+
+| Command | Does |
+|---|---|
+| `compgen -c` | commands |
+| `compgen -c PREFIX` | commands starting with PREFIX |
+| `compgen -b` / `-k` / `-a` | builtins / keywords / aliases |
+| `compgen -v` / `-e` | variables / exported variables |
+| `compgen -u` / `-g` | users / groups |
+| `compgen -A function` | functions |
+
+**Variables**
+
+| Command | Does |
+|---|---|
+| `VAR=x` | set (no spaces around `=`) |
+| `export VAR` | pass to child processes |
+| `env` / `printenv` | show environment |
+| `unset VAR` | remove |
+| `${v:-def}` | value or default |
+| `$((1+2))` | arithmetic |
+| `$(cmd)` | command output |
+| `PATH="$HOME/bin:$PATH"` | add to PATH |
+
+**Exit codes and quoting**
+
+| Command | Does |
+|---|---|
+| `echo $?` | exit code of last command |
+| `a && b` | b only if a succeeded |
+| `a \|\| b` | b only if a failed |
+| `a ; b` | always both |
+| `'literal'` | no expansion |
+| `"expand $x"` | variables expanded |
+
+**Aliases and functions**
+
+| Command | Does |
+|---|---|
+| `alias x='...'` / `unalias x` | define / remove alias |
+| `f() { ...; }` | define function |
+| `source ~/.bashrc` | reload config |

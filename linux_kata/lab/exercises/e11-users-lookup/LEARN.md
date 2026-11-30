@@ -158,10 +158,45 @@ sudo ls /etc/sudoers.d/  # drop-in rules: check these too in an audit
 
 ## Cheat sheet
 
-```
-getent passwd|group|shadow|hosts|services [key]    exit 2 = not found
-compgen -u  compgen -g      id  id -u -g -gn -nG  groups  whoami
-cut -d: -f1,3,5,6,7    awk -F: '$3>=1000 && $3<65534'   '$7 ~ /nologin/'
-passwd -S  chage -l  lslogins [-u|-g grp|user]   who  w  last  lastlog
-getent group sudo   sudo -l [-U user]
-```
+**Look up**
+
+| Command | Does |
+|---|---|
+| `getent passwd [user]` | user accounts |
+| `getent group [grp]` | groups |
+| `getent shadow [user]` | password info (root) |
+| `getent hosts name` | resolve host |
+| `getent services ssh` | port of a service |
+| exit code `2` | key not found |
+| `compgen -u` / `-g` | all user / group names |
+
+**Who am I**
+
+| Command | Does |
+|---|---|
+| `id` | uid, gid, groups |
+| `id -u` / `-g` | uid / gid number |
+| `id -gn` / `-nG` | group name / all group names |
+| `groups` | my groups |
+| `whoami` | my name |
+| `sudo -l [-U user]` | what sudo allows |
+
+**Filter `/etc/passwd`**
+
+| Command | Does |
+|---|---|
+| `cut -d: -f1,3,5,6,7` | name, uid, comment, home, shell |
+| `awk -F: '$3>=1000 && $3<65534'` | regular users |
+| `awk -F: '$7 ~ /nologin/'` | accounts that cannot log in |
+| `getent group sudo` | members of sudo |
+
+**Accounts and logins**
+
+| Command | Does |
+|---|---|
+| `passwd -S user` | password status |
+| `chage -l user` | password ageing |
+| `lslogins [-u] [-g grp] [user]` | account overview |
+| `who` / `w` | logged in now |
+| `last` | login history |
+| `lastlog` | last login per user |

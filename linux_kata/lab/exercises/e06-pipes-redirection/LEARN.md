@@ -193,10 +193,54 @@ mkfifo /tmp/pipe                   # a named pipe: a pipe with a name in the fil
 
 ## Cheat sheet
 
-```
->  >>  2>  2>>  &>  > f 2>&1   2>/dev/null   2>&1 >/dev/null | wc -l
-<  << 'EOF'  << EOF  <<<   |   |&   PIPESTATUS  set -o pipefail
-tee  tee -a   | sudo tee -a /etc/f >/dev/null
-xargs -n1 -I{} -t -r -P4 -0 -d '\n'    find -print0 | xargs -0
-$(cmd)   <(cmd)   { a; b; } > f   ( subshell )
-```
+**Output**
+
+| Command | Does |
+|---|---|
+| `> f` / `>> f` | stdout to f: overwrite / append |
+| `2> f` / `2>> f` | stderr to f |
+| `&> f` | both to f |
+| `> f 2>&1` | both to f (portable) |
+| `2>/dev/null` | discard errors |
+| `2>&1 >/dev/null \| wc -l` | pipe only stderr |
+
+**Input**
+
+| Command | Does |
+|---|---|
+| `< f` | read stdin from f |
+| `<< 'EOF'` | here-doc, no expansion |
+| `<< EOF` | here-doc, variables expanded |
+| `<<< "text"` | here-string |
+
+**Pipes**
+
+| Command | Does |
+|---|---|
+| `a \| b` | stdout of a to b |
+| `a \|& b` | stdout and stderr to b |
+| `${PIPESTATUS[@]}` | exit code of each stage |
+| `set -o pipefail` | pipe fails if any stage fails |
+| `tee f` / `tee -a f` | copy to file and screen |
+| `\| sudo tee -a /etc/f >/dev/null` | append to a root-owned file |
+
+**`xargs`**
+
+| Command | Does |
+|---|---|
+| `xargs -n1` | one argument per command |
+| `xargs -I{} cmd {}` | place argument |
+| `xargs -t` | print each command |
+| `xargs -r` | skip if no input |
+| `xargs -P4` | 4 in parallel |
+| `find -print0 \| xargs -0` | safe with odd file names |
+| `xargs -d '\n'` | split on lines only |
+
+**Grouping and substitution**
+
+| Command | Does |
+|---|---|
+| `$(cmd)` | output as text |
+| `<(cmd)` | output as a file |
+| `{ a; b; } > f` | group, same shell |
+| `( a; b )` | group in a subshell |

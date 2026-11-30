@@ -156,10 +156,58 @@ find . -type d -empty -delete                                # remove empty dire
 
 ## Cheat sheet
 
-```
-find DIR -name '*.x' -iname -path -regex   -type f d l   -xtype l   -empty
--size +1M -10k  0      -mtime +30 -2  -mmin -15  -newer f  -newermt DATE
--user u  -not -user u  -group g  -nouser  -perm 644 / -perm -o+w / -perm /u+x
--maxdepth N  -mindepth N  -o  !  \( \)  -prune  -xdev
--print -print0 -delete -exec cmd {} +  -exec cmd {} \;  -ok  -ls  -printf '%s %p\n'
-```
+**By name and type**
+
+| Test | Matches |
+|---|---|
+| `find DIR -name '*.x'` | name (quote the glob) |
+| `-iname` | ignore case |
+| `-path '*/log/*'` | match full path |
+| `-regex` | regex on full path |
+| `-type f` / `d` / `l` | file / dir / symlink |
+| `-xtype l` | broken symlinks |
+| `-empty` | empty files or dirs |
+
+**By size and time**
+
+| Test | Matches |
+|---|---|
+| `-size +1M` / `-10k` / `0` | over 1M / under 10k / empty |
+| `-mtime +30` | changed over 30 days ago |
+| `-mtime -2` | changed in last 2 days |
+| `-mmin -15` | changed in last 15 minutes |
+| `-newer f` | newer than f |
+| `-newermt '2024-01-01'` | newer than date |
+
+**By owner and permission**
+
+| Test | Matches |
+|---|---|
+| `-user u` / `-group g` | owner / group |
+| `-nouser` | owner no longer exists |
+| `-perm 644` | exactly 644 |
+| `-perm -o+w` | at least these bits |
+| `-perm /u+x` | any of these bits |
+
+**Control**
+
+| Option | Does |
+|---|---|
+| `-maxdepth N` / `-mindepth N` | limit depth |
+| `-o` | or |
+| `!` or `-not` | not |
+| `\( ... \)` | group |
+| `-path ./x -prune -o ...` | skip a directory |
+| `-xdev` | stay on this filesystem |
+
+**Actions**
+
+| Action | Does |
+|---|---|
+| `-print0` | NUL separated, for `xargs -0` |
+| `-delete` | delete matches |
+| `-exec cmd {} +` | run once with many files |
+| `-exec cmd {} \;` | run once per file |
+| `-ok cmd {} \;` | ask before each |
+| `-ls` | long listing |
+| `-printf '%s %p\n'` | custom output: size path |

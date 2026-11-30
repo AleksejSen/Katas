@@ -149,9 +149,42 @@ zgrep ERROR app.log.2.gz         # grep inside gzip-compressed files
 
 ## Cheat sheet
 
-```
--i ignore case  -v invert  -c count  -n line no.  -w word  -x line  -o only match
--l files  -L non-matching files  -r recursive  --include --exclude-dir  -h/-H
--A/-B/-C N context   -m N max   -q quiet   -e P -e Q   -f file
--E extended  -F fixed  -P perl     ^ $ . [] [^] * + ? {n,m} () | \b
-```
+**Options**
+
+| Option | Does |
+|---|---|
+| `-i` | ignore case |
+| `-v` | lines that do NOT match |
+| `-c` | count matching lines |
+| `-n` | line numbers |
+| `-w` / `-x` | whole word / whole line |
+| `-o` | only the match |
+| `-l` / `-L` | files that match / don't |
+| `-h` / `-H` | hide / show filename |
+| `-r` | recursive |
+| `--include='*.py'` / `--exclude-dir=.git` | limit recursion |
+| `-A N` / `-B N` / `-C N` | N lines after / before / around |
+| `-m N` | stop after N matches |
+| `-q` | quiet, exit code only |
+| `-e P -e Q` | several patterns |
+| `-f file` | patterns from file |
+
+**Pattern types**
+
+| Option | Does |
+|---|---|
+| `-E` | extended: `+ ? \| ()` without backslash |
+| `-F` | fixed string, no regex |
+| `-P` | Perl regex (`\d`, lookahead) |
+
+**Regex**
+
+| Pattern | Matches |
+|---|---|
+| `^` / `$` | start / end of line |
+| `.` | any character |
+| `[abc]` / `[^abc]` | one of / none of |
+| `*` `+` `?` | 0+ / 1+ / 0 or 1 |
+| `{n,m}` | n to m times |
+| `(a\|b)` | a or b |
+| `\b` | word boundary |

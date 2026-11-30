@@ -176,14 +176,57 @@ as forward history search instead.
 
 ## 9. Cheat sheet
 
-```
-move     Ctrl+A start   Ctrl+E end   Alt+B / Alt+F word   Ctrl+XX toggle
-delete   Ctrl+U to start  Ctrl+K to end  Ctrl+W word back  Alt+D word fwd
-paste    Ctrl+Y   (Alt+Y cycles)        undo Ctrl+_
-history  Ctrl+R search  !! last cmd  !$ last arg  !* all args  ^a^b fix
-fc       fc edit last  fc -2 before last  fc 512 by number  fc -l list
-jobs     Ctrl+C stop  Ctrl+Z pause  bg  fg  jobs  cmd &  kill %1  disown
-         kill -STOP %1 pause bg job   kill -CONT <pid> resume
-screen   Ctrl+L clear  Ctrl+S freeze  Ctrl+Q unfreeze  Ctrl+D EOF/logout
-edit     Ctrl+X Ctrl+E open in $EDITOR   Alt+. last arg (repeat for older)
-```
+**Move**
+
+| Keys | Does |
+|---|---|
+| `Ctrl+A` / `Ctrl+E` | start / end of line |
+| `Alt+B` / `Alt+F` | word back / forward |
+| `Ctrl+XX` | toggle between start and cursor |
+
+**Delete and paste**
+
+| Keys | Does |
+|---|---|
+| `Ctrl+U` | delete to start |
+| `Ctrl+K` | delete to end |
+| `Ctrl+W` | delete word back |
+| `Alt+D` | delete word forward |
+| `Ctrl+Y` | paste (`Alt+Y` cycles older) |
+| `Ctrl+_` | undo |
+
+**History**
+
+| Keys | Does |
+|---|---|
+| `Ctrl+R` | search history |
+| `!!` | last command |
+| `!$` | last argument |
+| `!*` | all arguments |
+| `^a^b` | rerun last, replacing a with b |
+| `Alt+.` | insert last arg (repeat for older) |
+| `fc` | edit last command |
+| `fc -2` / `fc 512` | edit earlier / by number |
+| `fc -l` | list history |
+
+**Jobs**
+
+| Keys | Does |
+|---|---|
+| `Ctrl+C` | stop the program |
+| `Ctrl+Z` | pause it |
+| `bg` / `fg` | resume in background / foreground |
+| `cmd &` | start in background |
+| `jobs` | list jobs |
+| `kill %1` | kill job 1 |
+| `kill -STOP %1` / `kill -CONT PID` | pause / resume a background job |
+| `disown` | detach job from the shell |
+
+**Screen and editing**
+
+| Keys | Does |
+|---|---|
+| `Ctrl+L` | clear screen |
+| `Ctrl+S` / `Ctrl+Q` | freeze / unfreeze output |
+| `Ctrl+D` | end of input, logout |
+| `Ctrl+X Ctrl+E` | edit command in `$EDITOR` |

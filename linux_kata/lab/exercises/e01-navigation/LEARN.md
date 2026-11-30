@@ -185,9 +185,50 @@ touch file                    # create an empty file / update its timestamp
 
 ## Cheat sheet
 
-```
-pwd  cd DIR  cd  cd -  cd ..  pushd/popd/dirs
-ls -l -a -A -h -t -S -r -d -R -i -1 -F      ls -ld DIR   ls -d */
-tree -L N -a -d -h     realpath  readlink -f  basename  dirname  stat
-mkdir -p a/b/c   mkdir -p x/{y,z}   rmdir   touch
-```
+**Moving around**
+
+| Command | Does |
+|---|---|
+| `pwd` | where am I |
+| `cd DIR` | go to DIR |
+| `cd` | go home |
+| `cd -` | go back to previous dir |
+| `cd ..` | up one level |
+| `pushd DIR` / `popd` / `dirs` | directory stack |
+
+**Listing**
+
+| Command | Does |
+|---|---|
+| `ls -l` | long format |
+| `ls -a` / `-A` | include hidden (without `.` `..`) |
+| `ls -h` | human sizes |
+| `ls -t` / `-S` | sort by time / size |
+| `ls -r` | reverse order |
+| `ls -d DIR` / `ls -ld DIR` | the dir itself, not its content |
+| `ls -d */` | only directories |
+| `ls -R` | recursive |
+| `ls -i` | inode numbers |
+| `ls -1` | one per line |
+| `ls -F` | mark type: `/` `*` `@` |
+| `tree -L N` | tree, N levels deep |
+| `tree -a` / `-d` / `-h` | hidden / dirs only / sizes |
+
+**Paths**
+
+| Command | Does |
+|---|---|
+| `realpath f` | absolute path |
+| `readlink -f f` | absolute path, symlinks resolved |
+| `basename /a/b.txt` | `b.txt` |
+| `dirname /a/b.txt` | `/a` |
+| `stat f` | all metadata |
+
+**Creating**
+
+| Command | Does |
+|---|---|
+| `mkdir -p a/b/c` | create with parents |
+| `mkdir -p x/{y,z}` | create x/y and x/z |
+| `rmdir dir` | remove empty dir |
+| `touch f` | create empty file |

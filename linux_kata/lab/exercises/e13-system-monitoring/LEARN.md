@@ -187,10 +187,53 @@ cat /proc/1234/environ | tr '\0' '\n'  # environment (root or owner)
 
 ## Cheat sheet
 
-```
-hostname uname -r -m  /etc/os-release  uptime  date  nproc lscpu  /proc/loadavg
-free -h/-m  vmstat 1   df -hT  df -i  du -sh/-sk  du -s * | sort -rn  lsblk -f  findmnt
-ps aux / -ef / -u U / -o pid,ppid,user,ni,%cpu,rss,cmd / --sort=-%cpu   pstree -p
-pgrep -x -a -f -u -c -P   top (P M k r 1 q)  htop   kill [-9|-HUP]  pkill  killall
-nice -n N cmd   renice -n N -p PID   /proc/PID/{status,cmdline,fd,cwd}
-```
+**System**
+
+| Command | Does |
+|---|---|
+| `hostname` | machine name |
+| `uname -r` / `-m` | kernel / architecture |
+| `cat /etc/os-release` | distribution |
+| `uptime` | running time, load |
+| `cat /proc/loadavg` | load averages |
+| `nproc` / `lscpu` | CPU count / details |
+| `date` | current time |
+
+**Memory and disk**
+
+| Command | Does |
+|---|---|
+| `free -h` / `-m` | memory |
+| `vmstat 1` | stats every second |
+| `df -hT` | free space, with fs type |
+| `df -i` | free inodes |
+| `du -sh dir` | size of dir |
+| `du -s * \| sort -rn` | biggest items here |
+| `lsblk -f` | block devices |
+| `findmnt` | mounts as a tree |
+
+**Processes**
+
+| Command | Does |
+|---|---|
+| `ps aux` / `ps -ef` | all processes |
+| `ps -u USER` | processes of a user |
+| `ps -o pid,ppid,user,ni,%cpu,rss,cmd` | chosen columns |
+| `ps --sort=-%cpu` | sort by CPU |
+| `pstree -p` | tree with PIDs |
+| `pgrep -a name` | find PIDs with command line |
+| `pgrep -x` / `-f` / `-u` / `-c` / `-P` | exact / full cmd / user / count / parent |
+| `top` (`P` `M` `k` `r` `1` `q`) | live: sort CPU/mem, kill, renice, per-CPU, quit |
+| `htop` | nicer top |
+| `cat /proc/PID/status` | process details; also `cmdline` `fd` `cwd` |
+
+**Signals and priority**
+
+| Command | Does |
+|---|---|
+| `kill PID` | ask to stop (TERM) |
+| `kill -9 PID` | force kill |
+| `kill -HUP PID` | reload |
+| `pkill name` / `killall name` | by name |
+| `nice -n N cmd` | start with lower priority |
+| `renice -n N -p PID` | change priority |

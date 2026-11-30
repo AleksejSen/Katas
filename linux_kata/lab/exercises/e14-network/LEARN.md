@@ -190,10 +190,65 @@ sudo firewall-cmd --list-all  # RHEL/Fedora firewalld
 
 ## Cheat sheet
 
-```
-ip -br a   ip -4 a show eth0   ip link (MAC, MTU)   ip r   ip route get IP   ip neigh   hostname -I
-/etc/hosts  /etc/resolv.conf  getent hosts N  dig +short N [@srv] [MX]  host  nslookup
-ping -c N  traceroute  tracepath     ss -tulpn  sudo ss -tlnp  lsof -i :P  fuser P/tcp
-curl -s -i -I -v -o -O -L -w '%{http_code}' -X POST -d -H -u -k -f     wget -qO-
-nc -zv H P   nc -w2 H P   nc -l P     sha256sum -c   ssh scp rsync -avz   ssh -L
-```
+**Interfaces and routes**
+
+| Command | Does |
+|---|---|
+| `ip -br a` | addresses, short |
+| `ip -4 a show eth0` | IPv4 of one interface |
+| `ip link` | MAC, MTU, state |
+| `ip r` | routing table |
+| `ip route get IP` | route used for IP |
+| `ip neigh` | ARP table |
+| `hostname -I` | all my IPs |
+
+**DNS**
+
+| Command | Does |
+|---|---|
+| `/etc/hosts` | local names |
+| `/etc/resolv.conf` | DNS servers |
+| `getent hosts N` | resolve like programs do |
+| `dig +short N` | address only |
+| `dig N @srv MX` | ask a server, record type |
+| `host N` / `nslookup N` | simple lookups |
+
+**Connectivity and ports**
+
+| Command | Does |
+|---|---|
+| `ping -c N host` | N pings |
+| `traceroute` / `tracepath` | path to host |
+| `ss -tulpn` | listening ports (`sudo` for process names) |
+| `lsof -i :P` | who uses port P |
+| `fuser P/tcp` | PID on port P |
+| `nc -zv H P` | is port open |
+| `nc -w2 H P` | connect, 2s timeout |
+| `nc -l P` | listen on port P |
+
+**HTTP with `curl`**
+
+| Command | Does |
+|---|---|
+| `curl -s URL` | quiet |
+| `-i` / `-I` | with headers / headers only |
+| `-v` | verbose |
+| `-o f` / `-O` | save as f / with remote name |
+| `-L` | follow redirects |
+| `-w '%{http_code}'` | print status code |
+| `-X POST -d 'data'` | POST data |
+| `-H 'K: V'` | header |
+| `-u user:pw` | basic auth |
+| `-k` | ignore TLS errors |
+| `-f` | fail on HTTP errors |
+| `wget -qO- URL` | print page |
+
+**Transfer**
+
+| Command | Does |
+|---|---|
+| `sha256sum -c f.sha256` | verify download |
+| `ssh host` | log in |
+| `scp f host:dir` | copy file |
+| `rsync -avz src host:dst` | sync |
+| `ssh -L 8080:localhost:80 host` | port forward |

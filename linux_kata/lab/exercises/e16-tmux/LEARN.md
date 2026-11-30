@@ -258,15 +258,60 @@ Hold **Shift** while selecting to use your terminal's own selection.
 
 ## Cheat sheet
 
-```
-tmux new -s NAME [-n WIN] [-d] ['cmd']   tmux ls   tmux attach -t NAME   tmux kill-session -t NAME
-tmux new -A -s NAME    tmux source-file ~/.tmux.conf    tmux capture-pane -p -S - -t NAME
-tmux new-window -t S -n W   split-window -h|-v -t S:W   send-keys -t S:W.P 'cmd' Enter
+**From the shell**
 
-prefix (C-b) then:
-  d detach   s sessions   $ rename session        ? all keys   : command prompt
-  c new window   , rename   n/p next/prev   0-9 go to   w list   & kill window
-  % split |   " split -   arrows move   z zoom   x kill pane   ! pane to window
-  { } swap pane   m mark pane   . move window   :join-pane [-h] -s SRC -t DST
-  [ copy mode (q quit, C-r/? search, C-Space/Space select, M-w/Enter copy)   ] paste
-```
+| Command | Does |
+|---|---|
+| `tmux new -s NAME` | new session |
+| `tmux new -s NAME -n WIN -d 'cmd'` | detached, window name, command |
+| `tmux new -A -s NAME` | attach, or create if missing |
+| `tmux ls` | list sessions |
+| `tmux attach -t NAME` | attach |
+| `tmux kill-session -t NAME` | kill |
+| `tmux source-file ~/.tmux.conf` | reload config |
+| `tmux capture-pane -p -S - -t NAME` | print pane history |
+| `tmux new-window -t S -n W` | new window |
+| `tmux split-window -h\|-v -t S:W` | split |
+| `tmux send-keys -t S:W.P 'cmd' Enter` | type into a pane |
+
+**Sessions and windows (after `Ctrl+B`)**
+
+| Key | Does |
+|---|---|
+| `d` | detach |
+| `s` | pick session |
+| `$` | rename session |
+| `c` | new window |
+| `,` | rename window |
+| `n` / `p` | next / previous window |
+| `0`–`9` | go to window |
+| `w` | list windows |
+| `&` | kill window |
+| `.` | move window |
+| `?` | all keys |
+| `:` | command prompt |
+
+**Panes (after `Ctrl+B`)**
+
+| Key | Does |
+|---|---|
+| `%` | split left/right |
+| `"` | split top/bottom |
+| arrows | move between panes |
+| `z` | zoom pane |
+| `x` | kill pane |
+| `!` | pane to its own window |
+| `{` / `}` | swap pane |
+| `m` | mark pane |
+| `:join-pane [-h] -s SRC -t DST` | move pane into a window |
+
+**Copy mode (after `Ctrl+B`)**
+
+| Key | Does |
+|---|---|
+| `[` | enter copy mode |
+| `Ctrl+R` / `?` | search |
+| `Ctrl+Space` / `Space` | start selection |
+| `Alt+W` / `Enter` | copy |
+| `q` | quit copy mode |
+| `]` | paste |

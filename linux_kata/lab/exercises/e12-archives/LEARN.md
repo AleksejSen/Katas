@@ -180,10 +180,43 @@ du -sh project/ project.tar*                                 # compare sizes
 
 ## Cheat sheet
 
-```
-tar -cf  -czf  -cjf  -cJf  NAME  DIR    --exclude='pat'   -C DIR
-tar -tf  -tvf  NAME                     tar -xf NAME [-C DIR] [member] [--wildcards '*.x']
-tar -xOf NAME member    tar -rf NAME file     tar -czf - dir | ssh h 'tar -xzf - -C /x'
-gzip -k -9 -l -t -c  gunzip  zcat zgrep zless    xz/unxz/xzcat   bzip2   zstd
-zip -r a.zip dir -x '*.tmp'   unzip -l / -Z1 / -d DIR / -t / -p   'pattern'
-```
+**`tar`**
+
+| Command | Does |
+|---|---|
+| `tar -cf a.tar dir` | create |
+| `tar -czf` / `-cjf` / `-cJf` | create gzip / bzip2 / xz |
+| `--exclude='*.tmp'` | skip matches |
+| `-C DIR` | change dir first |
+| `tar -tf a.tar` / `-tvf` | list / list with details |
+| `tar -xf a.tar [-C DIR]` | extract (compression auto-detected) |
+| `tar -xf a.tar member` | extract one member |
+| `--wildcards '*.x'` | extract by pattern |
+| `tar -xOf a.tar member` | print member to stdout |
+| `tar -rf a.tar file` | append (uncompressed only) |
+| `tar -czf - dir \| ssh h 'tar -xzf - -C /x'` | copy dir over ssh |
+
+**Compression**
+
+| Command | Does |
+|---|---|
+| `gzip f` / `gunzip f.gz` | compress / decompress |
+| `gzip -k` | keep original |
+| `gzip -9` | best compression |
+| `gzip -l` / `-t` | ratio / test |
+| `gzip -c f > f.gz` | to stdout |
+| `zcat` `zgrep` `zless` | read .gz without unpacking |
+| `xz` / `unxz` / `xzcat` | xz equivalents |
+| `bzip2`, `zstd` | other compressors |
+
+**`zip`**
+
+| Command | Does |
+|---|---|
+| `zip -r a.zip dir -x '*.tmp'` | create, excluding |
+| `unzip -l a.zip` | list |
+| `unzip -Z1 a.zip` | names only |
+| `unzip a.zip -d DIR` | extract into DIR |
+| `unzip -t a.zip` | test |
+| `unzip -p a.zip file` | print file to stdout |
+| `unzip a.zip 'pattern'` | extract matching |

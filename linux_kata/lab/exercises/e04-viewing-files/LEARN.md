@@ -171,10 +171,50 @@ md5sum file / sha256sum f  # checksum: did the file change?
 
 ## Cheat sheet
 
-```
-cat -n -A -s   tac   less (/ n N g G = F &pat q) less -N -S +G +F
-head -n N  -n -N  -c N        tail -n N  -n +N  -c N  -f  -F
-sed -n 'A,Bp'   head -n B | tail -n (B-A+1)
-wc -l -w -c -L   wc -l < file   nl -ba
-file  strings  xxd  od -c   diff -u  sha256sum
-```
+**Whole files**
+
+| Command | Does |
+|---|---|
+| `cat -n f` | with line numbers |
+| `cat -A f` | show tabs `^I`, line ends `$` |
+| `cat -s f` | squeeze blank lines |
+| `tac f` | reversed |
+| `nl -ba f` | number all lines |
+
+**`less`**
+
+| Key | Does |
+|---|---|
+| `less -N` / `-S` | line numbers / no wrap |
+| `less +G` / `+F` | start at end / follow |
+| `/pat` `n` `N` | search, next, previous |
+| `g` / `G` | top / bottom |
+| `=` | position info |
+| `F` | follow (like `tail -f`) |
+| `&pat` | show only matching lines |
+| `q` | quit |
+
+**Parts of a file**
+
+| Command | Does |
+|---|---|
+| `head -n N f` | first N lines |
+| `head -n -N f` | all but last N |
+| `tail -n N f` | last N lines |
+| `tail -n +N f` | from line N on |
+| `head -c N` / `tail -c N` | bytes instead of lines |
+| `tail -f` / `-F` | follow (survives rotation) |
+| `sed -n 'A,Bp' f` | lines A to B |
+
+**Counting and other formats**
+
+| Command | Does |
+|---|---|
+| `wc -l` / `-w` / `-c` | lines / words / bytes |
+| `wc -L` | longest line |
+| `wc -l < f` | count without filename |
+| `file f` | type of content |
+| `strings f` | text in a binary |
+| `xxd f` / `od -c f` | hex / characters |
+| `diff -u a b` | differences |
+| `sha256sum f` | checksum |

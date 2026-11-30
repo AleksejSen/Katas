@@ -189,9 +189,44 @@ awk 'END {print NR}' *.log           # total lines in all logs
 
 ## Cheat sheet
 
-```
-awk -F: -v x=1 'BEGIN{...} /re/ && $3>5 {...} END{...}' file
-$0 $1 $NF NF NR FNR FS OFS     print a, b   printf "%-8s %.2f\n"
-== != ~ !~ && ||    += ++    length substr split sub gsub toupper sprintf
-c[$1]++   for (k in c)   !seen[$0]++   next   exit   if/else  for
-```
+**Structure**
+
+| Part | Does |
+|---|---|
+| `awk -F: '...' f` | field separator `:` |
+| `-v x=1` | pass a variable |
+| `BEGIN{...}` | before the input |
+| `/re/ {...}` | lines matching re |
+| `$3>5 && /re/ {...}` | combined condition |
+| `END{...}` | after the input |
+
+**Variables**
+
+| Name | Is |
+|---|---|
+| `$0` | whole line |
+| `$1` / `$NF` | first / last field |
+| `NF` | number of fields |
+| `NR` | line number (all files) |
+| `FNR` | line number in this file |
+| `FS` / `OFS` | input / output separator |
+
+**Statements and functions**
+
+| Code | Does |
+|---|---|
+| `print a, b` | print, joined by OFS |
+| `printf "%-8s %.2f\n", a, b` | formatted |
+| `~` / `!~` | matches / not matches regex |
+| `length` `substr` `split` | string functions |
+| `sub` / `gsub` | replace first / all |
+| `toupper` `sprintf` | case, format to string |
+| `next` / `exit` | skip line / stop |
+
+**Idioms**
+
+| Code | Does |
+|---|---|
+| `c[$1]++` ... `END{for(k in c) print k, c[k]}` | count by key |
+| `!seen[$0]++` | remove duplicates, keep order |
+| `{s+=$2} END{print s}` | sum a column |

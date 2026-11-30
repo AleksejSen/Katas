@@ -236,13 +236,59 @@ tail -n +2 data.csv | cut -d, -f4 | paste -sd+ | bc
 
 ## Cheat sheet
 
-```
-cut -d, -f1,3  -f2-  -c4-7  --complement  --output-delimiter
-sort -n -r -h -V -u -f  -t, -k3,3  -k4,4nr   LC_ALL=C sort
-sort | uniq -c | sort -rn | head      uniq -d -u -i
-tr a-z A-Z   tr -d '\r'   tr -s ' '   tr ',' '\t'   tr ':' '\n'
-paste -d' ' a b   paste -sd+ | bc   comm  join
-column -t -s,  -o ' | '  -R 4  -N a,b,c      column (no -t: fill width)
-head -n1 f   tail -n +2 f   sort ... | head -n5 / tail -n5   (head; tail | sort)
-less -S (→ ←)  less +/pat  less -N   inside less: -S toggles, &pat filters
-```
+**`cut`**
+
+| Command | Does |
+|---|---|
+| `cut -d, -f1,3` | fields 1 and 3, comma separated |
+| `cut -f2-` | field 2 to end |
+| `cut -c4-7` | characters 4–7 |
+| `--complement` | everything except those |
+| `--output-delimiter=X` | join output with X |
+
+**`sort` and `uniq`**
+
+| Command | Does |
+|---|---|
+| `sort -n` / `-h` / `-V` | numbers / sizes `2K` / versions |
+| `sort -r` | reverse |
+| `sort -u` | unique |
+| `sort -f` | ignore case |
+| `sort -t, -k3,3` | by field 3 |
+| `sort -k4,4nr` | field 4, numeric, reversed |
+| `LC_ALL=C sort` | byte order, fast |
+| `uniq -c` | count duplicates (input sorted) |
+| `uniq -d` / `-u` | only duplicated / only unique |
+| `sort \| uniq -c \| sort -rn \| head` | top N most frequent |
+
+**`tr`**
+
+| Command | Does |
+|---|---|
+| `tr a-z A-Z` | uppercase |
+| `tr -d '\r'` | delete CR (Windows line ends) |
+| `tr -s ' '` | squeeze repeated spaces |
+| `tr ',' '\t'` | commas to tabs |
+| `tr ':' '\n'` | split onto lines |
+
+**Combining and layout**
+
+| Command | Does |
+|---|---|
+| `paste -d' ' a b` | join files side by side |
+| `paste -sd+ \| bc` | sum a column |
+| `comm a b` | compare sorted files |
+| `join a b` | join on common field |
+| `column -t -s,` | align CSV as table |
+| `column -o ' \| '` | output separator |
+| `column -R 4` | right-align column 4 |
+| `column -N a,b,c` | column names |
+| `head -n1 f; tail -n +2 f \| sort` | sort but keep header |
+
+**Wide output**
+
+| Command | Does |
+|---|---|
+| `less -S` | no wrap, scroll with ← → |
+| `less +/pat` | open at first match |
+| `-S` inside less | toggle wrap |

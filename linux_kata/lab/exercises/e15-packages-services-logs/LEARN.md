@@ -207,11 +207,52 @@ logger -t backup -p user.err "backup FAILED"
 
 ## Cheat sheet
 
-```
-apt update/upgrade/install/remove/purge/autoremove/search/show   apt list --installed
-apt-cache policy P   dpkg -l   dpkg -s P   dpkg -S FILE   dpkg -L P   dpkg-query -W -f='${Version}' P
-systemctl status/start/stop/restart/reload/enable --now/disable/is-active/--failed/cat/edit/daemon-reload
-service --status-all   service X start|status
-/var/log/{syslog,auth.log}   tail -f  zcat -f  zgrep -h  logrotate -d/-f  /etc/logrotate.d/
-journalctl -u U -f -e -b -p err -k --since "1 hour ago"   logger -t TAG msg
-```
+**`apt`**
+
+| Command | Does |
+|---|---|
+| `apt update` | refresh package lists |
+| `apt upgrade` | upgrade all |
+| `apt install` / `remove` / `purge P` | install / remove / remove with config |
+| `apt autoremove` | remove unused dependencies |
+| `apt search` / `show P` | find / details |
+| `apt list --installed` | installed packages |
+| `apt-cache policy P` | installed vs candidate version |
+
+**`dpkg`**
+
+| Command | Does |
+|---|---|
+| `dpkg -l` | installed packages |
+| `dpkg -s P` | status of P |
+| `dpkg -S FILE` | which package owns FILE |
+| `dpkg -L P` | files in P |
+| `dpkg-query -W -f='${Version}' P` | version only |
+
+**Services**
+
+| Command | Does |
+|---|---|
+| `systemctl status X` | state and recent logs |
+| `systemctl start` / `stop` / `restart X` | control now |
+| `systemctl reload X` | reload config |
+| `systemctl enable --now X` | start now and at boot |
+| `systemctl disable X` | not at boot |
+| `systemctl is-active X` | for scripts |
+| `systemctl --failed` | failed units |
+| `systemctl cat` / `edit X` | show / override unit |
+| `systemctl daemon-reload` | after editing units |
+| `service --status-all` | old-style overview |
+| `service X start` / `status` | old-style control |
+
+**Logs**
+
+| Command | Does |
+|---|---|
+| `/var/log/syslog` | system log |
+| `/var/log/auth.log` | logins, sudo |
+| `tail -f log` | follow |
+| `zcat -f log*` | read rotated and plain together |
+| `zgrep -h pat log*` | search, no filenames |
+| `logrotate -d` / `-f conf` | dry run / force rotation |
+| `/etc/logrotate.d/` | rotation configs |
