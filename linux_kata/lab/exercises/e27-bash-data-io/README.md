@@ -172,4 +172,43 @@ a line starting with `usage:` and exit **2**.
     FILE not readable: `error: cannot read FILE`, exit 1. No argument:
     `usage:`, exit 2.
 
+## Parameter expansion
+
+Solve these two with **parameter expansion only**: no `basename`,
+`dirname`, `sed`, `awk`, `cut`, `tr` or `expr`.
+
+15. **`pathinfo.sh PATH...`** prints one line per PATH:
+    `dir=D name=N base=B ext=E`.
+    - One trailing slash is ignored (`docs/` is `docs`). PATH is never `/`.
+    - `dir`: everything before the last `/`; `.` if there is no `/`;
+      `/` for a path like `/etc`.
+    - `name`: everything after the last `/`.
+    - `ext`: after the **last** dot of the name, `base`: the name without
+      `.ext`. A name with no dot, or whose only dot is its first character
+      (`.bashrc`), has an empty `ext` and `base` = name.
+    ```
+    $ ./pathinfo.sh /var/log/nginx/access.log.1 backup.tar.gz ~/.bashrc docs/ /etc
+    dir=/var/log/nginx name=access.log.1 base=access.log ext=1
+    dir=. name=backup.tar.gz base=backup.tar ext=gz
+    dir=/home/student name=.bashrc base=.bashrc ext=
+    dir=. name=docs base=docs ext=
+    dir=/ name=etc base=etc ext=
+    ```
+    No arguments: `usage:`, exit 2.
+16. **`svc.sh NAME`** prints the command line for a service configured by
+    **environment variables named after it**: for `web-api` the prefix is
+    `WEB_API_` (upper case, `-` → `_`).
+    - `${PREFIX}IMAGE` is required. Unset or empty:
+      `error: WEB_API_IMAGE is not set` on stderr, exit 1.
+    - `${PREFIX}PORT` defaults to `8080`, `${PREFIX}WORKERS` to `2`.
+    - `${PREFIX}DEBUG` set and not empty: append ` --debug`.
+    - `${PREFIX}TOKEN` set and not empty: append ` token=` plus its
+      **first 4 characters** and `****` (never print the whole secret).
+    ```
+    $ WEB_API_IMAGE=shop:1.4 WEB_API_DEBUG=1 WEB_API_TOKEN=s3cr3tvalue ./svc.sh web-api
+    run web-api image=shop:1.4 port=8080 workers=2 --debug token=s3cr****
+    ```
+    NAME must be lower-case letters, digits and `-`, starting with a
+    letter; anything else or no argument: `usage:`, exit 2.
+
 When you are done: `kata check e27`. Stuck? `kata hint e27`.

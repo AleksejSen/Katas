@@ -319,9 +319,54 @@ done < "$1"
 echo "lines=$lines errors=$errors"
 SH
 
+# 15 --------------------------------------------------------------
+cat > pathinfo.sh <<'SH'
+#!/usr/bin/env bash
+# pathinfo.sh PATH... - dir, name, base and extension of each path
+(( $# >= 1 )) || { echo "usage: pathinfo.sh PATH..." >&2; exit 2; }
+for p in "$@"; do
+    p=${p%/}                          # docs/ → docs
+    name=${p##*/}                     # longest "*/" from the left
+    if [[ $p == */* ]]; then
+        dir=${p%/*}                   # shortest "/*" from the right
+        dir=${dir:-/}                 # /etc → "" → /
+    else
+        dir=.
+    fi
+    ext='' base=$name
+    if [[ ${name:1} == *.* ]]; then   # a dot after the first character
+        ext=${name##*.}
+        base=${name%.*}
+    fi
+    echo "dir=$dir name=$name base=$base ext=$ext"
+done
+SH
+
+# 16 --------------------------------------------------------------
+cat > svc.sh <<'SH'
+#!/usr/bin/env bash
+# svc.sh NAME - start command for a service configured by NAME_* env variables
+[[ $# == 1 && $1 =~ ^[a-z][a-z0-9-]*$ ]] || { echo "usage: svc.sh NAME" >&2; exit 2; }
+name=$1
+prefix=${name^^}                      # web-api → WEB-API
+prefix=${prefix//-/_}_                # → WEB_API_
+
+var=${prefix}IMAGE
+[[ -n ${!var} ]] || { echo "error: $var is not set" >&2; exit 1; }
+image=${!var}                         # ${!var}: the value of the variable named in var
+var=${prefix}PORT;    port=${!var:-8080}
+var=${prefix}WORKERS; workers=${!var:-2}
+var=${prefix}DEBUG;   debug=${!var:+ --debug}
+var=${prefix}TOKEN;   token=${!var}
+
+echo "run $name image=$image port=$port workers=$workers$debug${token:+ token=${token:0:4}****}"
+SH
+
 chmod 755 ./*.sh unlock.exp
 ./topusers.sh auth.log; ./table.sh hosts.csv; ./mkconf.sh shop 8080 prod; ./url.sh https://example.com:8443/api
 ./count.sh logs-tree; ./app.sh; ./diffdirs.sh release-1.0 release-1.1; ./safe-count.sh auth.log failed
 ./runlog.sh run.log ls -l; cat run.log; ./parallel.sh web01 db-down; printf '1\n4\n' | ./menu.sh; ./tree.sh site
 rm -f .vault-seen; ./unlock.exp deploy hunter2
+./pathinfo.sh /var/log/nginx/access.log.1 backup.tar.gz ~/.bashrc docs/ /etc
+WEB_API_IMAGE=shop:1.4 WEB_API_DEBUG=1 WEB_API_TOKEN=s3cr3tvalue ./svc.sh web-api
 ```

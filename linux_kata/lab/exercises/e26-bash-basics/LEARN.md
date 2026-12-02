@@ -72,6 +72,8 @@ ${var/old/new}     # replace first match  (// all)
 ${var^^} ${var,,}  # UPPER / lower case
 ```
 
+The complete set, with the edge cases, is in e27 LEARN section 5.
+
 ## 3. Script arguments and special variables
 
 ```bash

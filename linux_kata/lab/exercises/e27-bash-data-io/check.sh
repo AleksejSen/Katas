@@ -157,4 +157,29 @@ run tally.sh "$T/nope";   expect "14 unreadable file: exit 1" 1 '' 'cannot read'
 run tally.sh;             expect "14 no argument: usage, exit 2" 2 '' 'usage'
 grep -v '^\s*#' tally.sh | grep -qE '\|\s*while\b' && fail "14 no pipe into the while loop" || pass "14 no pipe into the while loop"
 
+# 15 pathinfo.sh
+run pathinfo.sh /var/log/nginx/access.log.1 backup.tar.gz /home/student/.bashrc docs/ /etc
+expect "15 dir, name, base, ext (trailing slash, no slash, /etc, hidden file)" 0 $'dir=/var/log/nginx name=access.log.1 base=access.log ext=1\ndir=. name=backup.tar.gz base=backup.tar ext=gz\ndir=/home/student name=.bashrc base=.bashrc ext=\ndir=. name=docs base=docs ext=\ndir=/ name=etc base=etc ext='
+run pathinfo.sh 'my dir/.config.yml' README a/b/c.d/file
+expect "15 spaces, hidden file with extension, dot in a directory name" 0 $'dir=my dir name=.config.yml base=.config ext=yml\ndir=. name=README base=README ext=\ndir=a/b/c.d name=file base=file ext='
+run pathinfo.sh;  expect "15 no arguments: usage, exit 2" 2 '' 'usage'
+noext() {  # noext <file> <label>: no external text tools outside comments
+    grep -v '^\s*#' "$1" | grep -qwE 'basename|dirname|sed|awk|cut|tr|expr' && fail "$2" || pass "$2"
+}
+noext pathinfo.sh "15 parameter expansion only (no basename/dirname/sed/...)"
+
+# 16 svc.sh
+runin "$P" env WEB_API_IMAGE=shop:1.4 WEB_API_DEBUG=1 WEB_API_TOKEN=s3cr3tvalue bash svc.sh web-api
+expect "16 all variables set" 0 'run web-api image=shop:1.4 port=8080 workers=2 --debug token=s3cr****'
+runin "$P" env DB_IMAGE=postgres:16 DB_PORT=5432 DB_WORKERS=8 DB_DEBUG= bash svc.sh db
+expect "16 values given, empty DEBUG means no --debug" 0 'run db image=postgres:16 port=5432 workers=8'
+runin "$P" env WEB_API_PORT=1 bash svc.sh web-api
+expect "16 missing IMAGE: exit 1" 1 '' 'WEB_API_IMAGE is not set'
+runin "$P" env A_B_C_IMAGE= bash svc.sh a-b-c
+expect "16 empty IMAGE: exit 1, every - becomes _" 1 '' 'A_B_C_IMAGE is not set'
+run svc.sh 'Web;rm';  expect "16 bad NAME: usage, exit 2" 2 '' 'usage'
+run svc.sh;           expect "16 no argument: usage, exit 2" 2 '' 'usage'
+grep -q 'eval' svc.sh && fail "16 no eval (use \${!var})" || pass "16 no eval (use \${!var})"
+noext svc.sh "16 parameter expansion only (no tr/sed/...)"
+
 finish

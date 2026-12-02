@@ -176,35 +176,214 @@ bc <<< "scale=2; 10/3"
 grep -c error <<< "$output"
 ```
 
-## 5. Parameter expansion: the full set
+## 5. Parameter expansion
 
-e26 had `${var:-default}`, `${#var}`, `#`/`%` trimming, `/` replacement
-and case changes. The rest:
+`$var` is the simplest **parameter expansion**. The `${...}` form can also
+give defaults, cut, replace and change case, all inside the shell: no
+`basename`, `dirname`, `sed`, `cut` or `tr`, no extra process, no quoting
+trouble with odd file names. In a loop over 10 000 files that is the
+difference between instant and several seconds.
 
-| Form | Result |
-|---|---|
-| `${v:-word}` | `word` if v is unset or empty (v is unchanged) |
-| `${v-word}` | `word` only if v is **unset** (empty stays empty) |
-| `${v:=word}` | like `:-`, and also **assigns** it: `: "${PORT:=8080}"` |
-| `${v:?message}` | if unset or empty: print message, **exit** the script (status 1) |
-| `${v:+word}` | `word` if v **is** set and not empty, otherwise nothing: `${debug:+--verbose}` |
-| `${v:2}` / `${v:2:3}` | substring from position 2 / 3 characters from position 2 |
-| `${v: -3}` | the last 3 characters (the space matters: `:-` is a default) |
-| `${v/#pre/new}` `${v/%suf/new}` | replace only at the start / end |
-| `${v^}` `${v,}` | first character upper / lower case |
-| `${!name}` | **indirection**: the value of the variable whose name is in `name` |
-| `${!prefix*}` | the names of all variables starting with prefix |
-| `${v@Q}` | the value quoted for re-use as input |
+The braces are also needed when a name runs into other text:
+`"${name}_backup"` (without them bash looks for a variable `name_backup`).
+
+### 5.1 Unset, empty, default
+
+A variable can be **unset** (never assigned, or `unset v`), **empty**
+(`v=`) or have a value. The forms with `:` treat empty like unset; the
+forms without `:` react only to unset.
+
+| Form | v unset | v empty | v=`x` |
+|---|---|---|---|
+| `${v:-word}` | `word` | `word` | `x` |
+| `${v-word}` | `word` | (empty) | `x` |
+| `${v:=word}` | `word`, **and assigns** v=word | same | `x` |
+| `${v:?msg}` | prints `msg`, **exits** (status 1) | same | `x` |
+| `${v:+word}` | (empty) | (empty) | `word` |
+| `${v+word}` | (empty) | `word` | `word` |
 
 ```bash
 name=${1:?usage: script.sh NAME}       # the shortest argument check there is
-: "${LOG_DIR:=/var/log/app}"           # set a default for an env variable (":" does nothing)
-curl ${token:+-H "Authorization: $token"} "$url"   # add options only when set (careful with quoting)
-ver=v2.14.3; echo "${ver:1}"           # 2.14.3
-var=HOME; echo "${!var}"               # /home/student
+env=${2:-dev}                          # optional argument with a default
+: "${LOG_DIR:=/var/log/app}"           # default for an env variable (":" does nothing)
+cmd=(rsync -a ${verbose:+-v} "$src" "$dst")    # add an option only when set
+echo "DB_PASS=${DB_PASS-unset}"        # tell "unset" from "set to empty"
 ```
 
-**Regex capture groups: `BASH_REMATCH`.** After a successful `[[ $s =~ $re ]]`,
+`:=` doesn't work on positional parameters (`${1:=x}` is an error) and
+`:?` in an interactive shell only prints the message; in a script it ends
+the script.
+
+### 5.2 Length and substrings
+
+```bash
+s=v2.14.3
+echo "${#s}"         # 7       length in characters
+echo "${s:1}"        # 2.14.3  from position 1 (counting from 0)
+echo "${s:1:4}"      # 2.14    4 characters from position 1
+echo "${s: -1}"      # 3       the last character
+echo "${s:(-3)}"     # 4.3     the last 3
+echo "${s::-2}"      # v2.14   all but the last 2
+```
+
+**The space in `${s: -1}` matters**: `${s:-1}` is the default form from
+5.1 and prints the whole value. Offsets and lengths are arithmetic, so
+`${s:i:n}` and `${s:0:${#s}-1}` work without `$(( ))`.
+
+### 5.3 Removing a prefix or suffix: `#` `##` `%` `%%`
+
+The word after the operator is a **glob pattern** (`*`, `?`, `[...]`), not
+a regex. One sign removes the **shortest** match, two the **longest**.
+`#` cuts from the left (`#` is left of `$` on the keyboard), `%` from the
+right.
+
+```bash
+f=/var/log/nginx/access.log.gz
+${f#*/}     # var/log/nginx/access.log.gz   shortest "*/" from the left
+${f##*/}    # access.log.gz                 longest: the basename
+${f%/*}     # /var/log/nginx                shortest "/*" from the right: the dirname
+${f%%/*}    # (empty)                       longest: everything
+${f%.gz}    # /var/log/nginx/access.log     drop one known suffix
+${f%.*}     # /var/log/nginx/access.log     drop the last extension
+${f%%.*}    # /var/log/nginx/access         drop all extensions
+${f##*.}    # gz                            the last extension
+```
+
+The recipes everybody uses:
+
+| Want | Expansion | Watch out for |
+|---|---|---|
+| basename | `${p##*/}` | a trailing slash: strip it first with `${p%/}` |
+| dirname | `${p%/*}` | `file` (no slash) stays `file`; `/etc` gives empty, not `/` |
+| extension | `${n##*.}` | no dot: you get the whole name; `.bashrc` gives `bashrc` |
+| name without extension | `${n%.*}` | `.bashrc` gives empty |
+| key / value of `k=v` | `${l%%=*}` / `${l#*=}` | `#*=` keeps any `=` inside the value |
+
+So check the edge cases with a test: `[[ $p == */* ]]` (has a slash?),
+`[[ ${n:1} == *.* ]]` (a dot after the first character?).
+
+**Quote a variable inside the pattern** if you mean its text literally.
+Unquoted, its `*` and `?` act as wildcards:
+
+```bash
+x='a*b*c' p='*c'
+echo "${x%$p}"       # a*b*    pattern *c: removes the shortest "...c"
+echo "${x%"$p"}"     # a*b     the literal text "*c"
+```
+
+With `shopt -s extglob` the pattern can use `+(...)`, `*(...)`, `!(...)`.
+Trimming whitespace from both ends:
+
+```bash
+shopt -s extglob
+s=$'  \t hello world  '
+s=${s##+([[:space:]])}    # leading
+s=${s%%+([[:space:]])}    # trailing  → "hello world"
+```
+
+### 5.4 Replacing: `/` `//` `/#` `/%`
+
+```bash
+p=/usr/local/bin:/usr/bin
+${p/usr/opt}         # /opt/local/bin:/usr/bin       first match
+${p//usr/opt}        # /opt/local/bin:/opt/bin       every match
+${p//:/ }            # /usr/local/bin /usr/bin       ":" → space
+${p/#\/usr/X}        # X/local/bin:/usr/bin          only at the start
+${p/%bin/sbin}       # /usr/local/bin:/usr/sbin      only at the end
+${p//\/usr}          # /local/bin:/bin               no replacement = delete
+```
+
+The search text is a glob pattern again (`${s//[0-9]/#}` masks every
+digit), and a `/` inside it needs a backslash. In bash 5.2 an `&` in the
+replacement means "the matched text" (like sed), so write `\&` for a
+literal one.
+
+### 5.5 Upper and lower case
+
+```bash
+n=web-api
+${n^^}   # WEB-API     all upper       ${n,,}   all lower
+${n^}    # Web-api     first upper     ${n,}    first lower
+${n~~}   # WEB-API     swap case       ${n^^[aw]}  Web-Api (only those letters)
+```
+
+Typical use: compare answers without caring about case,
+`[[ ${answer,,} == y* ]]`.
+
+### 5.6 On arrays: every element at once
+
+Each operation above works on `"${a[@]}"` and is applied to **every
+element**:
+
+```bash
+files=(app.log error.log notes.txt)
+echo "${#files[@]}"           # 3          number of elements
+echo "${#files[0]}"           # 7          length of one element
+echo "${!files[@]}"           # 0 1 2      the indexes (keys of a map)
+echo "${files[@]:1}"          # error.log notes.txt     slice from index 1
+echo "${files[@]%.log}"       # app error notes.txt     suffix off each
+echo "${files[@]/#/old/}"     # old/app.log old/error.log old/notes.txt
+echo "${files[@]^}"           # App.log Error.log Notes.txt
+mv -- "${files[@]}" "${dst:?}"   # :? stops an "mv ... /" when dst is empty
+```
+
+### 5.7 Indirection and namerefs
+
+The name of a variable can itself be in a variable:
+
+```bash
+var=HOME;          echo "${!var}"           # /home/student
+var=WEB_API_PORT;  echo "${!var:-8080}"     # the operators combine with it
+echo "${!APP_@}"                            # names of all variables starting APP_
+```
+
+`${!prefix@}` needs a literal prefix; for one in a variable use
+`compgen -v "$prefix"`. To **assign** through a name, use a **nameref**
+(bash 4.3+), typically in a function that fills the caller's variable:
+
+```bash
+set_default() {             # set_default VARNAME VALUE
+    local -n ref=$1          # ref is now another name for the variable $1
+    ref=${ref:-$2}
+}
+set_default PORT 8080
+```
+
+Note the `!` meanings: `${!var}` value by name, `${!a[@]}` indexes,
+`${!prefix@}` variable names.
+
+### 5.8 Transformations: `${v@op}`
+
+| Form | Result |
+|---|---|
+| `${v@Q}` | quoted for re-use as shell input: `'it'\''s'` (safe in a log or `ssh` command) |
+| `${v@E}` | backslash escapes expanded, like `$'...'`: `a\tb` → a tab |
+| `${v@U}` `${v@L}` | upper / lower case (bash 5.1+) |
+| `${v@A}` | an assignment that recreates it: `v='Hello'` |
+| `${v@a}` | its attributes: `i` integer, `a` array, `A` map, `x` exported |
+| `${v@P}` | expanded like a prompt (`\u`, `\h`, `\w`) |
+
+```bash
+printf 'running: %s\n' "${cmd[*]@Q}"    # log a command exactly as it would be typed
+```
+
+### 5.9 Order and pitfalls
+
+- Expansion happens in a fixed order: brace → tilde → **parameter**,
+  arithmetic, command substitution → word splitting → globbing. So the
+  result of `${...}` is still **split and globbed unless quoted**:
+  `"${f%.txt}.md"`, not `${f%.txt}.md`.
+- `${v:-x}` vs `${v-x}`: almost always you want the `:` form.
+- Patterns are globs: `${v%.*}` works, `${v%\.[a-z]+}` does not (use
+  `[[ =~ ]]` below for regexes).
+- `{1..$n}` doesn't work: brace expansion runs **before** parameter
+  expansion. Use `seq 1 "$n"` or a C-style `for`.
+- Under `set -u`, `"$1"` with no argument stops the script; `"${1-}"`
+  (empty default) doesn't.
+
+### 5.10 When a glob isn't enough: `BASH_REMATCH`
+
+After a successful `[[ $s =~ $re ]]`,
 `${BASH_REMATCH[0]}` is the whole match and `${BASH_REMATCH[1]}`... the
 groups in parentheses, numbered by their `(`:
 
@@ -602,6 +781,11 @@ SECONDS=0; ...; echo "took $SECONDS s"    # built-in stopwatch
 | default + assign | `: "${X:=default}"` |
 | option only if set | `${v:+--flag}` |
 | substring / last chars | `${s:0:3}`, `${s: -3}` |
+| basename / dirname / extension | `${p##*/}`, `${p%/*}`, `${n##*.}` |
+| replace / delete everywhere | `${s//old/new}`, `${s//[0-9]}` |
+| each array element | `"${a[@]%.log}"`, `"${a[@]/#/prefix}"` |
+| value of a variable named in a variable | `${!name}`, assign via `local -n ref=$1` |
+| quote for logging | `${v@Q}`, `"${cmd[*]@Q}"` |
 | regex groups | `[[ $s =~ $re ]] && echo "${BASH_REMATCH[1]}"` |
 | many names | `{a,b}`, `{1..10}`, `{01..12}`, `f{,.bak}` |
 | recursive / empty / except | `shopt -s globstar nullglob extglob`: `**/*.log`, `!(*.log)` |

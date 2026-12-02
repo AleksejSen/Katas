@@ -3,7 +3,7 @@ source "$(dirname "$0")/../lib.sh"
 
 fresh_dirs
 cd $P
-for s in topusers table mkconf url count lib app diffdirs safe-count runlog parallel menu tree tally; do
+for s in topusers table mkconf url count lib app diffdirs safe-count runlog parallel menu tree tally pathinfo svc; do
     printf '#!/usr/bin/env bash\n' > $s.sh
     chmod 755 $s.sh
 done

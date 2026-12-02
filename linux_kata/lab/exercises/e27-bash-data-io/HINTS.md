@@ -51,3 +51,12 @@
     `cat f | while ...` are gone after `done`. Use `done < "$1"` instead
     (or `done < <(cmd)` for a command's output). `read` returns false on a
     last line without a newline: `while IFS= read -r line || [[ -n $line ]]`.
+15. `p=${p%/}`, `name=${p##*/}`. For `dir`: `[[ $p == */* ]]` decides
+    between `.` and `${p%/*}`; for `/etc` that gives an empty string, so
+    `dir=${dir:-/}`. Extension only if `[[ ${name:1} == *.* ]]`; then
+    `ext=${name##*.}` and `base=${name%.*}`. See LEARN 5.3.
+16. `prefix=${1^^}; prefix=${prefix//-/_}_`. Build the variable's name,
+    then read it with indirection: `var=${prefix}PORT; port=${!var:-8080}`.
+    `${!var:+ --debug}` gives the option only when set. The masked token:
+    `${token:0:4}****`. Test with `WEB_API_IMAGE=x ./svc.sh web-api`.
+    See LEARN 5.1, 5.2, 5.7.
