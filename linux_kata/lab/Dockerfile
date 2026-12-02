@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         systemd systemd-sysv dbus kmod chrony \
         nftables iptables tcpdump ethtool openssh-server openssh-client \
         strace libcap2-bin e2fsprogs xfsprogs dosfstools fdisk parted lvm2 \
-        patch gettext-base \
+        patch gettext-base shellcheck expect at \
     && rm -rf /var/lib/apt/lists/*
 
 # systemd in a container: no udev, so LVM must create its own /dev nodes, and
@@ -23,7 +23,7 @@ RUN sed -i 's/^\(\s*\)# udev_sync = 1/\1udev_sync = 0/; s/^\(\s*\)# udev_rules =
     && systemctl mask getty@tty1.service console-getty.service systemd-udevd.service \
         systemd-udev-trigger.service systemd-udevd-control.socket systemd-udevd-kernel.socket \
         lvm2-monitor.service dm-event.socket dm-event.service \
-    && systemctl enable ssh.socket cron chrony
+    && systemctl enable ssh.socket cron chrony atd
 
 COPY bin/lab-init /usr/local/sbin/lab-init
 

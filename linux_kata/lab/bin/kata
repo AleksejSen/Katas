@@ -10,7 +10,7 @@ usage() {
 Usage: kata <command> <id>
 
   <id> is what the ID column of `kata list` shows:
-    e0 ... e25   exercises  - drills, one tool family each (start here)
+    e0 ... e28   exercises  - drills, one tool family each (start here)
     1  ... 11    challenges - real admin problems, use what you learned
 
   list              show every exercise and challenge with its ID

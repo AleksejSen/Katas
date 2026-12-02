@@ -3,8 +3,8 @@
 Practice on a disposable Ubuntu 24.04 machine called `cloud-vm-01`. There
 are two tracks:
 
-- **Exercises** (`e00`-`e25`): one tool family each (navigation, cut/sort,
-  grep, awk, find, networking, systemd, storage, ssh ...). Each one comes
+- **Exercises** (`e00`-`e28`): one tool family each (navigation, cut/sort,
+  grep, awk, find, networking, systemd, storage, ssh, bash scripting ...). Each one comes
   with a thorough guide to the commands and **practice files** to work on.
 - **Challenges** (`01`-`11`): realistic incidents that combine those tools.
 
@@ -76,8 +76,11 @@ checked by inspecting the machine. You have passwordless
 | e23 | Advanced permissions | `sudoers.d` + `visudo`, `sudo -l -U`, shell escapes, ACLs (`setfacl`, mask, default ACLs), `umask`, `chattr +i/+a`, `setcap`/`getcap`, setuid audit |
 | e24 | Performance | `vmstat`, `mpstat`, `iostat`, `pidstat -u/-d/-r`, `lsof`, `strace -p/-e/-c`, `ss` SYN-SENT, `taskset`, `sar` |
 | e25 | Handy utilities | `basename`, `dirname`, `realpath`, `mktemp`, `diff -u`, `patch`, `cmp`, `comm`, `split`, `dd`, `xxd`, `base64`, `numfmt`, `iconv`, `envsubst`, `timeout`, `watch`, duplicates by checksum, `flock` |
+| e26 | Bash basics | script files, quoting, `$1 $# "$@" $?`, `if`/`elif`, `[ ]` vs `[[ ]]` vs `(( ))`, file/string/number test flags, `case`, `for`, C-style `for`, `while`, `until`, `while read`, `break`/`continue`, functions, `local` |
+| e27 | Bash data, expansion, I/O | arrays and `declare -A` maps, `printf`, here-docs and here-strings, `${v:?}` `${v:=}` `${v:+}` substrings, `BASH_REMATCH`, brace expansion, `globstar`/`nullglob`/`extglob`, `export`, `source`, subshells, `<( )`, `exec` and fds, `PIPESTATUS`, `&` + `wait`, signals and `trap`, `at`, `select`, recursion, `expect` |
+| e28 | Bash scripts for admins | `set -euo pipefail`, exit codes, `getopts`, `mapfile`, `mktemp` + `trap`, `flock`, atomic deploys, dry-run, `logger`, cron, `shellcheck` |
 
-Suggested order: e00 → e25, then the challenges.
+Suggested order: e00 → e28, then the challenges.
 
 ## Challenges
 
@@ -161,7 +164,7 @@ To run a second, throw-away copy next to your lab (e.g. to test changes):
 
 ### Adding an exercise
 
-Create `exercises/e26-something/` with the same six files. Scripts start
+Create `exercises/e29-something/` with the same six files. Scripts start
 with `source "$(dirname "$0")/../lib.sh"`. `fresh_dirs` creates
 `$P` (`~/practice/eNN`) and `$A` (`~/answers/eNN`), and `give_to_student`
 hands them to the student. In `check.sh`, use `check_output qN EXPECTED

@@ -12,7 +12,7 @@ It shares only your kernel (see `lab/README.md`).
 cd lab && ./lab.sh     # then: kata list / kata start e0 / kata learn e0
 ```
 
-**Exercises** (`e00`-`e25`) are drills, one tool family each. Every
+**Exercises** (`e00`-`e28`) are drills, one tool family each. Every
 exercise has:
 
 - `LEARN.md`: a thorough guide to the commands, with examples and a cheat sheet
@@ -34,6 +34,8 @@ exercise has:
 | e20 | kernel, boot (GRUB), time and NTP | e21 | storage: partitions, mkfs, fstab, LVM |
 | e22 | SSH: keys, config, tunnels, sshd | e23 | sudoers, ACLs, umask, chattr, capabilities |
 | e24 | performance: vmstat, pidstat, strace | e25 | handy utilities: diff/patch, dd, flock ... |
+| e26 | bash basics: if, test flags, case, loops, functions | e27 | bash data and I/O: arrays, printf, here-docs, fds, jobs, expect |
+| e28 | bash scripts for admins: getopts, trap, flock, shellcheck | | |
 
 **Challenges** (`01`-`11`) are realistic incidents that combine the tools:
 users/groups, permissions, finding big files, log analysis, resource-hogging
