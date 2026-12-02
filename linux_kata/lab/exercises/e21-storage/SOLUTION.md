@@ -30,6 +30,14 @@ sudo mount -a
 findmnt /mnt/data
 sudo findmnt --verify
 echo $UUID > $A/q7
+# 11-12
+sudo tune2fs -m 1 $DEV
+sudo tune2fs -l $DEV | grep -i 'reserved block count'
+sudo mkdir -p /mnt/data/www /srv/kata-www
+sudo mount --bind -o ro /mnt/data/www /srv/kata-www
+findmnt /srv/kata-www                       # SOURCE /dev/loopN[/www], OPTIONS ro,...
+sudo touch /mnt/data/www/ok                 # works
+sudo touch /srv/kata-www/nope               # Read-only file system
 
 # 8
 e2fsck -fn ~/practice/e21/broken.img        # only report

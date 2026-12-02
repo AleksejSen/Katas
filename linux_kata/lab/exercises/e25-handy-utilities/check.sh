@@ -23,5 +23,7 @@ check_output q13 $'512\n1.5K\n1.0M\n5.0G'                         "13 human-read
 check_output q16 124                                              "16 exit status of timeout"
 check_sorted q17 $'IMG_0001.jpg\nIMG_0001_backup.jpg\nIMG_0003.jpg\ncopy_of_IMG_0001.jpg\nholiday.jpg' "17 files that have a duplicate"
 check_cmd    q18 '^\S+ +\S+ +\S+ +\S+ +\S+ +flock +.*backup\.sh'                     "18 cron line with flock"
+check_sorted q19 "$(diff -rq site-old site-new)"                   "19 summary of differing files"
+check_output q20 $'2147483648\n536870912\n10240\n1'                "20 sizes in bytes"
 
 finish

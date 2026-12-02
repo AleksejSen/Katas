@@ -23,5 +23,8 @@ column -t -s, employees.csv                                 > $A/q16
 (head -n1 employees.csv; tail -n +2 employees.csv | sort -t, -k4,4n | head -n5) > $A/q17
 tail -n +2 employees.csv | sort -t, -k5,5 | tail -n2 | cut -d, -f1,5 > $A/q18
 column -t -s, servers.csv | less -S     # /srv-173, then → to the owner column
-echo <owner> > $A/q19                   # check: grep '^srv-173,' servers.csv | cut -d, -f10
+echo <owner> > $A/q19
+sort -M months.txt                                          > $A/q20
+tail -n +2 employees.csv | cut -d, -f2 | sort -u | paste -sd, > $A/q21
+tail -n +2 employees.csv | sort -t, -k2,2 -k4,4nr           > $A/q22                   # check: grep '^srv-173,' servers.csv | cut -d, -f10
 ```

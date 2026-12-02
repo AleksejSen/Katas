@@ -32,9 +32,16 @@ set -g base-index 1
 bind r source-file ~/.tmux.conf \; display-message "config reloaded"
 CONF
 tmux source-file ~/.tmux.conf
+# B8
+cat >> ~/.tmux.conf <<'CONF'
+setw -g mode-keys vi
+bind % split-window -h -c "#{pane_current_path}"
+bind '"' split-window -v -c "#{pane_current_path}"
+CONF
+tmux source-file ~/.tmux.conf
 
 # B7: break-pane moves a pane out, join-pane moves one in
-tmux break-pane -d -s shuffle:code.1 -n notes        # pane 1 is the less pane
+tmux break-pane -d -s shuffle:code.1 -t shuffle: -n notes   # pane 1 is the less pane; -t: else it lands in the last-used session
 tmux join-pane  -h -s shuffle:build -t shuffle:code
 #   (interactive: in code, select the less pane, Ctrl+B ! then Ctrl+B , notes;
 #    go to build, Ctrl+B m; go to code, Ctrl+B : join-pane -h)
@@ -53,6 +60,7 @@ echo 'tmux ls'             > $A/q10
 echo '!' > $A/q11
 echo m   > $A/q12
 echo 'tmux join-pane -s shuffle:build -t shuffle:code' > $A/q13
+echo 'tmux new -A -s work' > $A/q14
 ```
 
 Notes:

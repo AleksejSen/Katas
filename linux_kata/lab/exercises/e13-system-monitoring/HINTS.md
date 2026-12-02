@@ -16,3 +16,7 @@
 13. `ps -o rss= -C memhog`
 14. `sudo renice -n 15 -p <PID>`
 15. `sudo pkill -x reportgen`. TERM is the default signal.
+16. `kill -STOP PID` pauses, `kill -CONT PID` resumes (with `sudo`: it is
+    another user's process). `ps -o stat= -C cruncher` shows `T` = stopped.
+17. `/proc/PID/fd/` holds one symlink per open file. `sudo ls -l` on it,
+    with the PID from `pgrep -x memhog`.

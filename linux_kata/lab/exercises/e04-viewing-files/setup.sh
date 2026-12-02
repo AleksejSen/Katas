@@ -19,6 +19,14 @@ awk 'BEGIN {
 printf '%s\n' '[server]' 'host = 0.0.0.0' 'port = 8080' '' '[limits]' \
     "timeout	= 30" 'max_body = 10M' 'workers = 4' > config.ini
 
+printf '%s\n' '[server]' 'host = 127.0.0.1' 'port = 8080' '' '[limits]' \
+    'timeout = 30' 'max_body = 10M' 'workers = 2' > config.ini.bak
+
+mkdir downloads
+for f in app-1.2.tar.gz tools.deb manual.pdf; do head -c 20000 /dev/urandom > downloads/$f; done
+(cd downloads && sha256sum app-1.2.tar.gz tools.deb manual.pdf > SHA256SUMS)
+printf 'X' | dd of=downloads/tools.deb bs=1 seek=12345 conv=notrunc status=none   # corrupt one byte
+
 { head -c 3000 /dev/urandom | tr -d '\000-\037A-Za-z'; printf '\0\0FWVER=3.14.159\0\0'; head -c 3000 /dev/urandom | tr -d 'A-Za-z'; } > firmware.bin
 
 mkdir logs

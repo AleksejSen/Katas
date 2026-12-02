@@ -47,3 +47,7 @@
     (`send "y\r"; exp_continue`), `-re {TOKEN=([^\r\n]+)}`
     (`puts "TOKEN=$expect_out(1,string)"; exit 0`), `"Access denied"`
     (`exit 1`) and `timeout`. Arguments: `[llength $argv]`, `[lindex $argv 0]`.
+14. Every part of a pipeline runs in a subshell, so variables set inside
+    `cat f | while ...` are gone after `done`. Use `done < "$1"` instead
+    (or `done < <(cmd)` for a command's output). `read` returns false on a
+    last line without a newline: `while IFS= read -r line || [[ -n $line ]]`.

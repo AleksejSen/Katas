@@ -42,3 +42,10 @@ shift $((OPTIND - 1))
    cron's `PATH` and working directory are minimal.
 7. `shellcheck script.sh` explains each finding with a code like SC2086.
    Look it up: `https://www.shellcheck.net/wiki/SC2086`.
+
+**5b setconf.sh:** `tmp=$(mktemp "$(dirname "$file")/.setconf.XXXXXX")` and
+`trap 'rm -f "$tmp"' EXIT` (after a successful `mv` there is nothing left
+to remove). Build the new content with awk: `index($0, k "=") == 1` matches
+lines that *start* with `KEY=`, so `# port=1` is left alone. Copy the mode
+with `chmod --reference="$file" "$tmp"` (mktemp creates 600), then
+`mv -f "$tmp" "$file"`.

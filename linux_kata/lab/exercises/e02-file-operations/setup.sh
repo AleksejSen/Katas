@@ -15,5 +15,9 @@ chmod 640 inbox/old_project/README.md
 touch -d '2020-06-15 09:30' inbox/old_project/README.md inbox/old_project/src/main.py
 touch inbox/tmp/a.tmp inbox/tmp/cache/b.tmp inbox/tmp/cache/deep/c.tmp
 echo "the original content" > original.txt
+mkdir batch
+for i in 1 2 3; do echo "draft $i" > batch/draft$i.txt; done
+touch batch/keep.md "batch/summer trip.png" "batch/old red car.png"
+for i in 1 2 3; do touch batch/IMG_000$i.jpg; done
 
 give_to_student

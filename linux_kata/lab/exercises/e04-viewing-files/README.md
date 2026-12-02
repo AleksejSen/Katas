@@ -34,5 +34,11 @@ All files are in `~/practice/e04/`.
 12. `live.log` is being written to **right now**. Follow it with `tail -f`.
     Every few seconds an `ALERT` line with a code appears. Save the code
     to `q12`. Stop following with `Ctrl+C`.
+13. `config.ini.bak` is yesterday's version of `config.ini`. Save the
+    differences in **unified** format (`---`/`+++` headers, `-`/`+` lines),
+    old file first, to `q13`.
+14. `downloads/` contains three files and a `SHA256SUMS` list. One file
+    is corrupt. **Verify** them against the list and save the name of the
+    broken file to `q14`.
 
 When you are done: `kata check e4`. Stuck? `kata hint e4`.

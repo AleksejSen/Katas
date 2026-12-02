@@ -26,6 +26,9 @@ ssh -f -N -L 9300:localhost:8300 app                                      # 5
 curl -s localhost:9300/ > $A/q5
 
 scp ~/practice/e22/notes.txt app:                                         # 6
+rsync -avn --delete ~/practice/e22/site/ app:site/                        # 10: dry run
+rsync -av  --delete ~/practice/e22/site/ app:site/
+ssh-keygen -y -f ~/.ssh/id_ed25519 > ~/.ssh/recovered.pub                 # 11
 
 sudo tee /etc/ssh/sshd_config.d/90-kata.conf > /dev/null <<'CONF'         # 7
 PermitRootLogin no

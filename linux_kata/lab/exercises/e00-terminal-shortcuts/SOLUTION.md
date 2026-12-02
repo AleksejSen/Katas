@@ -28,6 +28,16 @@ kata check e0
 kill %1
 ```
 
+## B4: history settings
+
+```bash
+sed -i 's/^HISTSIZE=.*/HISTSIZE=10000/' ~/.bashrc   # edit the existing line (a later one would win anyway)
+echo "HISTTIMEFORMAT='%F %T '" >> ~/.bashrc
+# HISTCONTROL=ignoreboth = ignorespace (lines starting with a space) + ignoredups (repeats)
+source ~/.bashrc
+history 5
+```
+
 ## Quiz
 
 ```bash
@@ -40,6 +50,7 @@ echo ctrl+r > q5    # reverse history search
 echo '!$'   > q6    # last argument (Alt+. also accepted)
 echo ctrl+z > q7    # suspend
 echo ctrl+d > q8    # EOF
+echo '!!'   > q9    # the previous command
 ```
 
 Note the single quotes around `!$`. In double quotes, or with no quotes,

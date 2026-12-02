@@ -36,6 +36,9 @@ seq -s, 10 -2 0 > $A/q13                 # 13: 10,8,6,4,2,0
 
 mkdir -p gen && touch gen/server{01..12}.log   # 14 (bash pads because of the 0 in 01)
 seq -s+ 1 250 | bc > $A/q14              # 31375
+
+comm -12 <(sort staff-hr.txt) <(sort staff-it.txt) > $A/q15   # 15: mia sara tom
+xargs -I{} cp {} saved/ < backup.list    # 16
 ```
 
 Why `sudo echo enabled=yes >> /etc/kata-e06.conf` fails: your (non-root)

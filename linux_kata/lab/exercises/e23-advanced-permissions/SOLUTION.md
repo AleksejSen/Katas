@@ -61,6 +61,14 @@ getcap -r /usr 2>/dev/null | awk '{print $1}' | sort > $A/q11
 # 12.
 find /usr/local -perm -4000 -type f | tee $A/q12
 sudo chmod u-s /usr/local/bin/kata-find
+# 13.
+getfacl /srv/e23/shared/old.txt
+sudo setfacl -b /srv/e23/shared/old.txt   # remove all extended entries
+ls -l /srv/e23/shared/old.txt             # no + any more
+# 14.
+sudo chgrp ops /srv/e23/shared
+sudo chmod g+s /srv/e23/shared            # drwxr-sr-x
+sudo touch /srv/e23/shared/new.txt && ls -l /srv/e23/shared/new.txt   # group ops, created by root
 ```
 
 Why a setuid `find` is a root shell for everyone:

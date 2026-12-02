@@ -11,7 +11,7 @@ fresh_dirs
 rm -rf /home/student/.ssh
 ensure_user deploy
 echo 'deploy:deploy123' | chpasswd
-rm -rf /home/deploy/.ssh /home/deploy/notes.txt
+rm -rf /home/deploy/.ssh /home/deploy/notes.txt /home/deploy/site
 
 # "app01": a second host, really a network namespace with its own sshd
 ip netns add app01
@@ -55,6 +55,11 @@ PY
 chmod 755 $L/kata-dashboard
 setsid ip netns exec app01 $L/kata-dashboard </dev/null &>/dev/null &
 
+mkdir -p $P/site/css /home/deploy/site
+for f in index.html about.html css/site.css; do echo "new $f" > $P/site/$f; done
+echo "old index"        > /home/deploy/site/index.html
+echo "retired page"     > /home/deploy/site/old.html
+chown -R deploy: /home/deploy/site
 cat > $P/notes.txt <<'TXT'
 Deployment notes for app01
 - restart the app after copying the release

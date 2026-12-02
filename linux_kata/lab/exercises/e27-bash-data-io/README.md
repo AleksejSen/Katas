@@ -162,4 +162,14 @@ a line starting with `usage:` and exit **2**.
     stderr, exit 2. Handle the optional question with `exp_continue`.
     (`rm .vault-seen` to see the question again.)
 
+## The subshell trap
+
+14. **`tally.sh FILE`** reads FILE line by line with **`while read`** and
+    counts the lines and the lines containing `ERROR`, in two shell
+    variables. **After** the loop it prints `lines=N errors=N`. Try it
+    first as `cat "$1" | while read -r line; do ...; done` and see why it
+    prints `lines=0 errors=0`. Then fix it without a pipe into the loop.
+    FILE not readable: `error: cannot read FILE`, exit 1. No argument:
+    `usage:`, exit 2.
+
 When you are done: `kata check e27`. Stuck? `kata hint e27`.

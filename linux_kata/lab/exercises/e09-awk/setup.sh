@@ -53,5 +53,6 @@ user = shop
 [cache]
 port = 6379
 EOF
+printf 'web01\t10.0.0.11\tfront end web server\nweb02\t10.0.0.12\tfront end web server (spare)\ndb01\t10.0.3.15\tmain PostgreSQL primary\n' > hosts.tsv
 
 give_to_student

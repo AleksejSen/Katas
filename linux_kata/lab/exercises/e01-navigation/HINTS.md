@@ -16,3 +16,6 @@
 8. `readlink current` prints exactly what is stored in the link.
 9. `tree -a` prints a summary line at the end. Or `find ... -type f | wc -l`.
 10. `mkdir` has a flag that creates parents. `touch` creates empty files.
+11. `pushd DIR` changes directory and remembers where you were. `dirs -v`
+    numbers the stack, 0 is where you are now.
+12. `realpath` (or `readlink -f`) follows every symlink.

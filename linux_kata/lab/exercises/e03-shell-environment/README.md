@@ -37,4 +37,17 @@ Edit `~/.bashrc` (`nano ~/.bashrc` or `vim ~/.bashrc`). Then run
 11. Write a shell **function** `mkcd` that creates a directory (with
     parents) and `cd`s into it: `mkcd /tmp/a/b/c`.
 
+## Part C: lookups and variables
+
+12. `echo` exists more than once: as a builtin and as a program. Save
+    **every** form bash could run for `echo`, in the order bash tries
+    them, to `q12`.
+13. In your shell, set `COLOR=blue` **without** exporting it and
+    `SHAPE=round` **with** `export`. Then run
+    `bash -c 'echo "$COLOR-$SHAPE"'` and save its output to `q13`. Why is
+    one of them missing?
+14. Make a variable `API_URL=https://api.example.com` **read-only**, then
+    try to change it. Save the error message to `q14`. (Run this in a
+    throwaway `bash`, because a readonly variable cannot be unset.)
+
 When you are done: `kata check e3`. Stuck? `kata hint e3`.

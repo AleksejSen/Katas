@@ -16,3 +16,8 @@
 11. `printf 'Hello\nWorld\n' > greeting.txt`, then `>>`.
 12. `file`, or `stat -c %F`.
 13. The second column of `ls -l`, or `stat -c %h`.
+14. `cd batch`, then `for f in *.txt; do mv -- "$f" ...; done`.
+    `${f%.txt}` is the name without `.txt` at the end.
+15. The glob `*\ *` matches names with a space. `${f// /_}` replaces
+    every space with `_`. Quote `"$f"`.
+16. Glob `IMG_*`. `${f#IMG_}` is the name without `IMG_` at the start.

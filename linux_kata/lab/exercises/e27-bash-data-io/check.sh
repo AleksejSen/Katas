@@ -150,4 +150,11 @@ else
     uses unlock.exp 'exp_continue' "13 handles the optional question with exp_continue"
 fi
 
+# 14 tally.sh
+printf 'INFO a\nERROR b\nINFO c\nERROR d\nlast ERROR without newline' > "$T/t.log" && own "$T/t.log"
+run tally.sh "$T/t.log";  expect "14 counts survive the loop (last line without newline too)" 0 "lines=5 errors=3"
+run tally.sh "$T/nope";   expect "14 unreadable file: exit 1" 1 '' 'cannot read'
+run tally.sh;             expect "14 no argument: usage, exit 2" 2 '' 'usage'
+grep -v '^\s*#' tally.sh | grep -qE '\|\s*while\b' && fail "14 no pipe into the while loop" || pass "14 no pipe into the while loop"
+
 finish

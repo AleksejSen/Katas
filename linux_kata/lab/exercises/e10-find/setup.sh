@@ -30,6 +30,11 @@ head -c 2097152 /dev/zero > "project/data/old export.csv"  # 2 MiB
 ln -s ../conf/app.conf  project/src/config.link
 ln -s ../conf/gone.conf project/src/missing.link
 ln -s /nonexistent/file project/logs/latest.log.link
+mkdir -p project/vendor/lib project/bin
+echo "all: build"          > project/Makefile
+echo "import os"           > project/vendor/six.py
+echo "def h(): pass"       > project/vendor/lib/helper.py
+printf '#!/bin/sh\necho pong\n' > project/bin/ping-helper
 
 # Everything 10 days old by default, then the special cases
 find project -exec touch -h -d '10 days ago' {} +
@@ -41,5 +46,6 @@ touch -d '5 hours ago' project/logs/worker.log
 give_to_student
 chmod 777 project/scripts/backup.sh project/tmp
 chmod 666 project/conf/cache.conf
+chmod 4755 project/bin/ping-helper
 chown root:root project/conf/legacy.conf project/data/dump.sql
 mkdir -p project/root_only && chown root:root project/root_only && touch -d '10 days ago' project/root_only

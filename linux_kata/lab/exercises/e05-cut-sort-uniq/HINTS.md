@@ -26,3 +26,7 @@ Start every CSV answer with `tail -n +2 employees.csv | ...` to drop the header.
     date order. Then `tail -n2` and `cut -d, -f1,5`.
 19. `column -t -s, servers.csv | less -S`. In less: `/srv-173` Enter, then the
     right arrow key (or `→` several times) until you see `owner`. `q` quits.
+20. `sort -M` knows month names.
+21. `paste -s` joins all lines into one; `-d,` sets the separator.
+22. Two keys: `-k2,2` first, then `-k4,4nr`. The `n` and `r` after a key
+    apply to that key only.

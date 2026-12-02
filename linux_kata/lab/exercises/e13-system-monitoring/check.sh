@@ -32,5 +32,8 @@ fi
 
 [[ $(ps -o ni= -C cruncher | tr -d ' ') == 15 ]] && pass "14 cruncher has nice 15" || fail "14 cruncher has nice 15"
 pgrep -x reportgen >/dev/null && fail "15 reportgen processes stopped" || pass "15 reportgen processes stopped"
+check_cmd    q16 '^[[:space:]]*T'                                  "16 paused cruncher shows STAT T"
+[[ $(ps -o stat= -C cruncher | tr -d ' ') != T* ]] && pass "16 cruncher continued" || fail "16 cruncher continued (SIGCONT)"
+check_output q17 /var/tmp/kata-e13/memhog.lock                     "17 file memhog holds open"
 
 finish

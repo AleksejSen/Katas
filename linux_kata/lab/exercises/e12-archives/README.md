@@ -49,4 +49,14 @@ Updating:
 14. **Append** the file `extra.txt` to `project.tar` (from task 1)
     without recreating the archive.
 
+Pipes and comparing:
+
+15. Copy the directory `project/` to `mirror/project/` with **two `tar`
+    commands joined by a pipe**: one writes the archive to stdout, the
+    other reads it from stdin inside `mirror/`. No archive file on disk.
+    (This is how you copy a tree over `ssh`.)
+16. `site-backup.tar` is a backup of `site/`. Since then one file in
+    `site/` was changed. Let `tar` **compare** the archive with the disk
+    and save the path of the changed file (as tar prints it) to `q16`.
+
 When you are done: `kata check e12`. Stuck? `kata hint e12`.

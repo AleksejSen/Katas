@@ -35,6 +35,8 @@ TZ=America/New_York date -d '2025-07-01 12:00 UTC' '+%F %H:%M' > $A/q16   # 16
 echo 'server 192.0.2.123 iburst' | sudo tee /etc/chrony/sources.d/kata.sources   # 17
 sudo chronyc reload sources
 chronyc -n sources
+date -d '2028-03-01 -1 day' +%F > $A/q18                          # 18: 2028-02-29 (leap year)
+LC_ALL=C date -d 2000-01-01 +%A > $A/q19                          # 19: Saturday
 ```
 
 `GRUB_CMDLINE_LINUX` is used for **every** boot entry, including recovery.

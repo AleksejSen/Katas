@@ -81,4 +81,27 @@ run stats.sh;                 expect "10 no numbers: usage" 2 '' 'usage'
 [[ $(grep -cE '^\s*(function\s+)?[a-z_]+\s*\(\)' stats.sh) -ge 3 ]] && grep -qE '\blocal\b' stats.sh \
     && pass "10 at least 3 functions with local variables" || fail "10 at least 3 functions with local variables"
 
+# 11 sync.sh
+echo new > "$T/src" && touch -d '1 hour ago' "$T/src" && chown student: "$T/src"
+rm -f "$T/dst"
+run sync.sh "$T/src" "$T/dst";  expect "11 missing DST: copied" 0 "copied"
+[[ $(cat "$T/dst" 2>/dev/null) == new ]] && pass "11 DST has SRC's content" || fail "11 DST has SRC's content"
+run sync.sh "$T/src" "$T/dst";  expect "11 DST not older: up to date" 0 "up to date"
+echo newer > "$T/src" && touch "$T/src" && touch -d '1 day ago' "$T/dst"
+run sync.sh "$T/src" "$T/dst";  expect "11 SRC newer: copied" 0 "copied"
+[[ $(cat "$T/dst") == newer ]] && pass "11 DST updated" || fail "11 DST updated"
+run sync.sh "$T/nope" "$T/dst"; expect "11 missing SRC: exit 1" 1 '' 'no such file'
+run sync.sh "$T/src";           expect "11 one argument: usage, exit 2" 2 '' 'usage'
+grep -q -- '-nt' sync.sh && pass "11 uses -nt" || fail "11 uses -nt"
+
+# 12 ask.sh
+out=$(cd "$P" && printf 'y\n' | sudo -u student bash ask.sh 2>/dev/null); rc=$?;  expect "12 y: yes" 0 "yes"
+out=$(cd "$P" && printf 'Y\n' | sudo -u student bash ask.sh 2>/dev/null); rc=$?;  expect "12 Y: yes" 0 "yes"
+out=$(cd "$P" && printf 'nah\n' | sudo -u student bash ask.sh 2>/dev/null); rc=$?; expect "12 other answer: no" 0 "no"
+out=$(cd "$P" && sudo -u student bash ask.sh < /dev/null 2>/dev/null); rc=$?;     expect "12 end of input: no" 0 "no"
+s=$SECONDS
+out=$(cd "$P" && sleep 6 | sudo -u student bash ask.sh 2>/dev/null); rc=$?
+(( SECONDS - s <= 7 )) && expect "12 no answer: no after the timeout" 0 "no" || fail "12 no answer: gives up after 3 seconds"
+grep -qE 'read .*-t' ask.sh && pass "12 uses read -t" || fail "12 uses read -t"
+
 finish

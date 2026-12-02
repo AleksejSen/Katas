@@ -25,6 +25,8 @@ echo "ACL quiz" > $S/acl-mask.txt
 chmod 640 $S/acl-mask.txt
 setfacl -m u:alice:rw-,m::r-- $S/acl-mask.txt
 
+echo "handover notes" > $S/shared/old.txt
+setfacl -m u:alice:rw-,u:carol:r--,g:ops:rw- $S/shared/old.txt
 echo "Welcome to cloud-vm-01" > $S/motd.txt
 chattr +i $S/motd.txt
 : > $S/audit.log

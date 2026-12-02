@@ -36,4 +36,14 @@ All paths below are relative to `~/practice/e02/`.
 13. How many hard links does `original.txt` have now? Save the number to
     `~/answers/e02/q13`.
 
+`batch/` holds files that need renaming in bulk. Use a `for` loop for each
+task, not one `mv` per file.
+
+14. Change the extension of every `.txt` file in `batch/` to `.bak`
+    (`draft1.txt` becomes `draft1.bak`).
+15. Replace every space in the names of the files in `batch/` with an
+    underscore (`summer trip.png` becomes `summer_trip.png`).
+16. Rename every `IMG_*` file in `batch/` so the prefix `IMG_` becomes
+    `photo_` (`IMG_0001.jpg` becomes `photo_0001.jpg`).
+
 When you are done: `kata check e2`. Stuck? `kata hint e2`.

@@ -27,3 +27,8 @@
 10. `lvextend -L +60M` grows the volume. Add `-r` (`--resizefs`) and it
     grows the filesystem too. Without `-r` you'd have to run `resize2fs`
     yourself afterwards. `df -h` shows whether the filesystem grew.
+11. `tune2fs -m PERCENT DEVICE` works on a mounted filesystem.
+    `tune2fs -l DEVICE` shows the block counts.
+12. `mount --bind -o ro SRC DEST`. A bind mount shows the same directory
+    twice; the read-only flag belongs to the second mount only.
+    `findmnt /srv/kata-www` shows the source as `DEVICE[/www]`.

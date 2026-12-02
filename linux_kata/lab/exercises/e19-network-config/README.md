@@ -57,6 +57,11 @@ sending **UDP** packets somewhere.
 7. Capture them with `tcpdump` on `veth-green`. To which **destination
    port** are they sent? → `q7`.
 8. What do the packets **contain** (the text payload)? → `q8`.
+14. Record **5** of those packets into the file
+    `~/practice/e19/telemetry.pcap` (`tcpdump` can write raw packets to a
+    file and stop by itself after N packets). Then read the file back with
+    `tcpdump`, without root and without the live interface. This is how
+    you capture on a server and analyse on your laptop (or in Wireshark).
 
 ## Firewall: nftables
 

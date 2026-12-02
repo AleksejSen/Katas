@@ -48,4 +48,13 @@ fi
 check_cmd q12 'character' "12 /dev/null is a character device"
 check_output q13 2 "13 hard link count"
 
+n=$(ls batch/draft[1-3].bak 2>/dev/null | wc -l)
+[[ $n == 3 ]] && ! ls batch/*.txt &>/dev/null && [[ -f batch/keep.md ]] \
+    && pass "14 .txt -> .bak" || fail "14 .txt -> .bak (keep.md untouched)"
+[[ -f batch/summer_trip.png && -f batch/old_red_car.png ]] && ! ls batch/*\ * &>/dev/null \
+    && pass "15 spaces -> underscores" || fail "15 spaces -> underscores"
+n=$(ls batch/photo_000[1-3].jpg 2>/dev/null | wc -l)
+[[ $n == 3 ]] && ! ls batch/IMG_* &>/dev/null \
+    && pass "16 IMG_ -> photo_" || fail "16 IMG_ -> photo_"
+
 finish

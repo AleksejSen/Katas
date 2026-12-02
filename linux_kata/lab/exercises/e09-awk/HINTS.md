@@ -20,3 +20,8 @@
 13. `-F: '$7 == "/bin/bash" {print $1 ":" $6}'`
 14. A flag: set it on `[database]`, clear it on the next `[`. Use
     `-F' *= *'` so `$2` is the value.
+15. `awk -F, -v limit=20 'NR > 1 && $4 > limit {...}'`. Inside awk the
+    variable has no `$`. (The broken line with an empty qty is not above 20.)
+16. Like q4: an array keyed by user, `m[$1] += $6`, printed in `END`.
+17. With the default separator, any run of spaces splits fields. `-F'\t'`
+    splits on TABs only.

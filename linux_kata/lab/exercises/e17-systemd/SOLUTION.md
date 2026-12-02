@@ -35,7 +35,21 @@ sudo systemctl restart kata-quotes
 sleep 1
 curl -s 127.0.0.1:8092
 
-systemctl show -p MainPID --value kata-quotes > $A/q4            # 4
+systemctl show -p MainPID --value kata-quotes > $A/q4            # 4 (again after task 12)
+
+# 12. more settings in the same drop-in
+sudo tee -a /etc/systemd/system/kata-quotes.service.d/override.conf > /dev/null <<'UNIT'
+NoNewPrivileges=yes
+PrivateTmp=yes
+RestartSec=5
+UNIT
+sudo systemctl daemon-reload
+sudo systemctl restart kata-quotes
+sleep 1
+curl -s 127.0.0.1:8092
+systemctl show -p MainPID --value kata-quotes > $A/q4            # new PID after the restart
+systemctl show -p ControlGroup --value kata-quotes > $A/q13      # 13: /system.slice/kata-quotes.service
+systemd-cgls -u kata-quotes.service
 
 # 5. the broken job
 systemctl status kata-report

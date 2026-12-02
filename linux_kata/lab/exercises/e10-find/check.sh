@@ -23,5 +23,8 @@ check_output q11 "$(find project -name '*.log' -type f -printf '%s\n' | awk '{s 
 check_sorted q13 $'project/logs/latest.log.link\nproject/src/missing.link' "13 broken symlinks"
 check_sorted q14 $'project/conf/app.conf\nproject/conf/legacy.conf'      "14 .conf files with SECRET"
 check_output q15 "$(find project -type f -printf '%s %p\n' | sort -rn | head -n 3)" "15 3 largest files"
+check_sorted q16 $'project/Makefile\nproject/README.md'        "16 regular files directly in project/"
+check_sorted q17 project/src/main.py                             "17 .py files outside vendor/"
+check_sorted q18 project/bin/ping-helper                         "18 setuid files"
 
 finish

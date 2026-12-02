@@ -113,5 +113,6 @@ awk 'BEGIN {
         printf "%s - - [02/May/2024:10:%02d:%02d +0000] \"GET %s HTTP/1.1\" %s %d \"-\" \"curl/8.5\"\n", ip, int(i / 60), i % 60, pth[i % 7 + 1], st[(i * 7) % 17 + 1], i * 37 % 5000
     }
 }' > access.log
+printf '%s\n' 203.0.113.77 192.168.1.50 > blocklist.txt
 
 give_to_student

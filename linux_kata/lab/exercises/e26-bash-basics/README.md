@@ -69,4 +69,16 @@ wrong number of arguments or invalid input prints a line starting with
     functions** (e.g. `sum`, `min`, `max`) that use **`local`** variables
     and give their result with `echo`.
 
+## Files and input
+
+11. **`sync.sh SRC DST`** copies SRC to DST only if DST is **missing** or
+    SRC is **newer** than DST (`[[ ... -nt ... ]]`), and prints `copied`.
+    Otherwise it prints `up to date` and copies nothing. SRC missing:
+    `error: no such file: SRC` on stderr, exit 1. Wrong number of
+    arguments: `usage:`, exit 2.
+12. **`ask.sh`** asks `Continue? [y/N] ` (on stderr, which `read -p` does
+    by itself) and waits at most **3 seconds** for an answer. `y` or `Y`
+    prints `yes`; anything else, end of input, or the timeout prints `no`.
+    Exit 0 in every case.
+
 When you are done: `kata check e26`. Stuck? `kata hint e26`.

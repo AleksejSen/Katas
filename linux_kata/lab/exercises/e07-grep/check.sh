@@ -16,5 +16,9 @@ check_output q11 "$(grep -rl TODO src | sort)"                      "11 files wi
 check_sorted q12 "$(grep -rni --include='*.py' password src)"       "12 password in .py files"
 check_output q13 "$(grep -cE '" 5[0-9]{2} ' access.log)"            "13 number of 5xx responses"
 check_output q14 "$(su student -c 'grep -rl cloud-vm-01 /etc 2>/dev/null' | sort)" "14 files in /etc with cloud-vm-01"
+check_output q15 "$(grep -Ff blocklist.txt server.log)"            "15 lines with a blocklisted IP"
+check_output q16 "$(grep -rL TODO src | sort)"                      "16 files without TODO"
+check_output q17 "$(grep -C 1 panic server.log)"                    "17 panic with one line of context"
+check_output q18 "$(grep -m 2 WARN server.log)"                     "18 first 2 WARN lines"
 
 finish

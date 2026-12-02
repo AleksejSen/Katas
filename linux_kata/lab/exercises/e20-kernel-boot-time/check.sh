@@ -40,5 +40,7 @@ check_output q16 "2025-07-01 08:00"                                   "16 12:00 
 chronyc -n sources 2>/dev/null | grep -q '192\.0\.2\.123' && pass "17 chrony uses server 192.0.2.123" || fail "17 chrony uses server 192.0.2.123"
 grep -qsE '^\s*server\s+192\.0\.2\.123\s+.*iburst' /etc/chrony/sources.d/kata.sources \
     && pass "17 in /etc/chrony/sources.d/kata.sources with iburst" || fail "17 in /etc/chrony/sources.d/kata.sources with iburst"
+check_output q18 2028-02-29                                            "18 last day of February 2028"
+check_output q19 Saturday                                              "19 weekday of 2000-01-01"
 
 finish

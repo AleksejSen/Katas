@@ -24,4 +24,8 @@ unzip -Z1 bundle.zip | sort > $A/q12                                      # 12
 unzip bundle.zip '*.csv' -d csv/                                          # 13
 tar -rf project.tar extra.txt                                             # 14
 tar -tf project.tar | tail -n 2
+
+mkdir -p mirror && tar -cf - project | (cd mirror && tar -xf -)          # 15
+tar -df site-backup.tar      # 16: site/css/style.css: Mod time differs / Size differs
+echo site/css/style.css > $A/q16
 ```

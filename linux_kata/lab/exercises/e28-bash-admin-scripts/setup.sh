@@ -40,7 +40,7 @@ for v in 1.0 1.1 2.0; do
 done
 
 # Empty scripts to fill in
-for s in disk-alert users svc-check deploy prune; do
+for s in disk-alert users svc-check deploy prune setconf; do
     printf '#!/usr/bin/env bash\n' > $s.sh
     chmod 755 $s.sh
 done

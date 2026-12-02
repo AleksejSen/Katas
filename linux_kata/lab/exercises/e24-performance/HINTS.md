@@ -19,3 +19,7 @@
 7. `pidstat -r 1 5` (RSS column, watch it grow), or run
    `ps -o pid,rss,comm -u e24svc` a few times. `sudo pkill -x NAME`.
 8. Look at your strace output from task 6: the name before the `(`.
+9. `taskset -pc CPULIST PID` changes the affinity of a running process;
+   `taskset -pc PID` shows it.
+10. `strace -T` appends `<seconds>` to every line: the time spent in that
+    call. Look for the big number. `-tt` adds a clock time in front.

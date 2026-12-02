@@ -20,4 +20,7 @@ find project -name '*.sh' -exec chmod +x {} +              # 12
 find project -xtype l | sort                               > $A/q13
 find project -name '*.conf' -exec grep -l SECRET {} + | sort > $A/q14
 find project -type f -printf '%s %p\n' | sort -rn | head -n 3 > $A/q15
+find project -maxdepth 1 -type f | sort                    > $A/q16
+find project -path project/vendor -prune -o -name '*.py' -print | sort > $A/q17
+find project -perm -4000 | sort                            > $A/q18
 ```

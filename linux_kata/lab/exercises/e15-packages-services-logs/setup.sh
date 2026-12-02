@@ -5,6 +5,8 @@ fresh_dirs
 systemctl stop cron &>/dev/null || true
 pkill -x cron 2>/dev/null || true
 rm -f /etc/logrotate.d/kata-shop
+date +%s > "$STATE/started"     # for task 17: only log lines after this count
+apt-mark unhold figlet &>/dev/null || true
 dpkg -s figlet &>/dev/null && apt-get remove -y -qq figlet >/dev/null 2>&1
 
 # auth log: failed passwords from a few IPs, distinct counts

@@ -71,11 +71,15 @@ inner one, or detach from your outer tmux before `./lab.sh`.
      goes away by itself once its only pane has left.
 
    Don't quit `less` or `tail`: move the panes, don't restart them.
+8. **More config.** Add two lines to `~/.tmux.conf` and reload it:
+   - **vi keys** in copy mode (`mode-keys`)
+   - `prefix %` and `prefix "` open the new pane in the **current pane's
+     directory**, not in the directory tmux was started in
 
 ## Part C: quiz (checked)
 
 For `q1`-`q8` and `q11`-`q12` write the key you press **after the
-prefix**, like `d`. For `q9`, `q10` and `q13` write the command.
+prefix**, like `d`. For `q9`, `q10`, `q13` and `q14` write the command.
 
 | File | Question |
 |------|----------|
@@ -91,6 +95,7 @@ prefix**, like `d`. For `q9`, `q10` and `q13` write the command.
 | `~/answers/e16/q10` | the command to list sessions |
 | `~/answers/e16/q11` | turn the current pane into its own window |
 | `~/answers/e16/q12` | mark the current pane |
+| `~/answers/e16/q14` | the command that attaches to session `work`, or creates it if it does not exist |
 | `~/answers/e16/q13` | the command (run from a shell) that moves the pane of window `build` in session `shuffle` into window `code` |
 
 ```bash

@@ -17,3 +17,6 @@
 14. Field 5. It may contain extra comma-separated parts: keep the first one.
 15. `sudo chage -l kate` ("Maximum number of days")
 16. `getent services ssh`. Keep only the number before `/tcp`.
+17. `id -G` prints numbers, `id -nG` names.
+18. `sudo -l -U leo` lists leo's rules. The command is at the end of the
+    rule line.

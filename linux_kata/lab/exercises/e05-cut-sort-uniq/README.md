@@ -53,5 +53,11 @@ Unless a task says otherwise, the header must **not** appear in your answer
     as a table **without line wrapping** in `less`, search (`/`) for the host
     `srv-173` and scroll **right** to its `owner` column. Save the owner's
     name to `q19`.
+20. `months.txt` lists backup runs by month name (`Mar`, `Jan`, ...). Sort
+    it in **calendar order** and save it to `q20`.
+21. Save the distinct **departments**, sorted, on **one line** separated by
+    commas (`Engineering,HR,...`) to `q21`.
+22. Sort the employees (no header) by **department**, and within a
+    department by **salary, highest first**. Save the full lines to `q22`.
 
 When you are done: `kata check e5`. Stuck? `kata hint e5`.

@@ -87,13 +87,30 @@ expect "5 deletes the 3 oldest" 0 $'deleted db 01.tar.gz\ndeleted db-02.tar.gz\n
 run prune.sh -d "$B" -k x
 expect "5 bad -k: exit 2" 2 '' 'usage'
 
+# 5b: setconf.sh
+mkdir -p "$T/conf" && chown student: "$T/conf"
+C=$T/conf/app.conf
+printf 'host=db01\nport=5432\n# port=1\nuser=shop\n' > "$C" && chmod 640 "$C" && chown student: "$C"
+ino=$(stat -c %i "$C")
+run setconf.sh "$C" port 6543
+[[ $rc == 0 && $(cat "$C") == $'host=db01\nport=6543\n# port=1\nuser=shop' ]] \
+    && pass "5b replaces only the KEY line" || fail "5b replaces only the KEY line (got: $(tr '\n' '|' < "$C"))"
+[[ $(stat -c %i "$C") != "$ino" ]] && pass "5b file replaced by mv (new inode)" || fail "5b file replaced by mv (same inode: edited in place?)"
+[[ $(stat -c %a "$C") == 640 ]] && pass "5b permissions kept" || fail "5b permissions kept (640)"
+run setconf.sh "$C" timeout 30
+[[ $(tail -n1 "$C") == timeout=30 && $(grep -c . "$C") == 5 ]] && pass "5b new KEY appended" || fail "5b new KEY appended"
+[[ $(ls -A "$T/conf") == app.conf ]] && pass "5b no temporary files left" || fail "5b no temporary files left in the directory"
+run setconf.sh "$T/conf/nope.conf" a 1;  expect "5b missing file: exit 1" 1 '' 'no such file'
+run setconf.sh "$C" a;              expect "5b two arguments: usage, exit 2" 2 '' 'usage'
+grep -qE '^\s*mv\b' setconf.sh && pass "5b uses mv" || fail "5b uses mv"
+
 # 6: cron
 crontab -l -u student 2>/dev/null | grep -qE '^\*/10 +\* +\* +\* +\* +.*disk-alert\.sh' \
     && pass "6 disk-alert.sh every 10 minutes in your crontab" || fail "6 disk-alert.sh every 10 minutes in your crontab"
 
 # 7: shellcheck
 bad=""
-for s in disk-alert users svc-check deploy prune; do
+for s in disk-alert users svc-check deploy prune setconf; do
     shellcheck -S warning $s.sh &>/dev/null || bad+="$s.sh "
 done
 [[ -z $bad ]] && pass "7 shellcheck finds no warnings" || fail "7 shellcheck finds no warnings (check: $bad)"

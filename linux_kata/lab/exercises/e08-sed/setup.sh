@@ -58,5 +58,10 @@ for p in index about contact shop blog; do
 EOF
 done
 echo 'see http://example.com' > site/notes.txt
+mkdir -p deploy/web deploy/db/replica
+for f in deploy/app.conf deploy/web/nginx.conf deploy/db/main.conf deploy/db/replica/main.conf; do
+    printf 'name=%s\nversion=1\n' "$(basename "$f" .conf)" > "$f"
+done
+echo 'version=1 (do not touch)' > deploy/web/README.txt
 
 give_to_student

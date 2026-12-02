@@ -25,4 +25,8 @@ sha256sum -c data.tar.gz.sha256                                > $A/q12
 
 getent hosts db.kata.internal | awk '{print $1}'               > $A/q13   # from /etc/hosts
 ping -c 3 127.0.0.1                                            > $A/q14
+curl -sI http://127.0.0.1:8088/docs | head -n1                 # 301 Moved Permanently
+curl -sL http://127.0.0.1:8088/docs                            > $A/q15
+nc -zv 127.0.0.1 9090-9100 2>&1 | grep succeeded               # nc -v reports on stderr
+echo 9099                                                      > $A/q16
 ```

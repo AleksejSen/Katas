@@ -33,3 +33,9 @@ moves, `-t` is where it goes. `tmux list-panes -t shuffle:code -F
 
 **Quiz** `d c n % " [ z ,` and `tmux attach -t work`, `tmux ls`; then `! m`
 and `tmux join-pane -s shuffle:build -t shuffle:code`.
+
+**B8:** `setw -g mode-keys vi`, and rebind the split keys:
+`bind % split-window -h -c "#{pane_current_path}"` (same for `"` with `-v`).
+Check with `tmux list-keys -T prefix %`.
+
+**Q14:** `tmux new -A -s NAME`: `-A` attaches if the session exists.

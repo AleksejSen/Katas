@@ -24,6 +24,17 @@ check_output q5 "app01 dashboard: all systems nominal (token tun-5e7b)"  "5 dash
 [[ $(stat -c %U /home/deploy/notes.txt 2>/dev/null) == deploy ]] && cmp -s /home/deploy/notes.txt $P/notes.txt \
     && pass "6 notes.txt copied to deploy@app01" || fail "6 notes.txt copied to deploy@app01"
 
+if [[ -d /home/deploy/site ]] && diff -r $P/site /home/deploy/site &>/dev/null; then
+    pass "10 site/ mirrored to deploy@app01 (old.html deleted)"
+else
+    fail "10 site/ mirrored to deploy@app01 (same files, old.html deleted)"
+fi
+[[ $(stat -c %U /home/deploy/site/index.html 2>/dev/null) == deploy ]] && pass "10 files on app01 belong to deploy" || fail "10 files on app01 belong to deploy"
+if [[ -f $H/recovered.pub ]] && [[ $(awk '{print $1, $2}' $H/recovered.pub) == "$(sudo -u student ssh-keygen -y -f $H/id_ed25519 2>/dev/null | awk '{print $1, $2}')" ]]; then
+    pass "11 recovered.pub matches the private key"
+else
+    fail "11 ~/.ssh/recovered.pub matches the private key"
+fi
 eff=$(sshd -T 2>/dev/null)
 sshd -t 2>/dev/null && pass "7 sshd config is valid (sshd -t)" || fail "7 sshd config is valid (sshd -t)"
 ok test -f /etc/ssh/sshd_config.d/90-kata.conf                          -- "7 drop-in /etc/ssh/sshd_config.d/90-kata.conf"

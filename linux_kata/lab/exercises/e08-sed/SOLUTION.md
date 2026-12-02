@@ -23,4 +23,12 @@ sed -n '/-----BEGIN CERTIFICATE-----/,/-----END CERTIFICATE-----/p' cert.txt > $
 sed 's/,/;/2' data.csv                               > $A/q12
 sed -E 's/^([a-z_]+)=/\U\1\E=/' env.txt              > $A/q13
 sed -i 's|http://|https://|g' site/*.html            # 14
+
+cat > cleanup.sed <<'EOF'
+/^\s*#/d
+/^\s*$/d
+s/localhost/db.internal/g
+EOF
+sed -f cleanup.sed app.conf                          > $A/q15
+find deploy -name '*.conf' -exec sed -i 's/^version=1$/version=2/' {} +   # 16
 ```

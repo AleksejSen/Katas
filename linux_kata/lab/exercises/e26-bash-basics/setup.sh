@@ -3,7 +3,7 @@ source "$(dirname "$0")/../lib.sh"
 
 fresh_dirs
 cd $P
-for s in what compare kind checkpw countdown fizzbuzz sizes hosts retry stats; do
+for s in what compare kind checkpw countdown fizzbuzz sizes hosts retry stats sync ask; do
     printf '#!/usr/bin/env bash\n' > $s.sh
     chmod 755 $s.sh
 done

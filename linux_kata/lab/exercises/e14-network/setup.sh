@@ -9,6 +9,7 @@ L=/usr/local/lib/kata-e14
 rm -rf $L && mkdir -p $L/www/files
 echo "the-password-is-swordfish" > $L/www/secret.txt
 echo "<h1>kata-web</h1>"         > $L/www/index.html
+mkdir -p $L/www/docs && echo "docs: you followed the redirect" > $L/www/docs/index.html
 mkdir -p /tmp/e14d && echo "payload" > /tmp/e14d/payload.txt
 tar -czf $L/www/files/data.tar.gz -C /tmp/e14d payload.txt && rm -rf /tmp/e14d
 (cd $L/www/files && sha256sum data.tar.gz > data.tar.gz.sha256)

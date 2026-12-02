@@ -25,3 +25,7 @@
 8. `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`. Compare it with
    `ssh-keygen -lF app01` (your known_hosts).
 9. `eval "$(ssh-agent)"` starts an agent. The other command loads keys into it.
+10. `rsync -av --delete SRC/ app:site/`. The trailing `/` on the source
+    means "the contents of". `-n` (`--dry-run`) shows what would happen.
+    rsync uses ssh by itself, so the `app` alias works.
+11. `ssh-keygen -y -f PRIVATE_KEY` prints the public key.

@@ -31,4 +31,7 @@ timeout 2 kata-forever; echo $? > $A/q16                            # 16: 124 = 
 sha256sum photos/* | sort | uniq -w64 --all-repeated=separate       # 17
 sha256sum photos/* | sort | uniq -w64 -D | awk '{print $2}' | xargs -n1 basename | sort > $A/q17
 echo '*/5 * * * * flock -n /var/lock/backup.lock /usr/local/bin/backup.sh' > $A/q18   # 18
+
+diff -rq site-old site-new > $A/q19                                 # 19
+numfmt --from=iec < limits.txt > $A/q20                             # 20
 ```

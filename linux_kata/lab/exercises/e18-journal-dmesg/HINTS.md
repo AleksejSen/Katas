@@ -24,3 +24,9 @@
 12. `grep -c 'Link is Down'`
 13. `dmesg` has a "wait for new messages" flag and a "human time" flag.
     `journalctl` can do it too, with `-k`.
+14. `journalctl -g PATTERN` (`--grep`) searches the message text.
+    Combine it with `-u kata-billing -o cat`.
+15. `systemd-cat -t TAG COMMAND` runs the command with its stdout and
+    stderr connected to the journal.
+16. One more line under `[Journal]` in the same drop-in, then
+    `sudo systemctl restart systemd-journald`.

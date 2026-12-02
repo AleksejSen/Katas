@@ -38,6 +38,9 @@ sudo tcpdump -ni veth-green -c 3             # 192.168.99.2.xxxxx > 192.168.99.1
 echo 7531 > $A/q7
 sudo tcpdump -ni veth-green -c 1 -A udp      # the payload is printed after the header
 echo KATA-SECRET=orange-42 > $A/q8
+sudo tcpdump -ni veth-green -c 5 -w ~/practice/e19/telemetry.pcap udp   # 14
+sudo chown "$USER": ~/practice/e19/telemetry.pcap
+tcpdump -nr ~/practice/e19/telemetry.pcap                         # reading needs no root
 
 # 9-10. nftables
 sudo nft add table inet kata

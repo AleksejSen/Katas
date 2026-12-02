@@ -7,7 +7,7 @@ check_cmd q1 "^[[:space:]]*($n|$((n - 1)))[[:space:]]*$"           "1 number of 
 check_output q2 curl                                               "2 owner of /usr/bin/curl"
 check_output q3 "$(dpkg-query -W -f='${Version}\n' bash)"          "3 version of bash"
 check_output q4 "$(dpkg -L cron | grep '^/usr/sbin/')"             "4 cron's files in /usr/sbin"
-[[ $(dpkg-query -W -f='${Status}' figlet 2>/dev/null) == "install ok installed" ]] \
+[[ $(dpkg-query -W -f='${Status}' figlet 2>/dev/null) == @(install|hold)" ok installed" ]] \
     && pass "5 figlet installed" || fail "5 figlet installed"
 pgrep -x cron >/dev/null && pass "6 cron is running" || fail "6 cron is running"
 
@@ -34,5 +34,10 @@ check_cmd q12 '^(sudo +)?systemctl +enable +(--now +)?nginx(\.service)?$'       
 check_cmd q13 '^(sudo +)?systemctl +restart +nginx(\.service)?$'                             "13 restart nginx"
 check_cmd q14 '^(sudo +)?journalctl +(-u +ssh(\.service)? +(-f|--follow)|(-f|--follow) +-u +ssh(\.service)?|-fu +ssh|--unit[= ]ssh(\.service)? +(-f|--follow))$' "14 follow the ssh unit's logs"
 check_cmd q15 '^(sudo +)?systemctl +(--failed|list-units +--failed|--state=failed|list-units +--state=failed)$' "15 list failed units"
+apt-mark showhold 2>/dev/null | grep -qx figlet && pass "16 figlet is on hold" || fail "16 figlet is on hold"
+since=$(cat "$STATE/started" 2>/dev/null || echo 0)
+journalctl -q -t backup -p err --since "@$since" 2>/dev/null | grep -q 'backup FAILED' \
+    && pass "17 'backup FAILED' logged with tag backup, priority err" \
+    || fail "17 'backup FAILED' logged with tag backup, priority user.err"
 
 finish

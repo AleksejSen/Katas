@@ -153,7 +153,25 @@ SH
 chmod 755 ./*.sh
 ./disk-alert.sh -t 0 / ; ./users.sh ; ./svc-check.sh cron ssh.socket
 
-# 6 ---------------------------------------------------------------
+# 5b --------------------------------------------------------------
+cat > setconf.sh <<'SH'
+#!/usr/bin/env bash
+# setconf.sh FILE KEY VALUE - set KEY=VALUE in FILE, atomically
+set -euo pipefail
+(( $# == 3 )) || { echo "usage: setconf.sh FILE KEY VALUE" >&2; exit 2; }
+file=$1 key=$2 value=$3
+[[ -f $file ]] || { echo "error: no such file: $file" >&2; exit 1; }
+# same directory: mv is then a rename() on one filesystem, i.e. atomic
+tmp=$(mktemp "$(dirname -- "$file")/.setconf.XXXXXX")
+trap 'rm -f -- "$tmp"' EXIT
+awk -v k="$key" -v v="$value" '
+    index($0, k "=") == 1 { print k "=" v; done = 1; next }
+    { print }
+    END { if (!done) print k "=" v }' "$file" > "$tmp"
+chmod --reference="$file" "$tmp"
+mv -f -- "$tmp" "$file"
+SH
+
 ( crontab -l 2>/dev/null; echo '*/10 * * * * /home/student/practice/e28/disk-alert.sh -t 85 / 2>&1 | logger -t disk-alert-cron' ) | crontab -
 crontab -l
 

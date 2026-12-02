@@ -41,4 +41,14 @@ find ~/practice/e01/srv -type f | wc -l > $A/q9
 # 10
 mkdir -p ~/practice/e01/sandbox/a/b/c
 touch ~/practice/e01/sandbox/a/b/c/here
+
+# 11
+cd ~/practice/e01/data
+pushd ../srv/app/shared/config
+pushd ../logs
+dirs -v > $A/q11
+popd; popd                        # back in data/
+
+# 12
+realpath ~/practice/e01/srv/app/current/bin/start > $A/q12   # or: readlink -f
 ```

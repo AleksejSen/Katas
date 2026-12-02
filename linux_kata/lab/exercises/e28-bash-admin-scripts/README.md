@@ -5,7 +5,7 @@ scripts that other admins and cron can run safely. Each one is short,
 but each must handle bad input, report through exit codes and stderr,
 clean up after itself and pass `shellcheck`.
 
-Practice files: `~/practice/e28/`. The five scripts are already there,
+Practice files: `~/practice/e28/`. The six scripts are already there,
 empty and executable. Fill them in. The checker runs them with many
 inputs. (The language basics, i.e. `if`, test flags, loops and functions,
 are in e26, arrays and I/O in e27. Do those first.)
@@ -72,6 +72,16 @@ Keep the `KEEP` **newest** (by modification time) `*.tar.gz` files in
 first. With `-n` (dry run) print `would delete NAME` and delete nothing.
 Other files are never touched. File names may contain **spaces**.
 
+## 5b. `setconf.sh FILE KEY VALUE`
+
+Sets `KEY=VALUE` in a `key=value` config file: replaces the line of KEY
+if there is one (only that line), or appends it. The change must be
+**atomic**: write the new content to a temporary file **in the same
+directory**, then `mv` it over FILE, so a program reading FILE never sees
+a half-written file. Keep FILE's permissions. FILE missing:
+`error: no such file: FILE`, exit 1. Wrong arguments: `usage:`, exit 2.
+No temporary file may be left behind, also not when something fails.
+
 ## 6. Schedule it
 
 Add a line to **your** crontab that runs `disk-alert.sh` for `/` **every 10
@@ -79,6 +89,6 @@ minutes**, with its output going to the journal (`logger`).
 
 ## 7. Lint it
 
-All five scripts must pass `shellcheck -S warning` without findings.
+All six scripts must pass `shellcheck -S warning` without findings.
 
 When you are done: `kata check e28`. Stuck? `kata hint e28`.

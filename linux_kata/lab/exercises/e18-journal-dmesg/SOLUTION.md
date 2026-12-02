@@ -18,10 +18,13 @@ logger -t e18 -p user.warning 'student was here'                       # 6
 sudo journalctl -t e18 -p warning
 
 sudo mkdir -p /etc/systemd/journald.conf.d                             # 7
-printf '[Journal]\nSystemMaxUse=100M\n' | sudo tee /etc/systemd/journald.conf.d/size.conf
+printf '[Journal]\nSystemMaxUse=100M\nStorage=persistent\n' | sudo tee /etc/systemd/journald.conf.d/size.conf   # 7 + 16
 sudo systemctl restart systemd-journald
 
 journalctl --disk-usage > $A/q8                                        # 8
+sudo journalctl -q -u kata-billing -g retry -o cat > $A/q14            # 14
+systemd-cat -t e18job /usr/local/bin/kata-e18-job                      # 15
+sudo journalctl -t e18job
 
 dmesg -F dmesg.log -x | less                                           # overview with levels
 dmesg -F dmesg.log --level=err | wc -l > $A/q9                         # 9: 5

@@ -35,6 +35,12 @@ echo kata-leaky > $A/q7
 sudo pkill -x kata-leaky
 
 echo openat > $A/q8                        # 8
+sudo taskset -pc 0 $(pgrep -x kata-writer) # 9
+taskset -pc $(pgrep -x kata-writer)        # current affinity list: 0
+strace -T kata-slow 2>&1 | tail -n 5       # 10: the <2.00...> at the end of the line
+#   clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, {...}, NULL) = 0 <2.000123>
+strace -c kata-slow                        # (summary per call; counts CPU time, not waiting time)
+echo clock_nanosleep > $A/q10
 ```
 
 **Reading the signs:**

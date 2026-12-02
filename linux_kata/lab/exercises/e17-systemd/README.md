@@ -23,6 +23,14 @@ Answers: `~/answers/e17/` · Unit files go in `/etc/systemd/system/` (use `sudo`
    **drop-in** (`systemctl edit`) that sets the environment variable
    `PORT=8092`. Restart it and make sure it answers on 8092.
 4. The **main PID** of `kata-quotes` (ask systemd, not `ps`) → `q4`.
+12. **Harden** `kata-quotes` in the drop-in from task 3 (still not in
+    the main unit file): it may never gain privileges through setuid
+    programs (`NoNewPrivileges`), gets its **own private `/tmp`**
+    (`PrivateTmp`), and waits **5 seconds** before a restart
+    (`RestartSec`). Restart it and make sure it still answers. The
+    restart gives it a new main PID: save `q4` again.
+13. In which **control group** (cgroup path) do the processes of
+    `kata-quotes` run? Ask systemd, or find it in `systemd-cgls` → `q13`.
 
 ## A broken job
 

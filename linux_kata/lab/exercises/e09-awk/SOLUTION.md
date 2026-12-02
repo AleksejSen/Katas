@@ -18,4 +18,7 @@ awk '{s += $10} END {print s}' access.log                                > $A/q1
 awk 'BEGIN {FS = OFS = ","} NR > 1 {$2 = toupper($2); print}' sales.csv > $A/q12
 awk -F: '$7 == "/bin/bash" {print $1 ":" $6}' /etc/passwd                > $A/q13
 awk -F' *= *' '/^\[database\]/ {s = 1; next} /^\[/ {s = 0} s && $1 == "port" {print $2}' config.ini > $A/q14
+awk -F, -v limit=20 'NR > 1 && $4 > limit {print $3, $4}' sales.csv     > $A/q15
+awk 'NR > 1 {m[$1] += $6} END {for (u in m) print u, m[u]}' processes.txt | sort > $A/q16
+awk -F'\t' '{print $3}' hosts.tsv                                        > $A/q17
 ```

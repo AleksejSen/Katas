@@ -57,4 +57,13 @@ Run everything from `~/practice/e06/`.
     **sum** of the numbers 1 to 250 (computed with `seq` and `bc`, or
     `seq` and `awk`) → `q14`.
 
+## More substitution and xargs
+
+15. `staff-hr.txt` and `staff-it.txt` are **unsorted** name lists. With
+    `comm` and process substitution (no temporary files), save the names
+    that appear in **both** lists to `q15`.
+16. `backup.list` lists files in `src/`, one per line. Copy each of them
+    into `saved/` with **one** `xargs` command that uses a placeholder
+    (`{}`) for the file name.
+
 When you are done: `kata check e6`. Stuck? `kata hint e6`.

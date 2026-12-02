@@ -45,6 +45,14 @@ at their source code: find out what they do with the tools.
 7. One process grows its memory (RSS) all the time. Its name → `q7`.
    **Stop it**, and only it.
 
+## Affinity and slow calls
+
+9. Pin the running `kata-writer` to **CPU core 0**, without restarting
+   it. (It belongs to another user, so `sudo`.)
+10. `kata-slow` takes about 2 seconds to print `done`, and uses no CPU
+    meanwhile. Let `strace` show the **time spent inside each system
+    call** and save the name of the call that takes the 2 seconds → `q10`.
+
 ## Quiz
 
 8. In which **system call** did `strace` show the paths in task 6? → `q8`.

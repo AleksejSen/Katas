@@ -27,3 +27,7 @@
 11. `getcap -r /usr 2>/dev/null`, then just the first column, sorted.
 12. `find /usr/local -perm -4000`. Then `chmod u-s`. Why it's dangerous:
     `find` has `-exec`.
+13. `setfacl -x` removes one entry, `setfacl -b` removes all of them
+    (and the mask).
+14. `chgrp`, then the **setgid** bit on the directory: `chmod g+s`. `ls -ld`
+    shows an `s` in the group's `x` position.

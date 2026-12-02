@@ -39,5 +39,8 @@ check_output q12 "$(unzip -Z1 bundle.zip | sort)"                  "12 names in 
 [[ $(find csv -type f -name '*.csv' 2>/dev/null | wc -l) == 3 && $(find csv -type f 2>/dev/null | wc -l) == 3 ]] \
     && pass "13 only the 3 .csv files extracted to csv/" || fail "13 only the 3 .csv files extracted to csv/"
 lst project.tar | grep -qx 'extra.txt' && pass "14 extra.txt appended to project.tar" || fail "14 extra.txt appended to project.tar"
+[[ -d mirror/project ]] && diff -r project mirror/project &>/dev/null && [[ -z $(find mirror -maxdepth 1 -name '*.tar*') ]] \
+    && pass "15 project/ copied to mirror/project/" || fail "15 project/ copied to mirror/project/ (same content)"
+check_output q16 site/css/style.css                                "16 file changed since the backup"
 
 finish

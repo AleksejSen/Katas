@@ -4,7 +4,7 @@ source "$(dirname "$0")/../lib.sh"
 bash "$(dirname "$0")/cleanup.sh"
 fresh_dirs
 D=/srv/kata-disks
-rm -rf $D && mkdir -p $D /mnt/data /mnt/lvdata
+rm -rf $D && mkdir -p $D /mnt/data /mnt/lvdata /srv/kata-www
 
 # Blank "disks"
 truncate -s 300M $D/disk1.img          # to partition

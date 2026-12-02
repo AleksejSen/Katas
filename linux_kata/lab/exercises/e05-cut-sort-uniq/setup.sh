@@ -55,5 +55,7 @@ roles=(web db cache queue batch)
             "${owners[i * 7 % 10]}"
     done
 } > servers.csv
+printf '%s\n' 'Mar backup-03' 'Jan backup-01' 'Dec backup-12' 'Feb backup-02' \
+    'Oct backup-10' 'Jul backup-07' > months.txt
 
 give_to_student

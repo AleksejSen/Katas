@@ -17,6 +17,10 @@ grep -q '^\[Journal\]' <<< "$conf" && grep -qE '^\s*SystemMaxUse\s*=\s*100M\s*$'
 started=$(date -d "$(systemctl show -p ActiveEnterTimestamp --value systemd-journald)" +%s 2>/dev/null || echo 0)
 newest=$(stat -c %Y /etc/systemd/journald.conf.d/*.conf 2>/dev/null | sort -n | tail -n1)
 [[ -n $newest ]] && (( started >= newest )) && pass "7 journald restarted after the change" || fail "7 journald restarted after the change"
+check_output q14 $'payment gateway timeout for invoice 1013 (retry)\nretry queue is getting long: 3 invoices' "14 billing messages matching retry"
+journalctl -q -t e18job -o cat 2>/dev/null | grep -qx 'job step load done' \
+    && pass "15 job output in the journal with tag e18job" || fail "15 job output in the journal with tag e18job"
+grep -qE '^\s*Storage\s*=\s*persistent\s*$' <<< "$conf" && pass "16 Storage=persistent in the drop-in" || fail "16 Storage=persistent in the drop-in"
 check_cmd q8 'take up'                                                                      "8 journal disk usage"
 
 check_output q9  "$(dmesg -F $D --level=err | wc -l)"                                       "9 err-level kernel messages"

@@ -13,5 +13,8 @@ new `bash`), then `Ctrl+R` and type `vault`. Or simply
 **B3 (background):** `sleep 4242 &` is enough. Check with `jobs` and
 `pgrep -a sleep`.
 
+**B4:** section 4 of `kata learn e0`. Add two lines to `~/.bashrc`;
+the checker opens a new shell, so test with `bash -ic 'echo $HISTCONTROL'`.
+
 **Quiz:** everything is in sections 1 to 6 of `kata learn e0`.
 Format: `ctrl+x`, `alt+x` or the literal history syntax (`!$`).

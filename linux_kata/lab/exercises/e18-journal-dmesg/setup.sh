@@ -48,6 +48,12 @@ entry 3 tape-02 "backup of /srv FAILED: device not ready"
 entry 5 -       "backup run finished with 1 error"
 entry 6 -       "next backup run scheduled for 02:30"
 
+# A job that only prints to stdout (task 15)
+cat > /usr/local/bin/kata-e18-job <<'SH'
+#!/bin/sh
+for s in fetch transform load; do echo "job step $s done"; done
+SH
+chmod 755 /usr/local/bin/kata-e18-job
 # A kernel log saved from a crashed database server
 cat > $P/dmesg.log <<'LOG'
 <5>[    0.000000] Linux version 6.8.0-49-generic (buildd@lcy02-amd64-103) (gcc 13.2.0) #49-Ubuntu SMP PREEMPT_DYNAMIC

@@ -216,6 +216,32 @@ total=$(sum "$@")
 echo "count=$# sum=$total min=$(min "$@") max=$(max "$@") avg=$((total / $#))"
 SH
 
+# 11 --------------------------------------------------------------
+cat > sync.sh <<'SH'
+#!/usr/bin/env bash
+# sync.sh SRC DST - copy only when DST is missing or older
+(( $# == 2 )) || { echo "usage: sync.sh SRC DST" >&2; exit 2; }
+src=$1 dst=$2
+[[ -f $src ]] || { echo "error: no such file: $src" >&2; exit 1; }
+if [[ ! -e $dst || $src -nt $dst ]]; then
+    cp -- "$src" "$dst" && echo copied
+else
+    echo "up to date"
+fi
+SH
+
+# 12 --------------------------------------------------------------
+cat > ask.sh <<'SH'
+#!/usr/bin/env bash
+# ask.sh - y/N question with a 3-second timeout
+# read fails on timeout and at end of input: answer stays empty → no
+read -r -t 3 -p "Continue? [y/N] " answer || answer=""
+case $answer in
+    [yY]) echo yes ;;
+    *)    echo no ;;
+esac
+SH
+
 chmod 755 ./*.sh
 ./what.sh /etc; ./compare.sh 3 10; ./kind.sh app.log .bashrc; ./checkpw.sh abc
 ./countdown.sh 3; ./fizzbuzz.sh 5; ./sizes.sh data; ./hosts.sh hosts.txt

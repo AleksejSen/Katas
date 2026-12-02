@@ -2,6 +2,7 @@
 # Unmount, remove the LVM volume group and detach the loop devices of e21.
 # Loop devices belong to the host kernel and would outlive the container.
 D=/srv/kata-disks
+umount /srv/kata-www 2>/dev/null
 umount /mnt/data /mnt/lvdata 2>/dev/null
 if command -v vgs &>/dev/null && vgs vgkata &>/dev/null; then
     vgchange -an vgkata &>/dev/null

@@ -15,3 +15,7 @@
 12. `unzip -Z1 bundle.zip | sort`
 13. `unzip bundle.zip '*.csv' -d csv/`. The files keep their paths inside `csv/`.
 14. `tar -rf`. This doesn't work on compressed archives.
+15. `-f -` means stdout (when creating) or stdin (when extracting):
+    `tar -cf - project | (cd mirror && tar -xf -)`. Create `mirror/` first.
+16. `tar -df site-backup.tar` (`-d` = `--diff`, `--compare`). It prints one
+    line per difference.

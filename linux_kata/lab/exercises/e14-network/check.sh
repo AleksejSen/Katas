@@ -15,5 +15,7 @@ check_output q11 "KATA-BANNER v1.4 ready"                                       
 check_output q12 "data.tar.gz: OK"                                               "12 checksum verified"
 check_output q13 10.99.0.5                                                       "13 db.kata.internal"
 check_cmd    q14 '3 packets transmitted, 3 received'                             "14 ping with 3 packets"
+check_output q15 "docs: you followed the redirect"                                "15 body after the redirect"
+check_output q16 9099                                                            "16 open port in 9090-9100"
 
 finish

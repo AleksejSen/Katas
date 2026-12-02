@@ -39,6 +39,12 @@ Read `kata learn e0` first, then work through the parts below.
 3. **Background job.** Start `sleep 4242` and leave it running **in the
    background** (start it in the foreground, then `Ctrl+Z` and `bg`, or use `&`).
    Leave it running until `kata check` passes, then `kill %1`.
+4. **Better history.** In `~/.bashrc`, make the shell keep **10000**
+   commands in memory (`HISTSIZE`; the default file sets 1000), and make
+   `history` show a **date and time** next to each command
+   (`HISTTIMEFORMAT`). Run `source ~/.bashrc`, then `history 5`. While
+   you are in the file: what does the existing `HISTCONTROL=ignoreboth`
+   line do?
 
 ## Part C: quiz (checked)
 
@@ -55,6 +61,7 @@ History expansions are written as is, like `!!`.
 | `~/answers/e00/q6` | the last argument of the previous command |
 | `~/answers/e00/q7` | suspend the running foreground program |
 | `~/answers/e00/q8` | log out / end input (EOF) on an empty line |
+| `~/answers/e00/q9` | run the whole previous command again |
 
 ```bash
 echo ctrl+a > ~/answers/e00/q1     # example of the format

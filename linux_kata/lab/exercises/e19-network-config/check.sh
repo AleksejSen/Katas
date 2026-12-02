@@ -27,6 +27,13 @@ inns red ping -c1 -W1 192.168.99.1 && pass "6 red reaches 192.168.99.1" || fail 
 check_output q7 7531                                                    "7 destination port of the telemetry"
 check_output q8 KATA-SECRET=orange-42                                   "8 payload of the telemetry"
 
+F=$P/telemetry.pcap
+if [[ -f $F ]]; then
+    n=$(tcpdump -nr "$F" 2>/dev/null | grep -c '\.7531: UDP')
+    (( n >= 5 )) && pass "14 telemetry.pcap holds the UDP packets" || fail "14 telemetry.pcap holds 5 UDP packets to port 7531 ($n found)"
+else
+    fail "14 ~/practice/e19/telemetry.pcap exists"
+fi
 # 9-10: nftables
 inns green nc -zw2 192.168.99.1 9100 && pass "9 port 9100 still reachable from green" || fail "9 port 9100 still reachable from green"
 inns green nc -zw2 192.168.99.1 9200 && fail "9 port 9200 blocked from green" || pass "9 port 9200 blocked from green"

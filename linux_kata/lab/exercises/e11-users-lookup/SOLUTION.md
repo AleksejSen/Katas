@@ -24,4 +24,7 @@ sudo passwd -S nina | awk '{print $2}'                         > $A/q13
 getent passwd kate | cut -d: -f5 | cut -d, -f1                 > $A/q14
 sudo chage -l kate | grep -i maximum | awk -F: '{print $2}'    > $A/q15
 getent services ssh | awk '{print $2}' | cut -d/ -f1          > $A/q16
+id -G kate | tr ' ' '\n' | sort -n                             > $A/q17
+sudo -l -U leo                                                 # (root) NOPASSWD: /usr/bin/systemctl restart nginx
+echo '/usr/bin/systemctl restart nginx'                        > $A/q18
 ```

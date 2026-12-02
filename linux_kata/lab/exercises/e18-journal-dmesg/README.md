@@ -32,6 +32,15 @@ The system journal is readable only by root and the groups `adm` and
    restart journald.
 8. How much disk space does the journal use now? Save the output of the
    command → `q8`.
+14. Let journalctl itself **search** the messages of `kata-billing` for
+    `retry` (no `grep`). Save the message texts → `q14`.
+15. `/usr/local/bin/kata-e18-job` prints its progress to stdout and knows
+    nothing about logging. Run it so that its output goes **into the
+    journal** with the tag `e18job`.
+16. Add `Storage=persistent` to your journald drop-in from task 7 and
+    restart journald. (Debian already creates `/var/log/journal`, which
+    makes the default `auto` persistent too. Writing it down makes the
+    choice explicit.)
 
 ## The kernel log (dmesg)
 

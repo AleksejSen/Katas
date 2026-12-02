@@ -16,5 +16,7 @@ useradd -r -u 990 -s /usr/sbin/nologin -d /var/backups -c "Backup service" svc-b
 for u in kate leo mia nina; do echo "$u:Kata-$u-2024" | chpasswd; done
 chage -M 90 -W 7 kate
 passwd -l nina >/dev/null
+echo 'leo ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx' > /etc/sudoers.d/e11-leo
+chmod 440 /etc/sudoers.d/e11-leo
 
 give_to_student

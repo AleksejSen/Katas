@@ -52,4 +52,11 @@ file /dev/null > ~/answers/e02/q12     # /dev/null: character special (1/3)
 
 # 13
 stat -c %h original.txt > ~/answers/e02/q13   # 2
+
+# 14-16
+cd batch
+for f in *.txt; do mv -- "$f" "${f%.txt}.bak"; done      # change extension
+for f in *\ *;  do mv -- "$f" "${f// /_}"; done          # spaces -> underscores
+for f in IMG_*; do mv -- "$f" "photo_${f#IMG_}"; done    # change prefix
+cd ..
 ```

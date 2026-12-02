@@ -42,6 +42,12 @@ ok systemctl is-active -q kata-cleanup.timer                        -- "8 timer 
 [[ $(systemctl is-enabled kata-cleanup.timer 2>/dev/null) == enabled ]] && pass "8 timer is enabled" || fail "8 timer is enabled"
 ok test -f /var/lib/kata-cleanup/last-run                           -- "9 cleanup ran once (/var/lib/kata-cleanup/last-run)"
 
+[[ $(prop NoNewPrivileges kata-quotes) == yes ]] && pass "12 NoNewPrivileges=yes" || fail "12 NoNewPrivileges=yes"
+[[ $(prop PrivateTmp kata-quotes) == yes ]] && pass "12 PrivateTmp=yes" || fail "12 PrivateTmp=yes"
+[[ $(prop RestartUSec kata-quotes) == 5s ]] && pass "12 RestartSec=5" || fail "12 RestartSec=5"
+grep -qE 'NoNewPrivileges|PrivateTmp|RestartSec' $U 2>/dev/null && fail "12 hardening is in the drop-in, not the unit file" || pass "12 hardening is in the drop-in"
+check_output q13 "$(prop ControlGroup kata-quotes)"                  "13 cgroup of kata-quotes"
+
 check_output q10 "$(systemctl get-default)"                         "10 default target"
 check_cmd q11 '^(sudo +)?systemctl +daemon-reload *$'               "11 command after editing unit files"
 

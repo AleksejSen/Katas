@@ -35,4 +35,12 @@ echo "notes" > /tmp/e12zip/readme.txt; head -c 500 /dev/urandom > /tmp/e12zip/im
 (cd /tmp/e12zip && zip -qr "$P/bundle.zip" .)
 rm -rf /tmp/e12zip
 
+mkdir -p site/css
+echo "<h1>shop</h1>" > site/index.html
+echo "body{}"        > site/css/style.css
+echo "about us"      > site/about.html
+touch -d '3 days ago' site/index.html site/css/style.css site/about.html
+tar -cf site-backup.tar site
+echo "body{color:red}" > site/css/style.css
+
 give_to_student

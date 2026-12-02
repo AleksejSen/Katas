@@ -35,5 +35,8 @@ check_output q13 10,8,6,4,2,0                              "13 seq counting down
 [[ $(ls gen 2>/dev/null) == "$(printf 'server%02d.log\n' {1..12})" ]] \
     && pass "14 gen/server01.log ... server12.log" || fail "14 gen/server01.log ... server12.log (exactly these 12 files)"
 check_output q14 31375                                     "14 sum of 1..250"
+check_output q15 $'mia\nsara\ntom'                            "15 names in both lists"
+[[ $(ls saved 2>/dev/null | tr '\n' ' ') == "main.c util.c util.h " ]] \
+    && pass "16 listed files copied to saved/" || fail "16 exactly main.c, util.c, util.h in saved/"
 
 finish

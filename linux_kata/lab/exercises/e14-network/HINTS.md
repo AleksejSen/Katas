@@ -18,3 +18,7 @@
     the same directory.
 13. `getent hosts db.kata.internal`. Where does the answer come from?
 14. `ping -c 3 127.0.0.1`
+15. `curl -I` shows the `301` and its `Location:` header. `curl -L`
+    follows redirects.
+16. `nc -zv HOST 9090-9100`: `-z` only connects, `-v` reports each port
+    (on stderr: add `2>&1` before `grep`).

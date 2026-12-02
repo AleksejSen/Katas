@@ -57,5 +57,9 @@ there is no GRUB. The GRUB tasks use a copy of a real `/etc/default/grub`.
     option) via a new file `/etc/chrony/sources.d/kata.sources`. Load it
     **without restarting** chrony and check that it shows up in the
     source list. (It won't actually sync: that address doesn't exist.)
+18. Which date is the **last day of February 2028**? Let `date` work it
+    out from "the 1st of March minus one day", format `YYYY-MM-DD` → `q18`.
+19. On which **weekday** (full English name, e.g. `Monday`) was
+    `2000-01-01`? → `q19`.
 
 When you are done: `kata check e20`. Stuck? `kata hint e20`.

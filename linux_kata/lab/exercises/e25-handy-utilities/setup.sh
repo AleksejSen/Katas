@@ -74,6 +74,17 @@ cp photos/IMG_0001.jpg photos/copy_of_IMG_0001.jpg
 cp photos/IMG_0001.jpg photos/IMG_0001_backup.jpg
 cp photos/IMG_0003.jpg photos/holiday.jpg
 
+# diff -rq
+mkdir -p site-old/css site-new/css
+echo "<h1>home</h1>" | tee site-old/index.html > site-new/index.html
+echo "body{}"        > site-old/css/style.css
+echo "body{margin:0}" > site-new/css/style.css
+echo "old about"     > site-old/about.html
+echo "contact"       > site-new/contact.html
+
+# numfmt --from
+printf '%s\n' 2G 512M 10K 1 > limits.txt
+
 # timeout
 cat > /usr/local/bin/kata-forever <<'SH'
 #!/bin/sh

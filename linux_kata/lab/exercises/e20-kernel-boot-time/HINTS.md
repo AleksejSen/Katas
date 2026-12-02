@@ -22,3 +22,6 @@
     understands a time zone inside the string, and `TZ` sets the output zone.
 17. The file needs one line: `server ADDRESS iburst`. Then
     `sudo chronyc reload sources` and `chronyc -n sources`.
+18. `date -d` understands relative parts: `date -d '2028-03-01 -1 day' +%F`.
+19. `date -d 2000-01-01 +%A`. Put `LC_ALL=C` in front if your locale is not
+    English.

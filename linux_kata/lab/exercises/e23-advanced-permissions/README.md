@@ -58,4 +58,13 @@ Files: `/srv/e23/` · Answers: `~/answers/e23/` · Users: `alice` (group
     → `q12`, and remove the setuid bit (keep the file). Find out why
     exactly this program is dangerous with setuid.
 
+## Shared directories
+
+13. `/srv/e23/shared/old.txt` still carries ACL entries from a former
+    team. Remove **all** of them in one go, so only the classic
+    owner/group/other permissions are left.
+14. `/srv/e23/shared` is the `ops` team's directory. Give it the group
+    `ops`, and make sure every file created in it **later** gets the
+    group `ops` automatically, whoever creates it.
+
 When you are done: `kata check e23`. Stuck? `kata hint e23`.

@@ -36,6 +36,12 @@ password **`deploy123`**.
    forward** from port **9300** on this machine to app01's `localhost:8300`,
    then fetch `http://localhost:9300/` → `q5`.
 6. Copy `~/practice/e22/notes.txt` into deploy's home directory on app01.
+10. Mirror the directory `~/practice/e22/site/` to `site/` in deploy's
+    home on app01 with **rsync** over ssh (use the `app` alias). app01
+    already has an old copy with a file you deleted locally: the mirror
+    must **delete** it there too. Try a **dry run** first.
+11. You lost `~/.ssh/id_ed25519.pub`. **Recreate** the public key from the
+    private key into `~/.ssh/recovered.pub`.
 
 ## The server side
 

@@ -29,3 +29,8 @@
    arrays keep arguments with spaces intact.
 10. `sum() { local s=0 x; for x in "$@"; do s=$((s + x)); done; echo "$s"; }`.
     Call it: `total=$(sum "$@")`. Average: `$((total / $#))`.
+11. `[[ ! -e $dst || $src -nt $dst ]]`. `-nt` compares modification times;
+    it is also true when DST does not exist, but say it explicitly.
+12. `read -r -t 3 -p "..." answer`. `read` returns non-zero on timeout and
+    at end of input, so add `|| answer=""` (keeps `set -e` scripts alive
+    too). Then a `case` with `[yY]`.

@@ -14,6 +14,10 @@
 10. `export PATH="$PATH:$HOME/practice/e03/bin"`. Make sure the script is
     executable (`ls -l`), and fix it with `chmod +x` if it is not.
 11. `mkcd() { mkdir -p -- "$1" && cd -- "$1"; }`
+12. `type -a` shows every match, not only the first.
+13. A child process only gets **exported** variables. Check with
+    `declare -p COLOR SHAPE` (`-x` means exported).
+14. `readonly NAME=value`. The message goes to **stderr**: `2> file`.
 
 The checker starts a **new** interactive shell, so the settings must be in
 `~/.bashrc`. Test it yourself with `bash -ic 'type lt mkcd; hello-kata'`.

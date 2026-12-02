@@ -24,9 +24,11 @@ cat > $L/memhog <<'EOF'
 import time
 open("/proc/self/comm", "w").write("memhog")   # set the process name
 data = b"\x01" * (60 * 1024 * 1024)   # 60 MiB, really touched
+lock = open("/var/tmp/kata-e13/memhog.lock", "w")   # kept open: visible in /proc/PID/fd
 time.sleep(10**7)
 EOF
 chmod 755 $L/*
+rm -rf /var/tmp/kata-e13 && mkdir -p /var/tmp/kata-e13 && chown e13svc: /var/tmp/kata-e13
 
 for i in 1 2 3; do spawn e13svc $L/reportgen 100000 >/dev/null; done
 spawn e13svc timeout 3600 $L/cruncher >/dev/null      # burns one CPU for at most an hour

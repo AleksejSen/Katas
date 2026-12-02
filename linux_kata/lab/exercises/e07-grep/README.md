@@ -42,4 +42,16 @@ Other files:
 14. Which files in **`/etc`** contain the text `cloud-vm-01`? Save the
     paths, sorted, to `q14`. Hide the permission errors.
 
+More options:
+
+15. `blocklist.txt` lists IP addresses, one per line. Save every line of
+    `server.log` that contains **any** of them to `q15`. Read the patterns
+    from the file, don't type them.
+16. Save the names of the files under `src/` that do **not** contain
+    `TODO`, sorted, to `q16`.
+17. Save every line of `server.log` with `panic` **plus one line before
+    and one line after** it to `q17`.
+18. Save only the **first 2** `WARN` lines of `server.log` to `q18`. grep
+    must stop by itself, no `head`.
+
 When you are done: `kata check e7`. Stuck? `kata hint e7`.

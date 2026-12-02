@@ -20,4 +20,7 @@ echo 3.14.159 > $A/q10
 cat logs/*.log | wc -l > $A/q11             # wc -l logs/*.log shows the same in its "total" line
 timeout 15 tail -f live.log | grep -m1 ALERT  # interactively: tail -f live.log, then Ctrl+C
 echo X9Z4 > $A/q12
+diff -u config.ini.bak config.ini > $A/q13
+(cd downloads && sha256sum -c SHA256SUMS)    # tools.deb: FAILED
+echo tools.deb > $A/q14
 ```

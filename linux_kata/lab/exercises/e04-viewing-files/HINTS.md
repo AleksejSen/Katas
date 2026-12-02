@@ -15,3 +15,6 @@
 11. `wc -l logs/*.log`: look at the last line. `cat logs/*.log | wc -l`
     gives just the number.
 12. `tail -f live.log`, or `tail -f live.log | grep ALERT`.
+13. `diff -u OLD NEW`. The order decides what is `-` and what is `+`.
+14. `cd downloads && sha256sum -c SHA256SUMS`. Add `--quiet` to see only
+    failures.

@@ -29,5 +29,7 @@ check_output q13 L                                                   "13 nina is
 check_output q14 "Kate Karlsson"                                     "14 kate's full name"
 check_output q15 90                                                  "15 kate's maximum password age"
 check_output q16 22                                                  "16 ssh port"
+check_output q17 "$(id -G kate | tr ' ' '\n' | sort -n)"             "17 kate's GIDs"
+check_cmd    q18 '^[[:space:]]*(\(root\)[[:space:]]+)?(NOPASSWD:[[:space:]]*)?/usr/bin/systemctl restart nginx[[:space:]]*$' "18 leo's sudo command"
 
 finish

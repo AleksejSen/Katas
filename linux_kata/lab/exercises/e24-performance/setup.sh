@@ -64,7 +64,15 @@ for p in ("/etc/kata-hunter.conf", os.path.expanduser("~/.kata-hunter.conf"),
 print("fatal: configuration missing", file=sys.stderr)
 sys.exit(1)
 PY
-chmod 755 $L/* /usr/local/bin/kata-hunter
+cat > /usr/local/bin/kata-slow <<'PY'
+#!/usr/bin/env python3
+import time
+with open("/etc/hostname") as f:
+    f.read()
+time.sleep(2)          # "waiting for a lock"
+print("done")
+PY
+chmod 755 $L/* /usr/local/bin/kata-hunter /usr/local/bin/kata-slow
 
 cpu=$(( $(nproc) - 1 ))
 echo $cpu > "$STATE/cpu"

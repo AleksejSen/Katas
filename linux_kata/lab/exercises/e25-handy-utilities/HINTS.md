@@ -27,3 +27,6 @@
 18. Five time fields for "every 5 minutes", then
     `flock -n /var/lock/backup.lock /usr/local/bin/backup.sh`.
     `-n`: give up at once if the lock is taken.
+19. `diff -r` compares directories recursively, `-q` only says *that*
+    files differ.
+20. `numfmt --from=iec < limits.txt`. (`--from=si` would use 1000, not 1024.)

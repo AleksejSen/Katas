@@ -37,6 +37,15 @@ everything else works as with real disks.
    again. Check the file with `findmnt --verify`.
 7. The **UUID** of that filesystem → `q7`.
 
+## Tune and bind
+
+11. ext4 reserves 5 % of the blocks for root. On the `data` filesystem
+    (a pure data disk), lower that to **1 %** while it stays mounted.
+12. Create the directory `/mnt/data/www` and make it **also** visible at
+    `/srv/kata-www` with a **bind mount**, **read-only** there.
+    Writing via `/mnt/data/www` must still work; writing via
+    `/srv/kata-www` must fail.
+
 ## Repair
 
 8. `~/practice/e21/broken.img` contains an ext4 filesystem with errors.

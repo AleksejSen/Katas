@@ -18,3 +18,6 @@
     `sudo tee` or `sudo nano`.
 12-15. `systemctl enable`, `systemctl restart`, `journalctl -u ... -f`,
     `systemctl --failed`.
+16. `apt-mark hold PACKAGE`; `apt-mark showhold` lists held packages.
+17. `logger -t TAG -p FACILITY.LEVEL "message"`. Find it with
+    `journalctl -t backup` (add `-p err` to filter by priority).

@@ -16,3 +16,7 @@
 13. GNU sed: `\U` upper-cases what follows, `\E` stops it.
     `sed -E 's/^([a-z_]+)=/\U\1\E=/'`.
 14. `sed -i 's|http://|https://|g' site/*.html`
+15. One sed command per line in the file, exactly as you would write it
+    between the quotes: `/^\s*#/d` and so on. Then `sed -f cleanup.sed app.conf`.
+16. `find deploy -name '*.conf' -exec sed -i 's/.../.../' {} +`. Run it
+    without `-i` first to see what would change.

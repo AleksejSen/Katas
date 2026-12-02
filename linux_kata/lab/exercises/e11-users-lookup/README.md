@@ -38,5 +38,11 @@ The setup created the groups `e11devs`, `e11ops`, `e11audit` and the users
     password-ageing settings → `q15`.
 16. Which **TCP port** does the service named `ssh` use, according to the
     system's services database? Just the number → `q16`.
+17. kate's groups as **numeric IDs** (GIDs), one per line, sorted
+    numerically → `q17`.
+18. An admin gave **leo** a sudo rule. Which **command** may leo run as
+    root? Ask sudo itself (as yourself, you can list another user's
+    rights), and save the full path of the command with its arguments
+    → `q18`.
 
 When you are done: `kata check e11`. Stuck? `kata hint e11`.

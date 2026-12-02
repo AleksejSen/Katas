@@ -36,6 +36,11 @@ Everything works **without internet access**.
 12. Download `/files/data.tar.gz` into `~/practice/e14/`, together with
     `/files/data.tar.gz.sha256`. **Verify** the checksum and save the
     output of the verification to `q12`.
+15. Fetch `/docs` and save the **body**. The server answers with a
+    **redirect** first: make curl **follow** it → `q15`.
+16. Which TCP ports between **9090 and 9100** on `127.0.0.1` are open?
+    **Scan the range** with `nc` (one command, no loop) and save the open
+    port number(s) → `q16`.
 
 ## Names and reachability
 

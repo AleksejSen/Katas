@@ -34,4 +34,11 @@ printf '%s\n' "junk/a.tmp" "junk/old report.txt" "junk/b.tmp" "junk/draft 2.doc"
 mkdir dirA dirB
 touch dirA/{alpha,beta,gamma,delta,config.yml} dirB/{alpha,gamma,delta,epsilon,config.yaml}
 
+printf '%s\n' mia leo anna tom sara erik > staff-hr.txt
+printf '%s\n' tom ivan sara jonas mia     > staff-it.txt
+
+mkdir src saved
+for f in main.c util.c util.h Makefile notes.txt; do echo "$f" > src/$f; done
+printf '%s\n' src/main.c src/util.c src/util.h > backup.list
+
 give_to_student

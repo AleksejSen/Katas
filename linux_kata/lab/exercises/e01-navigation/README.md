@@ -44,5 +44,11 @@ tree -L 2 ~/practice/e01
    all subdirectories? Hidden files count too. Save the number to `q9`.
 10. Create `~/practice/e01/sandbox/a/b/c` **with one command**, and an empty
     file `here` inside `c`.
+11. **Directory stack.** `cd ~/practice/e01/data`. Then use `pushd` to go
+    to `../srv/app/shared/config`, and `pushd` again to `../logs`. Save the
+    numbered stack (`dirs` with the option that numbers the entries) to
+    `q11`. Then `popd` twice: where are you?
+12. `~/practice/e01/srv/app/current/bin/start` goes through a symlink.
+    Save the **absolute path without any symlinks** of that file to `q12`.
 
 When you are done: `kata check e1`. Stuck? `kata hint e1`.

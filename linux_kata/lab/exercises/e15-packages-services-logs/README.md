@@ -19,6 +19,7 @@ Installing a package needs internet access from the lab container.
 3. The installed **version** of the package `bash` → `q3`.
 4. Which files did the package `cron` install under `/usr/sbin/`? → `q4`.
 5. **Install** the package `figlet`. Then run `figlet hello`.
+16. **Hold** `figlet`, so that upgrades leave it at its current version.
 
 ## Services
 
@@ -41,6 +42,9 @@ Installing a package needs internet access from the lab container.
     is rotated **daily**, keeps **7** old copies, **compresses** them, and
     doesn't complain if the log is **missing** or **empty**. Test it with
     `sudo logrotate -d /etc/logrotate.d/kata-shop`.
+17. Your backup script must write to the system log. Send the message
+    `backup FAILED` with the **tag** `backup` and the **priority**
+    `user.err` with one command, then find it again with `journalctl`.
 
 ## systemd quiz
 

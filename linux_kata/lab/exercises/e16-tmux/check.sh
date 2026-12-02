@@ -56,6 +56,11 @@ code=$(T list-panes -t =shuffle:code -F '#{pane_current_command}')
 T list-windows -t =shuffle -F '#W' | grep -qx build \
     && fail "B7 window build is gone" \
     || pass "B7 window build is gone"
+# B8: vi copy mode, splits in the current directory
+[[ $(T show-options -gwv mode-keys) == vi ]] && pass "B8 mode-keys vi" || fail "B8 mode-keys vi"
+T list-keys -T prefix % | grep -q pane_current_path && T list-keys -T prefix '"' | grep -q pane_current_path \
+    && pass "B8 splits open in the current directory" \
+    || fail "B8 prefix % and prefix \" split with -c \"#{pane_current_path}\""
 
 # Part C: the key pressed after the prefix. Accept "d", "ctrl+b d", "C-b d", "prefix d"
 key() {
@@ -80,5 +85,6 @@ check_cmd q10 '^[[:space:]]*tmux +(ls|list-sessions)[[:space:]]*$'              
 quiz q11 "Q11 pane to its own window" '!'
 quiz q12 "Q12 mark pane"              m
 check_cmd q13 '^[[:space:]]*tmux +(join-pane|joinp|move-pane|movep)( +-[dhvb]+)*( +-s *=?shuffle:build(\.0)?( +-[dhvb]+)* +-t *=?shuffle:code|( +-[dhvb]+)* +-t *=?shuffle:code( +-[dhvb]+)* +-s *=?shuffle:build(\.0)?)( +-[dhvb]+)*[[:space:]]*$' "Q13 join-pane build into code"
+check_cmd q14 '^[[:space:]]*tmux +(new|new-session) +(-A +-s *=?work|-s *=?work +-A|-As *work)[[:space:]]*$' "Q14 attach or create work"
 
 finish

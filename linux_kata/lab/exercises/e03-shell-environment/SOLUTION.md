@@ -13,6 +13,14 @@ source ~/practice/e03/app.env && echo "$PORT" > $A/q6
 type ls > $A/q7                         # ls is aliased to `ls --color=auto'
 ```
 
+```bash
+type -a echo > $A/q12                   # echo is a shell builtin / echo is /usr/bin/echo ...
+COLOR=blue; export SHAPE=round
+bash -c 'echo "$COLOR-$SHAPE"' > $A/q13 # -round: COLOR is a shell variable, not in the environment
+bash -c 'readonly API_URL=https://api.example.com; API_URL=x' 2> $A/q14
+                                        # bash: line 1: API_URL: readonly variable
+```
+
 q7 must be run at your interactive prompt: scripts don't load aliases, so
 there `type ls` says `ls is /usr/bin/ls`.
 

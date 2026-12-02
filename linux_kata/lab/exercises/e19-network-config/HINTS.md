@@ -36,3 +36,7 @@
 11. `ethtool veth-green | grep Speed`
 12. Under `ens3:`: `addresses`, `routes` → `via`, `nameservers` → `addresses`.
 13. `address1=ADDR/PREFIX,GATEWAY` and `dns=` (separated by `;`).
+14. `-w FILE` writes raw packets instead of printing them, `-c 5` stops
+    after 5. Read with `tcpdump -nr FILE` (add `-A` for the payload). The
+    file belongs to root when you capture with sudo: `chown` it or read it
+    with sudo too.

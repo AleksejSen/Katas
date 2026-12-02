@@ -46,5 +46,10 @@ sudo -u student $F -c1 -W1 127.0.0.1 &>/dev/null && pass "10 student can run kat
 check_output q11 "$(getcap -r /usr 2>/dev/null | awk '{print $1}' | sort)"     "11 files with capabilities under /usr"
 check_output q12 /usr/local/bin/kata-find                                      "12 the setuid file in /usr/local"
 [[ -e /usr/local/bin/kata-find && ! -u /usr/local/bin/kata-find ]] && pass "12 setuid bit removed" || fail "12 setuid bit removed (keep the file)"
+# 13-14: shared directory
+[[ -f $S/shared/old.txt && -z $(getfacl -cp $S/shared/old.txt 2>/dev/null | grep -E '^(user|group):[^:]+:|^mask') ]] \
+    && pass "13 old.txt has no ACL entries left" || fail "13 old.txt has no ACL entries left (getfacl shows only owner/group/other)"
+[[ $(stat -c %G $S/shared) == ops ]] && pass "14 shared/ belongs to group ops" || fail "14 shared/ belongs to group ops"
+[[ -g $S/shared ]] && pass "14 setgid bit on shared/" || fail "14 setgid bit on shared/ (new files inherit the group)"
 
 finish

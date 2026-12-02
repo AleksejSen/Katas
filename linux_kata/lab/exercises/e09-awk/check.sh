@@ -16,5 +16,8 @@ check_output q11 "$(awk '{s += $10} END {print s}' access.log)"                 
 check_output q12 "$(awk 'BEGIN {FS = OFS = ","} NR > 1 {$2 = toupper($2); print}' sales.csv)" "12 regions upper-cased"
 check_output q13 "$(awk -F: '$7 == "/bin/bash" {print $1 ":" $6}' /etc/passwd)"       "13 bash users and homes"
 check_output q14 5432                                                                 "14 database port"
+check_output q15 "$(awk -F, 'NR > 1 && NF == 5 && $4 > 20 {print $3, $4}' sales.csv)" "15 sales above the limit"
+check_output q16 "$(awk 'NR > 1 {m[$1] += $6} END {for (u in m) print u, m[u]}' processes.txt | sort)" "16 RSS per user"
+check_output q17 $'front end web server\nfront end web server (spare)\nmain PostgreSQL primary' "17 TSV descriptions"
 
 finish

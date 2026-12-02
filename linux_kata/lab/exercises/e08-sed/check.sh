@@ -33,5 +33,10 @@ else
     fail "14 all .html links use https"
 fi
 grep -q 'http://' site/notes.txt && pass "14 only .html files changed" || fail "14 only .html files changed (notes.txt too?)"
+[[ -f cleanup.sed ]] && pass "15 cleanup.sed exists" || fail "15 cleanup.sed exists"
+check_output q15 "$(grep -vE '^\s*(#|$)' app.conf | sed 's/localhost/db.internal/g')" "15 output of sed -f cleanup.sed"
+n=$(grep -lx 'version=2' $(find deploy -name '*.conf') 2>/dev/null | wc -l)
+[[ $n == 4 ]] && pass "16 all 4 .conf files have version=2" || fail "16 all 4 .conf files have version=2 ($n of 4)"
+grep -q 'version=1' deploy/web/README.txt && pass "16 README.txt untouched" || fail "16 README.txt untouched"
 
 finish

@@ -63,4 +63,12 @@ Practice files: `~/practice/e25/` · Answers: `~/answers/e25/`
     at the same time. Write the **crontab line** that skips a run while
     the previous one still holds a lock → `q18`.
 
+## More comparing and converting
+
+19. `site-old/` and `site-new/` are two versions of a website. With **one**
+    command, list which files **differ** and which exist **only** in one
+    of them (no content, just the summary) → `q19`.
+20. `limits.txt` lists sizes like `2G` and `512M` (binary units). Convert
+    them to plain **bytes** → `q20`.
+
 When you are done: `kata check e25`. Stuck? `kata hint e25`.

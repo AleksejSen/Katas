@@ -26,5 +26,8 @@ check_output q16 "$(column -t -s, employees.csv)"                 "16 employees 
 check_output q17 "$(head -n1 employees.csv; body | sort -t, -k4,4n | head -n5)" "17 header + 5 lowest salaries"
 check_output q18 "$(body | sort -t, -k5,5 | tail -n2 | cut -d, -f1,5)" "18 two newest hires"
 check_output q19 "$(grep '^srv-173,' servers.csv | cut -d, -f10)"   "19 owner of srv-173"
+check_output q20 "$(sort -M months.txt)"                          "20 months in calendar order"
+check_output q21 "$(body | cut -d, -f2 | sort -u | paste -sd,)"     "21 departments on one line"
+check_output q22 "$(body | sort -t, -k2,2 -k4,4nr)"                 "22 by department, then salary high to low"
 
 finish

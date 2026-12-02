@@ -27,3 +27,9 @@
    `systemd-analyze calendar '*:0/15'`. Enable the **timer**, not the service.
 9. `sudo systemctl start kata-cleanup.service`
 10. `systemctl get-default`
+12. Add the three lines under `[Service]` in the drop-in
+    (`sudo systemctl edit kata-quotes` opens it again), then restart.
+    `systemctl show -p NoNewPrivileges,PrivateTmp,RestartUSec kata-quotes`
+    shows what systemd made of them.
+13. `systemctl show -p ControlGroup --value kata-quotes`, or
+    `systemctl status kata-quotes` (the `CGroup:` line).

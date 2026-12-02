@@ -14,5 +14,13 @@ check_output q9  6                               "9 line with the TAB"
 check_output q10 3.14.159                        "10 firmware version"
 check_cmd    q11 "^[[:space:]]*$(cat logs/*.log | wc -l)([[:space:]]+total)?[[:space:]]*$" "11 total lines in logs/*.log"
 check_output q12 X9Z4                            "12 ALERT code from live.log"
+# the --- / +++ headers hold timestamps, so compare them by name only
+if [[ -f $A/q13 ]] && head -n1 "$A/q13" | grep -q '^--- config.ini.bak' && sed -n 2p "$A/q13" | grep -q '^+++ config.ini' \
+    && [[ $(tail -n +3 "$A/q13") == "$(diff -u config.ini.bak config.ini | tail -n +3)" ]]; then
+    pass "13 unified diff, old file first"
+else
+    fail "13 unified diff, old file (config.ini.bak) first"
+fi
+check_output q14 tools.deb                       "14 the corrupt download"
 
 finish

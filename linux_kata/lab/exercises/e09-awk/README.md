@@ -45,5 +45,13 @@ All files are in `~/practice/e09/`.
     exactly `/bin/bash` → `q13`.
 14. `config.ini` has several sections. Print the value of `port` from the
     **`[database]`** section only → `q14`.
+15. Pass a **limit** into awk with `-v limit=20` and print `product qty` for
+    every sale whose qty is **greater than** the limit, in file order →
+    `q15`. (In a script the limit would come from a shell variable:
+    `-v limit="$LIMIT"`.)
+16. From `processes.txt`, the **total memory (RSS, field 6) per user**, as
+    `user total` lines, sorted by user name → `q16`.
+17. `hosts.tsv` is **TAB-separated**, and its description field contains
+    spaces. Print the description (field 3) of every host → `q17`.
 
 When you are done: `kata check e9`. Stuck? `kata hint e9`.

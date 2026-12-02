@@ -45,5 +45,13 @@ All files are in `~/practice/e08/`.
     UPPER case and leave the values alone → `q13`.
 14. **(in place)** Replace `http://` with `https://` in **all** `.html`
     files in `site/`, with one command.
+15. **(print)** Write a sed **script file** `cleanup.sed` with three
+    commands: delete comment lines (`#`, possibly indented), delete blank
+    lines, and replace every `localhost` with `db.internal`. Run it on
+    `app.conf` with `sed -f` → `q15`.
+16. **(in place)** `deploy/` has `.conf` files in several subdirectories.
+    Replace `version=1` with `version=2` in **every** `.conf` file under
+    `deploy/`, at any depth, with **one** `find` command that runs sed.
+    Other files must not change.
 
 When you are done: `kata check e8`. Stuck? `kata hint e8`.

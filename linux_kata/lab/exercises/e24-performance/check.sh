@@ -15,5 +15,9 @@ check_output q7 kata-leaky                                     "7 the process th
 pgrep -x kata-leaky >/dev/null && fail "7 kata-leaky is stopped" || pass "7 kata-leaky is stopped"
 pgrep -x kata-cruncher >/dev/null && pass "7 the other processes still run" || fail "7 the other processes still run (only stop kata-leaky)"
 check_cmd    q8 '^\s*(openat|open|stat|newfstatat|access)\s*$' "8 the syscall that showed the config path"
+pid=$(pgrep -x kata-writer | head -n1)
+[[ -n $pid && $(taskset -pc "$pid" 2>/dev/null | awk -F': ' '{print $2}') == 0 ]] \
+    && pass "9 kata-writer is pinned to core 0" || fail "9 kata-writer is pinned to core 0"
+check_cmd    q10 '^\s*(clock_nanosleep|nanosleep)\s*$'          "10 the slow system call"
 
 finish

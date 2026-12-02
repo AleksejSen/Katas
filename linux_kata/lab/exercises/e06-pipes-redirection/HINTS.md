@@ -19,3 +19,7 @@
 14. `mkdir -p gen` and `touch gen/server{01..12}.log` (or
     `seq -f 'gen/server%02g.log' 1 12 | xargs touch`). Sum: `seq -s+ 1 250 | bc`
     or `seq 250 | awk '{s += $1} END {print s}'`.
+15. `comm` needs sorted input: `comm -12 <(sort staff-hr.txt) <(sort staff-it.txt)`.
+    `-12` hides the "only in 1" and "only in 2" columns.
+16. `xargs -I{} cp {} saved/ < backup.list`. `-I{}` runs one command per
+    line and puts the line where `{}` is.

@@ -21,6 +21,11 @@ ps -o rss= -C memhog                             > $A/q13
 sudo renice -n 15 -p "$(pgrep -x cruncher)"      # 14
 sudo pkill -x reportgen                          # 15 (SIGTERM is the default)
 pgrep -x reportgen || echo "all gone"
+sudo kill -STOP "$(pgrep -x cruncher)"           # 16
+ps -o stat= -C cruncher                          > $A/q16   # T
+sudo kill -CONT "$(pgrep -x cruncher)"
+sudo ls -l /proc/"$(pgrep -x memhog)"/fd         # 17: ... -> /var/tmp/kata-e13/memhog.lock
+echo /var/tmp/kata-e13/memhog.lock               > $A/q17
 ```
 
 Note: q12 is checked against the number of `e13svc` processes at check time,

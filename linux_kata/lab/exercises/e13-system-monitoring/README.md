@@ -40,6 +40,10 @@ The setup started several processes as the user `e13svc`: `reportgen`
 
 14. **Lower the priority** of `cruncher` to nice value **15**.
 15. **Stop** all `reportgen` processes **gracefully** (SIGTERM, not SIGKILL).
+16. **Pause** `cruncher` without killing it. Save the **STAT** letter(s)
+    `ps` shows for it while it is paused to `q16`. Then let it **continue**.
+17. `memhog` keeps a file open under `/var/tmp`. Find it through
+    `/proc/PID/fd` and save its full path to `q17`.
 
 They belong to another user, so you need `sudo`.
 

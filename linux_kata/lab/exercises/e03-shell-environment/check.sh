@@ -16,6 +16,10 @@ check_cmd    q4 '^(/usr)?/s?bin/useradd$'                         "4 path of use
 check_output q5 2                                                 "5 exit code of ls /nonexistent"
 check_output q6 8123                                              "6 PORT from app.env"
 check_cmd    q7 'alias'                                           "7 ls is an alias"
+check_cmd    q12 'builtin'                                         "12 echo as a builtin"
+check_cmd    q12 '/bin/echo'                                       "12 echo as a program"
+check_output q13 -round                                           "13 only the exported variable reaches the child"
+check_cmd    q14 'readonly variable'                              "14 readonly error message"
 
 [[ $(as_student_i 'alias lt') == *"ls -ltr"* ]] && pass "8 alias lt in ~/.bashrc" || fail "8 alias lt='ls -ltr' in ~/.bashrc"
 [[ $(as_student_i 'printenv KATA_ENV') == practice ]] && pass "9 KATA_ENV exported" || fail "9 KATA_ENV=practice exported from ~/.bashrc"

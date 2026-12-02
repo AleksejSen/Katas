@@ -13,6 +13,10 @@ pgrep -u student -fx 'sleep 4242' >/dev/null \
     && pass "B3 sleep 4242 runs in the background" \
     || fail "B3 sleep 4242 runs in the background"
 
+as_student_i() { su - student -c "bash -ic '$1' 2>/dev/null" 2>/dev/null | tail -n1; }
+[[ $(as_student_i 'echo "$HISTSIZE"') == 10000 ]] && pass "B4 HISTSIZE=10000" || fail "B4 HISTSIZE=10000 in ~/.bashrc"
+[[ -n $(as_student_i 'echo "$HISTTIMEFORMAT"') ]] && pass "B4 HISTTIMEFORMAT set" || fail "B4 HISTTIMEFORMAT set in ~/.bashrc"
+
 # Accept ctrl+a, Ctrl-A, ^A, C-a, control a ...
 key() {
     tr 'A-Z' 'a-z' < "$1" | norm | head -n1 \
@@ -34,5 +38,6 @@ quiz q5 "Q5 search history"        ctrl+r
 quiz q6 "Q6 last argument"         '!$' 'alt+.'
 quiz q7 "Q7 suspend"               ctrl+z
 quiz q8 "Q8 EOF / logout"          ctrl+d
+quiz q9 "Q9 previous command"      '!!'
 
 finish

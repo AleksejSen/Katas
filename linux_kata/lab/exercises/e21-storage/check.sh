@@ -36,6 +36,17 @@ read -r f_src f_mp f_type f_opts f_dump f_pass <<< "$line"
 findmnt --verify --tab-file /etc/fstab 2>&1 | grep -A3 '^/mnt/data$' | grep -q '\[E\]' && fail "6 findmnt --verify finds no errors" || pass "6 findmnt --verify finds no errors"
 check_output q7 "$uuid"                                                 "7 UUID of the filesystem"
 
+if [[ -n $dev ]]; then
+    blocks=$(tune2fs -l "$dev" 2>/dev/null | awk -F: '/^Block count/ {gsub(/ /, "", $2); print $2}')
+    res=$(tune2fs -l "$dev" 2>/dev/null | awk -F: '/^Reserved block count/ {gsub(/ /, "", $2); print $2}')
+    [[ -n $blocks && -n $res ]] && (( res * 100 / blocks == 1 )) && pass "11 1 % reserved blocks" || fail "11 1 % reserved blocks (tune2fs -m)"
+else
+    fail "11 1 % reserved blocks (disk2.img not attached)"
+fi
+[[ $(findmnt -no FSROOT /srv/kata-www 2>/dev/null) == /www && $(findmnt -no SOURCE /srv/kata-www 2>/dev/null) == "$dev"* ]] \
+    && pass "12 /mnt/data/www bind-mounted on /srv/kata-www" || fail "12 /mnt/data/www bind-mounted on /srv/kata-www"
+[[ ,$(findmnt -no OPTIONS /srv/kata-www 2>/dev/null), == *,ro,* ]] && pass "12 /srv/kata-www is read-only" || fail "12 /srv/kata-www is read-only"
+[[ ,$(findmnt -no OPTIONS /mnt/data 2>/dev/null), == *,rw,* ]] && pass "12 /mnt/data is still writable" || fail "12 /mnt/data is still writable"
 e2fsck -fn $P/broken.img &>/dev/null && pass "8 broken.img is clean" || fail "8 broken.img is clean (e2fsck -fn)"
 
 # 9-10: LVM

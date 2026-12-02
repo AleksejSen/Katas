@@ -35,5 +35,11 @@ look like `project/logs/app.log`. Save path lists **sorted** (`| sort`).
     `SECRET`? Combine `find` with `grep` → `q14`.
 15. The **3 largest files** as `size path` lines (size in bytes), largest
     first → `q15`.
+16. The **regular files directly inside** `project/`, not in any
+    subdirectory → `q16`.
+17. All `.py` files, but **skip** the third-party code under
+    `project/vendor` completely: `find` must not even descend into it
+    → `q17`.
+18. All files with the **setuid** bit → `q18`.
 
 When you are done: `kata check e10`. Stuck? `kata hint e10`.

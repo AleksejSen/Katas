@@ -302,6 +302,23 @@ expect {
 }
 EXP
 
+# 14 --------------------------------------------------------------
+cat > tally.sh <<'SH'
+#!/usr/bin/env bash
+# tally.sh FILE - count lines and ERROR lines with while read
+(( $# == 1 )) || { echo "usage: tally.sh FILE" >&2; exit 2; }
+[[ -r $1 && -f $1 ]] || { echo "error: cannot read $1" >&2; exit 1; }
+lines=0 errors=0
+# `cat "$1" | while ...` runs the loop in a subshell: its counters vanish
+# when the pipe ends. A redirection keeps the loop in this shell.
+# `|| [[ -n $line ]]` also counts a last line without a newline.
+while IFS= read -r line || [[ -n $line ]]; do
+    lines=$((lines + 1))
+    [[ $line == *ERROR* ]] && errors=$((errors + 1))
+done < "$1"
+echo "lines=$lines errors=$errors"
+SH
+
 chmod 755 ./*.sh unlock.exp
 ./topusers.sh auth.log; ./table.sh hosts.csv; ./mkconf.sh shop 8080 prod; ./url.sh https://example.com:8443/api
 ./count.sh logs-tree; ./app.sh; ./diffdirs.sh release-1.0 release-1.1; ./safe-count.sh auth.log failed

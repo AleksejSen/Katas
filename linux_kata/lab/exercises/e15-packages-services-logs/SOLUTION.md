@@ -9,6 +9,8 @@ dpkg-query -W -f='${Version}\n' bash                    > $A/q3
 dpkg -L cron | grep '^/usr/sbin/'                       > $A/q4
 sudo apt-get update -qq && sudo apt-get install -y -qq figlet >/dev/null   # 5
 figlet hello
+sudo apt-mark hold figlet                               # 16
+apt-mark showhold
 
 sudo systemctl start cron                               # 6
 systemctl status cron
@@ -31,6 +33,8 @@ sudo tee /etc/logrotate.d/kata-shop > /dev/null <<'EOF'
 }
 EOF
 sudo logrotate -d /etc/logrotate.d/kata-shop
+logger -t backup -p user.err "backup FAILED"            # 17
+journalctl -t backup -p err --since "5 min ago"
 
 echo 'sudo systemctl enable nginx'   > $A/q12
 echo 'sudo systemctl restart nginx'  > $A/q13

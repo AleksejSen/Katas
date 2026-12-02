@@ -18,6 +18,10 @@ grep -rl TODO src | sort                      > $A/q11
 grep -rni --include='*.py' password src       > $A/q12
 grep -cE '" 5[0-9]{2} ' access.log            > $A/q13
 grep -rl cloud-vm-01 /etc 2>/dev/null | sort  > $A/q14
+grep -Ff blocklist.txt server.log             > $A/q15
+grep -rL TODO src | sort                      > $A/q16
+grep -C 1 panic server.log                    > $A/q17
+grep -m 2 WARN server.log                     > $A/q18
 ```
 
 For q8, try `grep '[cache.*]' server.log | wc -l`. The brackets make a
