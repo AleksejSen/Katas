@@ -1,0 +1,15 @@
+#!/bin/sh
+# Container entrypoint: prepare what systemd and the storage exercises need,
+# then hand PID 1 over to systemd.
+
+# Docker mounts the cgroup tree read-only; systemd has to manage it.
+mount -o remount,rw /sys/fs/cgroup
+
+# Loop device nodes (udev would create these on a real machine). Access is
+# limited to the loop major (7) by lab.sh.
+for i in $(seq 0 63); do
+    [ -e /dev/loop$i ] || mknod -m 660 /dev/loop$i b 7 $i
+done
+chgrp disk /dev/loop* 2>/dev/null
+
+exec /sbin/init

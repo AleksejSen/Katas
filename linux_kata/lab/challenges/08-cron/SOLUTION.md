@@ -1,8 +1,8 @@
 # Solution: cron
 
 ```bash
-# 1. start cron
-sudo service cron start
+# 1. start cron (now and at boot)
+sudo systemctl enable --now cron
 pgrep -a cron
 
 # 2 + 3. student's crontab (non-interactive version of `crontab -e`)

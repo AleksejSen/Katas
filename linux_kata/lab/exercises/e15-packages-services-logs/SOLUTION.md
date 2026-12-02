@@ -10,8 +10,8 @@ dpkg -L cron | grep '^/usr/sbin/'                       > $A/q4
 sudo apt-get update -qq && sudo apt-get install -y -qq figlet >/dev/null   # 5
 figlet hello
 
-sudo service cron start                                 # 6
-service cron status
+sudo systemctl start cron                               # 6
+systemctl status cron
 
 sudo grep -c 'Failed password' /var/log/kata-auth.log  > $A/q7
 sudo grep 'Failed password' /var/log/kata-auth.log | grep -oE 'from [0-9.]+' \

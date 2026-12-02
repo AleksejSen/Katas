@@ -4,14 +4,15 @@ This directory contains comprehensive Linux command line exercises to help you m
 
 ## 🐳 Hands-on Lab (Docker)
 
-Everything happens in `lab/`, a disposable "cloud VM" in Docker. You can't
-break your own machine there.
+Everything happens in `lab/`, a disposable "cloud VM" in Docker. Files,
+users, services and the network there are separate from your own machine.
+It shares only your kernel (see `lab/README.md`).
 
 ```bash
 cd lab && ./lab.sh     # then: kata list / kata start e0 / kata learn e0
 ```
 
-**Exercises** (`e00`-`e16`) are drills, one tool family each. Every
+**Exercises** (`e00`-`e25`) are drills, one tool family each. Every
 exercise has:
 
 - `LEARN.md`: a thorough guide to the commands, with examples and a cheat sheet
@@ -26,14 +27,18 @@ exercise has:
 | e03 | shell environment: compgen, type, PATH, aliases | e11 | account lookups: getent, compgen, id |
 | e04 | viewing files: cat, less, head, tail, wc | e12 | archives: tar, gzip, xz, zip |
 | e05 | cut, sort, uniq, tr, paste, column | e13 | system monitoring: ps, free, df, du, renice |
-| e06 | pipes, redirection, tee, xargs | e14 | networking: ip, ss, curl, nc, DNS |
+| e06 | pipes, redirection, tee, xargs, seq | e14 | networking: ip, ss, curl, nc, DNS |
 | e07 | grep and regular expressions | e15 | packages, services and logs |
-| | | e16 | tmux: sessions, windows, panes |
+| e16 | tmux: sessions, windows, panes | e17 | systemd: units, drop-ins, timers |
+| e18 | journalctl and dmesg | e19 | network config: namespaces, tcpdump, nftables |
+| e20 | kernel, boot (GRUB), time and NTP | e21 | storage: partitions, mkfs, fstab, LVM |
+| e22 | SSH: keys, config, tunnels, sshd | e23 | sudoers, ACLs, umask, chattr, capabilities |
+| e24 | performance: vmstat, pidstat, strace | e25 | handy utilities: diff/patch, dd, flock ... |
 
-**Challenges** (`01`-`10`) are realistic incidents that combine the tools:
+**Challenges** (`01`-`11`) are realistic incidents that combine the tools:
 users/groups, permissions, finding big files, log analysis, resource-hogging
-processes, open ports, disk-full incidents, cron, backups and a security
-audit.
+processes, open ports, disk-full incidents, cron, backups, a security
+audit and a crash-looping systemd service.
 
 See [lab/README.md](lab/README.md) for details.
 
@@ -55,7 +60,8 @@ Comprehensive reference documentation is available in the `reference/` folder:
 
 ## Prerequisites
 
-- Docker (the lab runs Ubuntu 24.04 in a container)
+- Docker (the lab runs Ubuntu 24.04 with systemd in a container; see
+  `lab/README.md` for the capabilities it gets)
 - Terminal access
 
 ## Tips for Success

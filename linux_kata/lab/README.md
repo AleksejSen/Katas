@@ -3,18 +3,22 @@
 Practice on a disposable Ubuntu 24.04 machine called `cloud-vm-01`. There
 are two tracks:
 
-- **Exercises** (`e00`-`e16`): one tool family each (navigation, cut/sort,
-  grep, awk, find, getent/compgen, networking ...). Each one comes with a
-  thorough guide to the commands and **practice files** to work on.
-- **Challenges** (`01`-`10`): realistic incidents that combine those tools.
+- **Exercises** (`e00`-`e25`): one tool family each (navigation, cut/sort,
+  grep, awk, find, networking, systemd, storage, ssh ...). Each one comes
+  with a thorough guide to the commands and **practice files** to work on.
+- **Challenges** (`01`-`11`): realistic incidents that combine those tools.
+
+The machine runs **systemd** as PID 1, like a real server, so services,
+timers and the journal work for real.
 
 Each challenge **builds a live scenario**: runaway processes,
 a backdoor on an open port, a disk full of deleted-but-open logs, malicious
 cron jobs. You solve it with real commands, and `kata check` verifies the
 machine's state.
 
-Nothing you do in the lab touches your own computer. Break it freely and
-reset it in seconds.
+Files, users, services and the network in the lab are separate from your
+own computer. Break them freely and reset in seconds. The one thing it
+shares is the **kernel** (see "How it works").
 
 ## Quick start
 
@@ -52,7 +56,7 @@ checked by inspecting the machine. You have passwordless
 | e03 | Shell environment | `compgen -c/-b/-a/-u/-g`, `type`, `command -v`, variables, `export`, `PATH`, `$?`, aliases, functions, `~/.bashrc`, `source` |
 | e04 | Viewing files | `cat -A`, `less`, `head`, `tail -n +N`, `tail -f`, `sed -n 'a,bp'`, `wc`, `tac`, `strings` |
 | e05 | Columns and counting | `cut`, `sort -t -k -n -h -V -u`, `uniq -c/-d`, `tr`, `paste`, `column`, `head`/`tail` on sorted data, `less -S`, sum with `paste -sd+ \| bc` |
-| e06 | Pipes and redirection | `>`, `>>`, `2>`, `2>&1`, `/dev/null`, here-docs, `<<<`, `tee`, `sudo tee`, `xargs -0`, `<(...)`, `pipefail` |
+| e06 | Pipes and redirection | `>`, `>>`, `2>`, `2>&1`, `/dev/null`, here-docs, `<<<`, `tee`, `sudo tee`, `xargs -0`, `<(...)`, `pipefail`, generating input: `seq`, `{1..10}`, `printf`, `yes`, `shuf` |
 | e07 | grep | `-i -v -c -n -w -o -A -r -l --include -F -E`, regular expressions, IPs/e-mails |
 | e08 | sed | `s///g`, `-n p`, `d`, `a`/`i`, addresses and ranges, capture groups, `-i.bak` |
 | e09 | awk | fields, `-F`, patterns, `BEGIN`/`END`, sums, arrays, `!seen[$0]++`, `printf`, `toupper` |
@@ -63,8 +67,17 @@ checked by inspecting the machine. You have passwordless
 | e14 | Networking | `ip addr/link/route`, `/etc/resolv.conf`, `ss -tlnp`, `curl -I/-w/-d/-O`, `nc`, `sha256sum -c`, `getent hosts`, `ping` |
 | e15 | Packages, services, logs | `dpkg -l/-S/-L`, `apt install`, `service`, `zcat -f`/`zgrep`, logrotate, `systemctl`/`journalctl` |
 | e16 | tmux | sessions (`new -s`, `attach -t`, `ls`, `kill-session`), detach, windows, panes, moving panes (`break-pane`, `join-pane`), copy mode, `capture-pane`, `send-keys`, `~/.tmux.conf` |
+| e17 | systemd | unit files, `enable --now`, `User=`, `Restart=`, drop-ins (`systemctl edit`), exit statuses, `mask`, timers (`OnCalendar=`, `Persistent=`), targets |
+| e18 | Journal and kernel log | `journalctl -u/-t/-p/-k/-b/--since/-o cat/-o json`, custom fields, `logger`, `systemd-cat`, journald drop-ins, `dmesg -T/-w/--level/-F`, OOM and I/O errors |
+| e19 | Network configuration | `ip link/addr/route add`, dummy, bridge, veth, network namespaces, `tcpdump`, `nft` tables/chains/rules, `/etc/nftables.conf`, `ethtool`, netplan, nmcli |
+| e20 | Kernel, boot and time | `uname`, `/proc/cmdline`, `lsmod`, `sysctl` + `/etc/sysctl.d`, `/proc`, `/sys`, `systemd-analyze`, GRUB, rescue boot, `timedatectl`, `date -d`, `TZ=`, chrony |
+| e21 | Storage | `lsblk`, `blkid`, `findmnt`, GPT with `sfdisk`/`fdisk`/`parted`, loop devices, `mkfs`, `mount`, `/etc/fstab` by UUID, `e2fsck`, LVM (`pvcreate`, `vgcreate`, `lvcreate`, `lvextend -r`) |
+| e22 | SSH | `ssh-keygen`, `ssh-copy-id`, `~/.ssh/config`, `known_hosts`, `-L` tunnels, `scp`, `ssh-agent`, `sshd_config.d` hardening, `sshd -t/-T` |
+| e23 | Advanced permissions | `sudoers.d` + `visudo`, `sudo -l -U`, shell escapes, ACLs (`setfacl`, mask, default ACLs), `umask`, `chattr +i/+a`, `setcap`/`getcap`, setuid audit |
+| e24 | Performance | `vmstat`, `mpstat`, `iostat`, `pidstat -u/-d/-r`, `lsof`, `strace -p/-e/-c`, `ss` SYN-SENT, `taskset`, `sar` |
+| e25 | Handy utilities | `basename`, `dirname`, `realpath`, `mktemp`, `diff -u`, `patch`, `cmp`, `comm`, `split`, `dd`, `xxd`, `base64`, `numfmt`, `iconv`, `envsubst`, `timeout`, `watch`, duplicates by checksum, `flock` |
 
-Suggested order: e00 → e16, then the challenges.
+Suggested order: e00 → e25, then the challenges.
 
 ## Challenges
 
@@ -80,8 +93,9 @@ Suggested order: e00 → e16, then the challenges.
 | 08 | Cron | crontab syntax, `crontab -e/-l/-u`, `/etc/cron.d`, removing malicious persistence |
 | 09 | Backups | `tar` (create/list/extract one file/exclude), `gzip`/`zcat`/`zgrep`, `rsync --delete` |
 | 10 | Security audit | `grep -r --include`, `sed -i`, `xargs`, `find -mtime/-perm -4000/-nouser`, `/etc/passwd` |
+| 11 | Crashing service | `systemctl status`, start limits, `reset-failed`, `journalctl -u`, permissions for a service user, `ss -tlnp`, `enable` |
 
-Suggested order: 01 → 10. Challenges are independent, so you can jump around.
+Suggested order: 01 → 11. Challenges are independent, so you can jump around.
 
 ## Managing the lab
 
@@ -102,6 +116,7 @@ lab/
 ├── Dockerfile          Ubuntu 24.04 + admin tools, user "student" with sudo
 ├── lab.sh              build / run / shell helper
 ├── bin/kata            the runner (installed in /usr/local/bin)
+├── bin/lab-init        container entrypoint: prepares cgroups and loop devices, starts systemd
 ├── exercises/          mounted read-only at /kata/exercises
 │   ├── lib.sh          exercise helpers (builds on challenges/lib.sh)
 │   └── eNN-name/       same six files as a challenge, plus an optional
@@ -117,14 +132,36 @@ lab/
         └── check.sh    verifies the result (runs as root)
 ```
 
-The container runs with `--init` (so background "services" keep running and
-get reaped), `SYS_PTRACE` (so `lsof`/`ss -p` can see other users'
-processes, as on a real VM) and `SYS_NICE` (so root can `renice` them). There is no systemd, so use `service cron start`
-rather than `systemctl`.
+The container runs **systemd as PID 1** (`bin/lab-init` remounts the
+cgroup tree writable, then starts `/sbin/init`). It is **not**
+`--privileged`, but it gets the extra capabilities a real admin needs:
+
+| Flag | Why |
+|---|---|
+| `SYS_ADMIN`, no AppArmor profile, `--cgroupns=private` | systemd manages its own cgroups; `mount` works |
+| `SYS_PTRACE` | `lsof`, `ss -p`, `strace` on other users' processes |
+| `SYS_NICE` | `renice` other users' processes |
+| `NET_ADMIN`, `NET_RAW` | interfaces, routes, namespaces, nftables, tcpdump: all inside the container's own network namespace |
+| `SYSLOG` | `dmesg` |
+| `LINUX_IMMUTABLE` | `chattr +i/+a` |
+| `SYS_RESOURCE`, `IPC_LOCK` | online filesystem resize, LVM |
+| `/dev/loop-control` + block major 7 | loop devices for the storage exercise |
+| `/dev/mapper/control` + device-mapper major | LVM, **only** if your computer has no device-mapper volumes (LVM/LUKS) of its own |
+
+What that means for your computer: a container shares the host's
+**kernel**. `dmesg` shows your computer's kernel log, `lsmod` its modules,
+and root in the lab could change kernel-wide settings (it can remount
+`/proc/sys` writable) or clear the kernel log. Loop devices and LVM
+volumes are kernel objects too: `./lab.sh down` and `reset` release them
+first (each exercise's `cleanup.sh`). Files, users, services and the
+network inside the lab are separate from your machine, as before.
+
+To run a second, throw-away copy next to your lab (e.g. to test changes):
+`LAB_NAME=kata-test ./lab.sh up`.
 
 ### Adding an exercise
 
-Create `exercises/e17-something/ with the same six files. Scripts start
+Create `exercises/e26-something/` with the same six files. Scripts start
 with `source "$(dirname "$0")/../lib.sh"`. `fresh_dirs` creates
 `$P` (`~/practice/eNN`) and `$A` (`~/answers/eNN`), and `give_to_student`
 hands them to the student. In `check.sh`, use `check_output qN EXPECTED

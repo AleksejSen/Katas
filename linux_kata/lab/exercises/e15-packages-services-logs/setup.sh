@@ -2,7 +2,7 @@
 source "$(dirname "$0")/../lib.sh"
 
 fresh_dirs
-service cron stop &>/dev/null || true
+systemctl stop cron &>/dev/null || true
 pkill -x cron 2>/dev/null || true
 rm -f /etc/logrotate.d/kata-shop
 dpkg -s figlet &>/dev/null && apt-get remove -y -qq figlet >/dev/null 2>&1

@@ -1,6 +1,6 @@
 # Hints: cron
 
-- `sudo service cron start`, then `service cron status` / `pgrep -a cron`.
+- `sudo systemctl enable --now cron`, then `systemctl status cron` / `pgrep -a cron`.
 - `crontab -e` edits your crontab. Format: `minute hour day-of-month month day-of-week command`.
 - Weekdays: day-of-week `1-5`. Every 5 minutes: `*/5` in the minute field.
 - Files in `/etc/cron.d/` have an **extra field**: the user, between the

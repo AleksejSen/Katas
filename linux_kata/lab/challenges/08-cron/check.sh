@@ -5,6 +5,7 @@ source "$(dirname "$0")/../lib.sh"
 clean() { grep -vE '^\s*(#|$)' | tr -s ' \t' ' '; }
 
 pgrep -x cron >/dev/null && pass "cron daemon is running" || fail "cron daemon is running"
+[[ $(systemctl is-enabled cron 2>/dev/null) == enabled ]] && pass "cron starts at boot" || fail "cron starts at boot (enabled)"
 
 st=$(crontab -l -u student 2>/dev/null | clean)
 grep -qE '^30 2 \* \* \* /opt/scripts/backup\.sh' <<<"$st" \

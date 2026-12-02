@@ -15,3 +15,7 @@
 11. `echo $?` right after the pipeline. Then `set -o pipefail` and run it
     again.
 12. `bc <<< '2^20'`
+13. `seq FIRST STEP LAST` with a negative step, and `-s,` for the separator.
+14. `mkdir -p gen` and `touch gen/server{01..12}.log` (or
+    `seq -f 'gen/server%02g.log' 1 12 | xargs touch`). Sum: `seq -s+ 1 250 | bc`
+    or `seq 250 | awk '{s += $1} END {print s}'`.

@@ -1,0 +1,19 @@
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │  bash-lab  ·  Bash Kata Lab                                            │
+  │                                                                        │
+  │  There are two kinds of tasks:                                         │
+  │    EXERCISES   e1 ... e12   learn one part of bash step by step        │
+  │    CHALLENGES  1 ... 3      real scripts, use what you learned         │
+  │  Do the exercises first, in order, starting with e1.                   │
+  │                                                                        │
+  │                         exercise e1         challenge 1                │
+  │  set up + show task     kata start e1       kata start 1               │
+  │  read the guide         kata learn e1       kata learn 1               │
+  │  get hints              kata hint e1        kata hint 1                │
+  │  check your work        kata check e1       kata check 1               │
+  │  show the solution      kata solution e1    kata solution 1            │
+  │                                                                        │
+  │  kata list   all exercises and challenges, with your progress          │
+  │                                                                        │
+  │  Scripts: ~/practice/eN/  ·  answers: ~/answers/  ·  you have sudo     │
+  └────────────────────────────────────────────────────────────────────────┘

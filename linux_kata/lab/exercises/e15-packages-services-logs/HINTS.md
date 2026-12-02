@@ -6,7 +6,7 @@
 4. `dpkg -L cron | grep '^/usr/sbin/'`
 5. `sudo apt update` first, because the package lists are empty in a fresh
    container. Then `sudo apt install -y figlet`.
-6. `sudo service cron start`, then `service cron status`.
+6. `sudo systemctl start cron`, then `systemctl status cron`.
 7. `sudo grep -c 'Failed password' /var/log/kata-auth.log`
 8. `grep -oE 'from [0-9.]+'`, then the top-N pattern. Save only the IP.
 9. `zcat -f /var/log/kata-shop/app.log* | grep -c ERROR`. Plain `cat` would

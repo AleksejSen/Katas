@@ -7,8 +7,8 @@ without breaking the legitimate jobs.
 
 ### Part A: schedule jobs
 
-1. Make sure the **cron daemon is running** (no systemd in this lab; use
-   `service`).
+1. Make sure the **cron daemon is running**, and that it starts at boot
+   (the service is called `cron`).
 
 2. As **your own user** (`student`), schedule `/opt/scripts/backup.sh` to run
    **every day at 02:30**.

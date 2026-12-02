@@ -104,7 +104,7 @@ WantedBy=multi-user.target
 
 Then: `sudo systemctl daemon-reload && sudo systemctl enable --now shop`.
 
-### Without systemd (containers, old systems)
+### Without systemd (most containers, old systems)
 
 ```bash
 service --status-all             # [ + ] running, [ - ] stopped

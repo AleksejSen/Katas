@@ -148,9 +148,9 @@ Prevent overlapping runs of slow jobs:
 ## 5. Is cron running? Did my job run?
 
 ```bash
-service cron status          # SysV / this lab (Debian name: cron, RHEL: crond)
-sudo service cron start
-systemctl status cron        # on systemd machines
+systemctl status cron        # Debian name: cron, RHEL: crond
+sudo systemctl enable --now cron
+service cron status          # old SysV style (also works on systemd machines)
 pgrep -a cron
 
 grep CRON /var/log/syslog    # Debian/Ubuntu (if rsyslog runs)

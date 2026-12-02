@@ -31,5 +31,9 @@ gone=0; for f in "a.tmp" "b.tmp" "c.tmp" "old report.txt" "draft 2.doc"; do [[ -
 check_output q10 "$(diff <(ls dirA) <(ls dirB))"           "10 diff of the two listings"
 check_output q11 $'0\n1'                                   "11 exit status without / with pipefail"
 check_output q12 1048576                                   "12 2^20 via a here-string"
+check_output q13 10,8,6,4,2,0                              "13 seq counting down, comma-separated"
+[[ $(ls gen 2>/dev/null) == "$(printf 'server%02d.log\n' {1..12})" ]] \
+    && pass "14 gen/server01.log ... server12.log" || fail "14 gen/server01.log ... server12.log (exactly these 12 files)"
+check_output q14 31375                                     "14 sum of 1..250"
 
 finish

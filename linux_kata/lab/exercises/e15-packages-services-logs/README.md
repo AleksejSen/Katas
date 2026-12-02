@@ -22,8 +22,8 @@ Installing a package needs internet access from the lab container.
 
 ## Services
 
-6. Make sure the **cron** service is **running**. (This container has no
-   systemd, so use `service`. See LEARN for the `systemctl` equivalents.)
+6. Make sure the **cron** service is **running** (`systemctl`, see LEARN).
+   e17 goes much deeper into systemd.
 
 ## Logs
 

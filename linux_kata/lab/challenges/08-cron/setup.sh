@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../lib.sh"
 
-service cron stop &>/dev/null || true
+systemctl disable --now cron &>/dev/null || true
 ensure_user appsvc
 mkdir -p /opt/scripts
 for s in backup report healthcheck; do

@@ -48,6 +48,8 @@ sed 's#/var/www#/srv/www#g' f
 | `\&`, `\/` | a literal `&` or `/` |
 
 ```bash
+sed -E 's/.*/\U&/' lines.txt                  # Everything to upper
+sed -E 's/.*/\L&/' lines.txt                  # Everything to lover
 sed -E 's/^([^,]+), (.+)$/\2 \1/' names.txt   # "Torvalds, Linus" -> "Linus Torvalds"
 sed -E 's/([0-9]+)ms/\1 ms/g' f               # 12ms -> 12 ms
 sed 's/^debug = true/# &/' f                  # comment out a line (& = the matched text)

@@ -48,4 +48,13 @@ Run everything from `~/practice/e06/`.
 12. Use a **here-string** (`<<<`) to feed `2^20` into `bc` and save the
     result to `q12`.
 
+## Generating input
+
+13. With `seq`, print the numbers from **10 down to 0 in steps of 2**, all
+    on **one line** separated by **commas** (`10,8,...,0`) → `q13`.
+14. Create the files `server01.log` ... `server12.log` (zero-padded, 12
+    files) in `~/practice/e06/gen/` with a **single** command. Then save the
+    **sum** of the numbers 1 to 250 (computed with `seq` and `bc`, or
+    `seq` and `awk`) → `q14`.
+
 When you are done: `kata check e6`. Stuck? `kata hint e6`.

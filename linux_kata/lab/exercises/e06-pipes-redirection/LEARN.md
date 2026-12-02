@@ -191,6 +191,50 @@ exec 3> file; echo hi >&3; exec 3>&-   # open FD 3, write to it, close it
 mkfifo /tmp/pipe                   # a named pipe: a pipe with a name in the filesystem
 ```
 
+## 9. Generating input: `seq`, ranges, `printf`, `yes`
+
+Often you need a stream of numbers or test lines to feed into a pipe or a
+loop. Don't type them, generate them.
+
+```bash
+seq 5                      # 1 2 3 4 5, one per line
+seq 3 7                    # 3 .. 7
+seq 0 5 20                 # FIRST STEP LAST: 0 5 10 15 20
+seq 10 -2 1                # counting down: 10 8 6 4 2
+seq -w 1 10                # equal width, zero-padded: 01 02 ... 10
+seq -f 'host%03g' 1 3      # printf-style format: host001 host002 host003
+seq -s, 1 5                # separator instead of newline: 1,2,3,4,5
+seq -s+ 1 100 | bc         # sum 1..100 = 5050
+seq 1 0.5 3                # decimals work too: 1.0 1.5 2.0 2.5 3.0
+
+for i in $(seq 1 5); do echo "run $i"; done    # loop N times
+seq 1 20 | xargs -P4 -I{} curl -s localhost:8080/item/{}   # 20 requests, 4 in parallel
+```
+
+**Brace ranges** are expanded by bash itself (no extra process), but they
+can't use variables: `{1..$n}` does **not** work, `seq 1 $n` does.
+
+```bash
+echo {1..5}                # 1 2 3 4 5 (space-separated, on one line)
+echo {01..10}              # 01 02 ... 10 (zero-padded)
+echo {0..20..5}            # 0 5 10 15 20 (step)
+echo {a..e}                # a b c d e
+touch log{1..3}.txt        # log1.txt log2.txt log3.txt
+n=5; seq 1 $n              # use seq (or a C-style loop) when the end is a variable
+for ((i = 1; i <= n; i++)); do echo $i; done
+```
+
+Other generators:
+
+```bash
+printf '%s\n' a b c        # one line per argument
+printf 'user%02d\n' {1..3} # user01 user02 user03
+yes | head -3              # y y y   (yes repeats a line forever)
+yes 'test line' | head -1000 > big.txt   # quick 1000-line test file
+shuf -i 1-100 -n 5         # 5 random numbers between 1 and 100
+seq 10 | shuf              # 1..10 in random order
+```
+
 ## Cheat sheet
 
 **Output**
@@ -235,6 +279,20 @@ mkfifo /tmp/pipe                   # a named pipe: a pipe with a name in the fil
 | `xargs -P4` | 4 in parallel |
 | `find -print0 \| xargs -0` | safe with odd file names |
 | `xargs -d '\n'` | split on lines only |
+
+**Generating input**
+
+| Command | Does |
+|---|---|
+| `seq N` / `seq A B` | 1..N / A..B |
+| `seq A STEP B` | with a step (negative counts down) |
+| `seq -w` | zero-pad to equal width |
+| `seq -s, ` | separator instead of newline |
+| `seq -f 'x%03g'` | printf-style format |
+| `{1..10}` / `{01..10}` / `{0..20..5}` | brace ranges (no variables) |
+| `printf 'f%02d\n' {1..3}` | formatted lines |
+| `yes X \| head -n N` | N copies of a line |
+| `shuf -i 1-100 -n 5` | random numbers |
 
 **Grouping and substitution**
 

@@ -29,7 +29,19 @@ cut -f2 file.tsv              # the default delimiter is TAB
 Limits of `cut`: the delimiter is **one character**, and every occurrence
 counts, so two spaces in a row make an empty field. For columns separated by
 "any amount of whitespace" (like `ps` or `ls -l` output) use `awk '{print $2}'`.
-Another option is `tr -s ' '` to squeeze the spaces first:
+Another option is to squeeze the spaces first with `tr -s ' '`.
+It turns every run of spaces into one space (`tr` is covered in section 4):
+
+```bash
+$ echo 'a   b' | cut -d' ' -f2       # 3 spaces = empty fields 2 and 3
+                                     # (prints an empty line)
+$ echo 'a   b' | tr -s ' '
+a b
+$ echo 'a   b' | tr -s ' ' | cut -d' ' -f2
+b
+```
+
+The same trick on real output:
 
 ```bash
 ls -l | tr -s ' ' | cut -d' ' -f5,9    # size and name

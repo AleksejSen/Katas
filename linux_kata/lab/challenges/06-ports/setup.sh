@@ -60,7 +60,7 @@ spawn www-data python3 -m http.server 8080 --directory /srv/www >/dev/null
 echo "$(spawn nobody "$H/systemd-netlogd")" > "$STATE/pid"
 echo nobody > "$STATE/user"
 echo "$H/systemd-netlogd" > "$STATE/path"
-printf '5432\n8080\n31337\n' > "$STATE/ports"
-
 sleep 1
+# the scenario's ports plus whatever the system itself listens on (e.g. sshd on 22)
+{ printf '5432\n8080\n31337\n'; ss -Htln | awk '{print $4}' | awk -F: '{print $NF}'; } | sort -nu > "$STATE/ports"
 answers_dir
