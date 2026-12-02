@@ -60,6 +60,12 @@ Comprehensive reference documentation is available in the `reference/` folder:
 4. When the exercises feel easy, move on to the challenges (`kata start 1`)
 5. Keep `reference/` open as a quick lookup
 
+## PDF book
+
+`make pdf` builds `Linux_Exercise_Book.pdf`: every exercise and challenge
+`LEARN.md` guide plus the `reference/` sheets, with a contents list.
+Needs `pandoc` and `weasyprint`. `make clean` removes `book/build/`.
+
 ## Prerequisites
 
 - Docker (the lab runs Ubuntu 24.04 with systemd in a container; see
