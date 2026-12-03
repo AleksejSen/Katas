@@ -151,7 +151,14 @@ learn-nvim/
    cd learn-nvim
    ```
 
-2. **Begin Your Journey**:
+2. **Optional: Basic Config** - line numbers, 4-space tabs, smarter search.
+   See [`configs/`](configs/README.md) for a starter `vimrc` (Vim) and `init.lua` (Neovim):
+   ```bash
+   cp configs/vimrc ~/.vimrc                                          # Vim
+   mkdir -p ~/.config/nvim && cp configs/init.lua ~/.config/nvim/     # Neovim
+   ```
+
+3. **Begin Your Journey**:
    ```bash
    # Navigate to Day 1
    cd lessons/day-01-escape-and-modes
@@ -163,13 +170,13 @@ learn-nvim/
    nvim coding/practice.js  # or .ts, .cs, .html, etc.
    ```
 
-3. **Daily Practice Flow**:
+4. **Daily Practice Flow**:
    - Read the day's README (10-15 minutes)
    - Complete exercises in practice files (30-45 minutes)
    - Apply learned techniques in your real work
    - Review and repeat difficult exercises
 
-4. **Track Your Progress**:
+5. **Track Your Progress**:
    - Complete exercises sequentially
    - Don't skip days - each builds on the previous
    - Practice until movements become automatic

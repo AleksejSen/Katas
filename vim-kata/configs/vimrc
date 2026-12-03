@@ -1,0 +1,39 @@
+" Basic Vim config
+" Install: cp vimrc ~/.vimrc
+
+" --- Line numbers ---
+set number              " show line numbers
+set relativenumber      " show distance from the cursor line (great for 5j, 3dd ...)
+
+" --- Tabs and indentation ---
+set tabstop=4           " a <Tab> character looks 4 columns wide
+set shiftwidth=4        " >>, << and auto-indent move by 4 columns
+set softtabstop=4       " <Tab>/<BS> in insert mode act on 4 columns
+set expandtab           " insert spaces instead of tab characters
+set autoindent          " keep indent of the previous line on a new line
+
+" --- Search ---
+set hlsearch            " highlight all matches
+set incsearch           " jump to matches while typing
+set ignorecase          " case-insensitive search ...
+set smartcase           " ... unless the pattern has a capital letter
+
+" --- Look and feel ---
+syntax on               " syntax highlighting
+filetype plugin indent on
+set cursorline          " highlight the current line
+set scrolloff=8         " keep 8 lines visible above/below the cursor
+set showcmd             " show partial commands (e.g. "d2") in the bottom right
+set wildmenu            " better tab completion for : commands
+
+" --- Quality of life ---
+set mouse=              " keyboard only - that's the point of this course
+set backspace=indent,eol,start
+set clipboard=unnamedplus   " y/p use the system clipboard (needs vim with +clipboard)
+
+" --- Mappings ---
+let mapleader = " "     " <Space> is the leader key
+" <Space>h clears search highlighting
+nnoremap <leader>h :nohlsearch<CR>
+" jj in insert mode goes back to normal mode (same as <Esc>)
+inoremap jj <Esc>
