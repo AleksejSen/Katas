@@ -1,0 +1,19 @@
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │  git-lab  ·  Git Kata Lab                                              │
+  │                                                                        │
+  │  There are two kinds of tasks:                                         │
+  │    EXERCISES   e0 ... e23   learn one part of git step by step         │
+  │    CHALLENGES  1 ... 10     broken repos to fix, use what you learned  │
+  │  Do the exercises first, in order, starting with e0.                   │
+  │                                                                        │
+  │                         exercise e1         challenge 1                │
+  │  set up + show task     kata start e1       kata start 1               │
+  │  read the guide         kata learn e1       kata learn 1               │
+  │  get hints              kata hint e1        kata hint 1                │
+  │  check your work        kata check e1       kata check 1               │
+  │  show the solution      kata solution e1    kata solution 1            │
+  │                                                                        │
+  │  kata list   all exercises and challenges, with your progress          │
+  │                                                                        │
+  │  Repos: ~/practice/eN/  ·  answers: ~/answers/eN/  ·  you have sudo    │
+  └────────────────────────────────────────────────────────────────────────┘

@@ -1,4 +1,4 @@
-# Learn: Then find the ID part in output, i.e. the HEX string after "sec   rsa4096/" (see guide)
+# Learn: Signed Commits
 
 The ideas and commands behind this kata. The task itself is in [README.md](README.md); the general Git guide is [../LEARN.md](../LEARN.md).
 
