@@ -14,7 +14,22 @@ build() { docker build -t "$IMAGE" "$HERE"; }
 up() {
     docker image inspect "$IMAGE" &>/dev/null || build
     if running; then return; fi
-    docker rm -f "$NAME" &>/dev/null || true
+    # a stopped lab (e.g. after a host reboot) is restarted, keeping the student's work
+    if docker container inspect "$NAME" &>/dev/null; then
+        docker start "$NAME" >/dev/null
+    else
+        create
+    fi
+    # wait until systemd has started the basic services
+    local i
+    for i in {1..60}; do
+        [[ $(docker exec "$NAME" systemctl is-system-running 2>/dev/null) == @(running|degraded) ]] && break
+        sleep 1
+    done
+    echo "Lab is running."
+}
+
+create() {
     # systemd is PID 1 inside, like on a real server. It needs:
     #   --cgroupns=private, tmpfs /run, SYS_ADMIN + no AppArmor profile (to
     #   remount its own cgroup tree read-write, see bin/lab-init)
@@ -28,10 +43,13 @@ up() {
     # loop devices (major 7) for the storage exercise; device-mapper for LVM
     #   only when the host itself has no device-mapper volumes in use
     # challenges and exercises are mounted read-only so edits on the host show up instantly
-    local dm=()
-    if [[ -e /dev/mapper/control ]] && ! ls /sys/block | grep -q '^dm-'; then
-        dm=(--device /dev/mapper/control
-            --device-cgroup-rule "b $(awk '$2 == "device-mapper" {print $1}' /proc/devices):* rmw")
+    #   (dm_mod must be loaded on the host, or its block major is unknown)
+    local dm=() dm_major
+    dm_major=$(awk '$2 == "device-mapper" {print $1}' /proc/devices)
+    if [[ -n $dm_major && -e /dev/mapper/control ]] && ! ls /sys/block | grep -q '^dm-'; then
+        dm=(--device /dev/mapper/control --device-cgroup-rule "b $dm_major:* rmw")
+    elif [[ -z $dm_major ]]; then
+        echo "note: dm_mod not loaded, LVM disabled (sudo modprobe dm_mod, then recreate the lab)" >&2
     fi
     docker run -d --name "$NAME" --hostname "$HOSTNAME" \
         --cgroupns=private --tmpfs /run --tmpfs /run/lock \
@@ -43,13 +61,6 @@ up() {
         -v "$HERE/challenges:/kata/challenges:ro" \
         -v "$HERE/exercises:/kata/exercises:ro" \
         "$IMAGE" >/dev/null
-    # wait until systemd has started the basic services
-    local i
-    for i in {1..60}; do
-        [[ $(docker exec "$NAME" systemctl is-system-running 2>/dev/null) == @(running|degraded) ]] && break
-        sleep 1
-    done
-    echo "Lab is running."
 }
 
 # Warn when Dockerfile or bin/ changed after the image was built
