@@ -18,3 +18,8 @@
 13. `diff -u OLD NEW`. The order decides what is `-` and what is `+`.
 14. `cd downloads && sha256sum -c SHA256SUMS`. Add `--quiet` to see only
     failures.
+15. `cmp a.bin b.bin`
+16. `comm -23 FILE1 FILE2`: `-2` hides the lines only in file 2, `-3`
+    hides the lines in both.
+17. `diff -r` compares directories recursively, `-q` only says *that*
+    files differ.

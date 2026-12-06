@@ -87,6 +87,15 @@ HISTTIMEFORMAT='%F %T '   # show timestamps in `history`
 shopt -s histappend       # append to the file instead of overwriting it
 ```
 
+To change a setting, edit `~/.bashrc` in an editor (`nano ~/.bashrc`,
+`vim ~/.bashrc`), or append a line from the shell. `>>` adds to the end of
+a file, and when a variable is set twice, the **later** line wins:
+
+```bash
+echo 'HISTSIZE=10000' >> ~/.bashrc   # overrides an earlier HISTSIZE=1000
+source ~/.bashrc                     # reload it in this shell
+```
+
 `ignoreboth` has a useful side effect: a command that starts with a space
 is not saved. Use that for commands that contain a secret.
 

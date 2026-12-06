@@ -55,7 +55,7 @@ one per line, so it's perfect for pipes.
 | `compgen -W "start stop status" st` | words from a list matching `st` |
 
 ```bash
-compgen -c | sort -u | wc -l        # how many commands can I run? (-c has duplicates)
+compgen -c | sort -u | wc -l        # how many commands can I run? (sort -u: sort, drop duplicates)
 compgen -b | wc -l                  # how many builtins?
 compgen -c | grep -i zip            # anything zip-related installed?
 compgen -c systemd- | sort -u       # all systemd-* tools
@@ -197,6 +197,16 @@ On Debian/Ubuntu, `~/.profile` sources `~/.bashrc`, so in practice:
 ```bash
 echo "alias ll='ls -lah'" >> ~/.bashrc     # append a line
 source ~/.bashrc                            # reload it in this shell (same as: . ~/.bashrc)
+```
+
+Several lines at once: a **here-doc** feeds the lines up to `EOF` into
+`cat`, and `>>` appends them (here-docs in detail: e06):
+
+```bash
+cat >> ~/.bashrc <<'EOF'
+alias ll='ls -lah'
+export EDITOR=vim
+EOF
 ```
 
 `source` (or `.`) runs a file **in the current shell**. Normal execution

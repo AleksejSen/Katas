@@ -31,7 +31,7 @@ kill %1
 ## B4: history settings
 
 ```bash
-sed -i 's/^HISTSIZE=.*/HISTSIZE=10000/' ~/.bashrc   # edit the existing line (a later one would win anyway)
+echo 'HISTSIZE=10000' >> ~/.bashrc                 # a later line wins (or edit the existing one in nano/vim)
 echo "HISTTIMEFORMAT='%F %T '" >> ~/.bashrc
 # HISTCONTROL=ignoreboth = ignorespace (lines starting with a space) + ignoredups (repeats)
 source ~/.bashrc

@@ -23,4 +23,8 @@ echo X9Z4 > $A/q12
 diff -u config.ini.bak config.ini > $A/q13
 (cd downloads && sha256sum -c SHA256SUMS)    # tools.deb: FAILED
 echo tools.deb > $A/q14
+cmp a.bin b.bin                             # a.bin b.bin differ: byte 1501, line ...
+echo 1501 > $A/q15
+comm -23 users-2023.txt users-2024.txt > $A/q16
+diff -rq site-old site-new > $A/q17
 ```

@@ -197,6 +197,10 @@ chmod 755 script.sh     # rwxr-xr-x
 chmod 700 script.sh     # rwx------: only the owner
 chmod 644 file.txt      # rw-r--r--
 ./script.sh             # run a script in the current directory
+sudo chown alice file   # change the owner
+sudo chown alice:devs f # owner and group (chgrp devs f: only the group)
+sudo chown "$USER": f   # give a root-owned file back to yourself (and your group)
+sudo chown -R alice dir # recursively
 ```
 
 | Octal | Bits | Meaning |
@@ -255,6 +259,7 @@ The three digits are **owner, group, others**.
 | `stat -c '%h %i %F %a' f` | links, inode, type, mode |
 | `chmod u+x f` | owner may execute |
 | `chmod 755` / `644` / `700` | `rwxr-xr-x` / `rw-r--r--` / `rwx------` |
+| `sudo chown user:group f` | change owner and group |
 
 **Patterns**
 

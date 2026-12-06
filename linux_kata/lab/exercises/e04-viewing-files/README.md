@@ -2,7 +2,8 @@
 
 **Scenario:** an application misbehaves. Its logs and config are in
 `~/practice/e04/`. Read them efficiently: the first lines, the last lines,
-a range in the middle, a live log, invisible characters, a binary blob.
+a range in the middle, a live log, invisible characters, a binary blob,
+and what changed between two versions.
 
 Practice files: `~/practice/e04/` · Answers: `~/answers/e04/`
 
@@ -40,5 +41,12 @@ All files are in `~/practice/e04/`.
 14. `downloads/` contains three files and a `SHA256SUMS` list. One file
     is corrupt. **Verify** them against the list and save the name of the
     broken file to `q14`.
+15. `a.bin` and `b.bin` are binary files that differ somewhere. At which
+    **byte** (as `cmp` counts) do they first differ? → `q15`.
+16. `users-2023.txt` and `users-2024.txt` are sorted user lists. Which users
+    are in 2023 but **no longer** in 2024? → `q16`.
+17. `site-old/` and `site-new/` are two versions of a website. With **one**
+    command, list which files **differ** and which exist **only** in one
+    of them (no content, just the summary) → `q17`.
 
 When you are done: `kata check e4`. Stuck? `kata hint e4`.

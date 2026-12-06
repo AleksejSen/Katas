@@ -22,5 +22,8 @@ else
     fail "13 unified diff, old file (config.ini.bak) first"
 fi
 check_output q14 tools.deb                       "14 the corrupt download"
+check_output q15 1501                            "15 first differing byte"
+check_output q16 $'bob\nerin'                    "16 users who left"
+check_sorted q17 "$(diff -rq site-old site-new)" "17 summary of differing files"
 
 finish

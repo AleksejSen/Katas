@@ -54,7 +54,7 @@ checked by inspecting the machine. You have passwordless
 | e01 | Navigation | `pwd`, `cd`, `ls` (all the flags), `tree`, `readlink`, `stat`, absolute vs relative paths, `mkdir -p` |
 | e02 | File operations | `touch`, `cp -a`, `mv`, `rm --`, brace expansion, globs, `ln`/`ln -s`, `file`, `chmod` |
 | e03 | Shell environment | `compgen -c/-b/-a/-u/-g`, `type`, `command -v`, variables, `export`, `PATH`, `$?`, aliases, functions, `~/.bashrc`, `source` |
-| e04 | Viewing files | `cat -A`, `less`, `head`, `tail -n +N`, `tail -f`, `sed -n 'a,bp'`, `wc`, `tac`, `strings` |
+| e04 | Viewing files | `cat -A`, `less`, `head`, `tail -n +N`, `tail -f`, `sed -n 'a,bp'`, `wc`, `tac`, `strings`, `diff`, `cmp`, `comm`, `sha256sum -c` |
 | e05 | Columns and counting | `cut`, `sort -t -k -n -h -V -u`, `uniq -c/-d`, `tr`, `paste`, `column`, `head`/`tail` on sorted data, `less -S`, sum with `paste -sd+ \| bc` |
 | e06 | Pipes and redirection | `>`, `>>`, `2>`, `2>&1`, `/dev/null`, here-docs, `<<<`, `tee`, `sudo tee`, `xargs -0`, `<(...)`, `pipefail`, generating input: `seq`, `{1..10}`, `printf`, `yes`, `shuf` |
 | e07 | grep | `-i -v -c -n -w -o -A -r -l --include -F -E`, regular expressions, IPs/e-mails |
@@ -75,7 +75,7 @@ checked by inspecting the machine. You have passwordless
 | e22 | SSH | `ssh-keygen`, `ssh-copy-id`, `~/.ssh/config`, `known_hosts`, `-L` tunnels, `scp`, `ssh-agent`, `sshd_config.d` hardening, `sshd -t/-T` |
 | e23 | Advanced permissions | `sudoers.d` + `visudo`, `sudo -l -U`, shell escapes, ACLs (`setfacl`, mask, default ACLs), `umask`, `chattr +i/+a`, `setcap`/`getcap`, setuid audit |
 | e24 | Performance | `vmstat`, `mpstat`, `iostat`, `pidstat -u/-d/-r`, `lsof`, `strace -p/-e/-c`, `ss` SYN-SENT, `taskset`, `sar` |
-| e25 | Handy utilities | `basename`, `dirname`, `realpath`, `mktemp`, `diff -u`, `patch`, `cmp`, `comm`, `split`, `dd`, `xxd`, `base64`, `numfmt`, `iconv`, `envsubst`, `timeout`, `watch`, duplicates by checksum, `flock` |
+| e25 | Handy utilities | `basename`, `dirname`, `realpath`, `mktemp`, `patch`, `split`, `dd`, `xxd`, `base64`, `numfmt`, `iconv`, `envsubst`, `timeout`, `watch`, duplicates by checksum, `flock` |
 | e26 | Bash basics | script files, quoting, `$1 $# "$@" $?`, `if`/`elif`, `[ ]` vs `[[ ]]` vs `(( ))`, file/string/number test flags, `case`, `for`, C-style `for`, `while`, `until`, `while read`, `break`/`continue`, functions, `local` |
 | e27 | Bash data, expansion, I/O | arrays and `declare -A` maps, `printf`, here-docs and here-strings, `${v:?}` `${v:=}` `${v:+}` substrings, `BASH_REMATCH`, brace expansion, `globstar`/`nullglob`/`extglob`, `export`, `source`, subshells, `<( )`, `exec` and fds, `PIPESTATUS`, `&` + `wait`, signals and `trap`, `at`, `select`, recursion, `expect` |
 | e28 | Bash scripts for admins | `set -euo pipefail`, exit codes, `getopts`, `mapfile`, `mktemp` + `trap`, `flock`, atomic deploys, dry-run, `logger`, cron, `shellcheck` |

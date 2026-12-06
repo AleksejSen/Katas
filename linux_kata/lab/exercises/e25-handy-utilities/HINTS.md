@@ -8,25 +8,20 @@
    the file names. `patch --dry-run` tests first.
 6. `diff -u app.conf.orig app.conf`, then `grep -c` for lines starting with
    `+` or `-` but not `+++`/`---`: `'^[-+][^-+]'`.
-7. `cmp a.bin b.bin`
-8. `comm -23 FILE1 FILE2`: `-2` hides the lines only in file 2, `-3`
-   hides the lines in both.
-9. `split -l 1000 big.log part_`
-10. `dd if=firmware.bin bs=1 skip=512 count=15 status=none`
-11. `base64 -d`
-12. `xxd -p -l 4 mystery.bin`, or `od -An -tx1 -N4` and remove the spaces.
-13. `numfmt --to=iec < sizes.txt`
-14. `iconv -f latin1 -t utf-8 IN > OUT`
-15. `envsubst` replaces **all** variables it knows, and empty ones too.
+7. `split -l 1000 big.log part_`
+8. `dd if=firmware.bin bs=1 skip=512 count=15 status=none`
+9. `base64 -d`
+10. `xxd -p -l 4 mystery.bin`, or `od -An -tx1 -N4` and remove the spaces.
+11. `numfmt --to=iec < sizes.txt`
+12. `iconv -f latin1 -t utf-8 IN > OUT`
+13. `envsubst` replaces **all** variables it knows, and empty ones too.
     Give it a list: `envsubst '${APP_PORT} ${APP_HOST}'`. Set the variables
     for that one command: `APP_PORT=8080 APP_HOST=... envsubst ... < in > out`.
-16. `timeout 2 kata-forever; echo $?`
-17. `sha256sum photos/*`, then sort by hash: `sort`, and
+14. `timeout 2 kata-forever; echo $?`
+15. `sha256sum photos/*`, then sort by hash: `sort`, and
     `uniq -w64 --all-repeated=separate` (compare only the 64 hash
     characters). Then `awk '{print $2}'` and `basename`.
-18. Five time fields for "every 5 minutes", then
+16. Five time fields for "every 5 minutes", then
     `flock -n /var/lock/backup.lock /usr/local/bin/backup.sh`.
     `-n`: give up at once if the lock is taken.
-19. `diff -r` compares directories recursively, `-q` only says *that*
-    files differ.
-20. `numfmt --from=iec < limits.txt`. (`--from=si` would use 1000, not 1024.)
+17. `numfmt --from=iec < limits.txt`. (`--from=si` would use 1000, not 1024.)

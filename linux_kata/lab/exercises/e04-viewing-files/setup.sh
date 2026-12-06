@@ -35,6 +35,23 @@ seq 1 75  | sed 's/^/web request /'  > logs/web.log
 seq 1 33  | sed 's/^/mail queued /'  > logs/mail.log
 echo "not a log" > logs/README
 
+# cmp
+head -c 4096 /dev/urandom > a.bin
+cp a.bin b.bin
+printf '\xff' | dd of=b.bin bs=1 seek=1500 conv=notrunc status=none
+
+# comm
+printf '%s\n' alice bob carol dave erin frank > users-2023.txt
+printf '%s\n' alice carol dave grace heidi frank | sort > users-2024.txt
+
+# diff -rq
+mkdir -p site-old/css site-new/css
+echo "<h1>home</h1>" | tee site-old/index.html > site-new/index.html
+echo "body{}"        > site-old/css/style.css
+echo "body{margin:0}" > site-new/css/style.css
+echo "old about"     > site-old/about.html
+echo "contact"       > site-new/contact.html
+
 # live.log: a heartbeat every second, an ALERT every 5 seconds
 cat > /usr/local/bin/kata-e04-writer <<'EOF'
 #!/usr/bin/env bash

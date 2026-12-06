@@ -12,8 +12,10 @@ Pick the right tool for the size and the part you need.
 | count lines/words/bytes | `wc` |
 | a range of lines | `sed -n 'A,Bp'` or `head \| tail` |
 | hidden characters | `cat -A` |
+| matching lines | `grep` |
 | text inside a binary | `strings` |
 | raw bytes | `xxd`, `od -c` |
+| differences | `diff`, `cmp`, `comm` |
 
 ---
 
@@ -160,13 +162,73 @@ hexdump -C file | head     # canonical hex+ASCII (if installed)
 Never `cat` a binary: the terminal will interpret random bytes as control
 codes. If it happens, type `reset`.
 
-## 9. Comparing and checking
+## 9. Picking out lines: `grep` basics
+
+The full story is in e07. These few forms are enough until then:
 
 ```bash
-diff a.conf b.conf         # line differences
-diff -u a.conf b.conf      # unified format (like git)
-cmp a.bin b.bin            # first differing byte
-md5sum file / sha256sum f  # checksum: did the file change?
+grep ERROR app.log          # only the lines that contain ERROR
+grep -n ERROR app.log       # ... with line numbers
+grep -c ERROR app.log       # just count them
+grep -i error app.log       # ignore case
+grep -v DEBUG app.log       # lines that do NOT contain DEBUG
+command | grep word         # filter any command's output
+grep '^#' file              # ^ = start of line, $ = end of line
+grep '\^I' file             # a literal ^: escape it with a backslash
+```
+
+## 10. Comparing: `diff`, `cmp`, `comm`
+
+```bash
+diff a b                    # classic format: what to change in a to get b
+diff -u a b                 # UNIFIED format: what patches and code reviews use
+diff -u a b > fix.patch
+diff -r dir1 dir2           # recursive
+diff -rq dir1 dir2          # only which files differ
+diff -y a b | less          # side by side (-W 160 for width)
+diff -w a b                 # ignore whitespace differences
+diff <(ssh web1 cat /etc/nginx/nginx.conf) <(ssh web2 cat /etc/nginx/nginx.conf)
+vimdiff a b                 # interactive
+```
+
+Reading `diff -u`:
+
+```
+--- app.conf.orig     ← old file
++++ app.conf          ← new file
+@@ -1,5 +1,6 @@      ← hunk: old lines 1-5, new lines 1-6
+ # app.conf           ← context (unchanged, starts with a space)
+-listen = 0.0.0.0:8080 ← removed
++listen = 127.0.0.1:8080 ← added
+```
+
+`diff` exit status: 0 = same, 1 = different, 2 = trouble. Useful in
+scripts: `diff -q a b >/dev/null || echo changed`.
+
+**Binary files**: `cmp`
+
+```bash
+cmp a.bin b.bin             # a.bin b.bin differ: byte 1501, line 3
+cmp -s a b && echo same     # silent, just the exit status
+cmp -l a.bin b.bin | head   # every differing byte (octal values)
+```
+
+**Sorted lists**: `comm` prints three columns: only in file 1, only in
+file 2, in both. Hide columns with `-1 -2 -3`:
+
+```bash
+comm -23 old.txt new.txt    # only in old  (removed)
+comm -13 old.txt new.txt    # only in new  (added)
+comm -12 old.txt new.txt    # in both
+comm -23 <(sort a) <(sort b)   # inputs MUST be sorted
+```
+
+**Checksums**: did the file change, did the download arrive intact?
+
+```bash
+sha256sum file             # print the checksum
+sha256sum -c SHA256SUMS    # verify files against a list
+md5sum file                # older, fine for spotting accidental changes
 ```
 
 ## Cheat sheet
@@ -216,5 +278,9 @@ md5sum file / sha256sum f  # checksum: did the file change?
 | `file f` | type of content |
 | `strings f` | text in a binary |
 | `xxd f` / `od -c f` | hex / characters |
+| `grep -n` / `-c` / `-v` / `-i` | matching lines / count / non-matching / any case |
 | `diff -u a b` | differences |
+| `diff -rq d1 d2` | which files differ in two trees |
+| `cmp a b` | first differing byte |
+| `comm -23 a b` | lines only in a (sorted input) |
 | `sha256sum f` | checksum |

@@ -4,8 +4,8 @@ Small coreutils and friends that each do one job well. None of them is
 hard. The trick is knowing they exist, so you don't write a 20-line
 script for a one-liner.
 
-(`seq` and friends for generating input are in e06, and `date` and time
-zones in e20.)
+(`seq` and friends for generating input are in e06, `date` and time
+zones in e20, and `diff`, `cmp` and `comm` in e04.)
 
 ---
 
@@ -43,53 +43,7 @@ tmp=$(mktemp /tmp/backup.XXXXXX)  # your own pattern
 trap 'rm -rf "$dir" "$tmp"' EXIT  # clean up whatever happens
 ```
 
-## 2. Comparing: `diff`, `cmp`, `comm`
-
-```bash
-diff a b                    # classic format: what to change in a to get b
-diff -u a b                 # UNIFIED format: what patches and code reviews use
-diff -u a b > fix.patch
-diff -r dir1 dir2           # recursive
-diff -rq dir1 dir2          # only which files differ
-diff -y a b | less          # side by side (-W 160 for width)
-diff -w a b                 # ignore whitespace differences
-diff <(ssh web1 cat /etc/nginx/nginx.conf) <(ssh web2 cat /etc/nginx/nginx.conf)
-vimdiff a b                 # interactive
-```
-
-Reading `diff -u`:
-
-```
---- app.conf.orig     ← old file
-+++ app.conf          ← new file
-@@ -1,5 +1,6 @@      ← hunk: old lines 1-5, new lines 1-6
- # app.conf           ← context (unchanged, starts with a space)
--listen = 0.0.0.0:8080 ← removed
-+listen = 127.0.0.1:8080 ← added
-```
-
-`diff` exit status: 0 = same, 1 = different, 2 = trouble. Useful in
-scripts: `diff -q a b >/dev/null || echo changed`.
-
-**Binary files**: `cmp`
-
-```bash
-cmp a.bin b.bin             # a.bin b.bin differ: byte 1501, line 3
-cmp -s a b && echo same     # silent, just the exit status
-cmp -l a.bin b.bin | head   # every differing byte (octal values)
-```
-
-**Sorted lists**: `comm` prints three columns: only in file 1, only in
-file 2, in both. Hide columns with `-1 -2 -3`:
-
-```bash
-comm -23 old.txt new.txt    # only in old  (removed)
-comm -13 old.txt new.txt    # only in new  (added)
-comm -12 old.txt new.txt    # in both
-comm -23 <(sort a) <(sort b)   # inputs MUST be sorted
-```
-
-## 3. Patching: `patch`
+## 2. Patching: `patch`
 
 ```bash
 patch -p1 --dry-run < fix.patch   # test
@@ -100,9 +54,10 @@ patch -o out.conf app.conf.orig fix.patch   # write the result elsewhere
 ```
 
 `.rej` files = hunks that didn't fit (the file had changed too much).
+Make a patch with `diff -u old new > fix.patch` (e04).
 `git diff` / `git apply` use the same format.
 
-## 4. Splitting and joining
+## 3. Splitting and joining
 
 ```bash
 split -l 1000 big.log part_          # part_aa part_ab ... 1000 lines each
@@ -113,7 +68,7 @@ cat part_* > big.log                 # join (the glob sorts them correctly)
 csplit file '/^---$/' '{*}'          # split at a pattern
 ```
 
-## 5. Raw bytes: `dd`, `xxd`, `od`, `base64`
+## 4. Raw bytes: `dd`, `xxd`, `od`, `base64`
 
 `dd` copies blocks, with byte-exact control of offsets:
 
@@ -155,7 +110,7 @@ echo -n 'user:pass' | base64          # dXNlcjpwYXNz  (-n: no trailing newline!)
 kubectl get secret x -o jsonpath='{.data.password}' | base64 -d
 ```
 
-## 6. Text conversions
+## 5. Text conversions
 
 ```bash
 numfmt --to=iec 1048576           # 1.0M  (binary: K = 1024)
@@ -192,7 +147,7 @@ envsubst '${APP_PORT} ${APP_HOST}' < tpl > out          # only these: $app etc. 
 APP_PORT=8080 envsubst '${APP_PORT}' < tpl > out        # variable just for this command
 ```
 
-## 7. Time limits, repetition, background
+## 6. Time limits, repetition, background
 
 ```bash
 timeout 5 cmd                  # kill after 5 s; exit status 124 if it timed out
@@ -208,7 +163,7 @@ sleep 1.5; sleep 2m
 `time` read: **real ≫ user + sys** means the program waited (disk,
 network, sleep). **user + sys ≈ real** means it was busy on the CPU.
 
-## 8. Checksums and duplicates
+## 7. Checksums and duplicates
 
 ```bash
 sha256sum file                       # integrity (md5sum: legacy, still common for non-security uses)
@@ -218,7 +173,7 @@ sha256sum * | sort | uniq -w64 --all-repeated=separate   # groups separated by b
 find . -type f -exec sha256sum {} + | sort > before.txt  # snapshot a tree, compare later with diff
 ```
 
-## 9. Locking: `flock`
+## 8. Locking: `flock`
 
 Cron starts a job every 5 minutes. If one run takes 7 minutes, two run
 at once and may corrupt each other's work. `flock` holds a lock file
@@ -248,10 +203,7 @@ need this.)
 | `basename P .ext` / `dirname P` | file part / directory part |
 | `realpath P` / `readlink -f P` | resolve symlinks |
 | `mktemp` / `mktemp -d` | safe temp file / dir |
-| `diff -u a b` / `diff -rq d1 d2` | unified diff / compare trees |
 | `patch -p1 < x.patch` / `-R` | apply / undo |
-| `cmp a b` | first differing byte |
-| `comm -23 a b` | lines only in a (sorted input) |
 | `split -l N f pre_` / `-b 100M` | split by lines / size |
 | `dd if= of= bs= count= skip= seek=` | copy bytes |
 | `xxd` / `xxd -p -l N` / `od -c` | hex dump |

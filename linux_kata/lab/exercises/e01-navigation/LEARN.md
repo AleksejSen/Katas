@@ -147,6 +147,19 @@ ls -l /etc | grep -c '^-'        # regular files in /etc
 find /etc -maxdepth 1 -mindepth 1 -type d | wc -l   # same as the first, with find
 ```
 
+`wc -l` counts lines. `grep -c PATTERN` counts only the lines that match,
+and `^d` means "starts with d" (grep in e07).
+
+To keep just the first or last line of a listing:
+
+```bash
+ls -t | head -n1                 # first line: the newest entry
+ls -S | head -n3                 # the three largest
+tree | tail -n1                  # last line: the "N directories, M files" summary
+```
+
+(`head` and `tail` in detail: e04.)
+
 ## 7. Paths and links
 
 ```bash
