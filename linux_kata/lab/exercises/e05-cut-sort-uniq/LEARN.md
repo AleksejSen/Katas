@@ -1,4 +1,4 @@
-# Learn: cut, sort, uniq, tr, paste, wc, column, head, tail, less
+# Learn: cut, sort, uniq, tr, paste, bc, wc, column, head, tail, less
 
 These small tools each do one thing to **lines of text**. Chained with
 pipes, they answer most "how many / which / top N" questions in seconds.
@@ -137,6 +137,47 @@ paste -sd+ nums | bc           # sum a column of numbers: 1+2+3 -> bc computes i
 seq 1 10 | paste - - -         # three per row ("-" = stdin)
 ```
 
+### `bc`: the calculator at the end of the pipe
+
+`paste -sd+` only builds the text `1+2+3`. `bc` is the calculator that
+reads an expression on stdin and prints the result:
+
+```bash
+$ echo '2+3*4' | bc
+14
+$ printf '10\n20\n12\n' | paste -sd+
+10+20+12
+$ printf '10\n20\n12\n' | paste -sd+ | bc
+42
+```
+
+By default `bc` works with **whole numbers** and cuts off decimals (it does
+not round). `-l` or `scale=N` gives you decimals:
+
+```bash
+echo '10/3' | bc               # 3
+echo '10/3' | bc -l            # 3.33333333333333333333  (-l: 20 decimals + math library)
+echo 'scale=2; 10/3' | bc      # 3.33  (scale = digits after the point)
+echo '1.5 + 2.25' | bc         # 3.75  (+ - * keep the decimals they are given)
+bc <<< '2^10'                  # 1024  (<<< feeds one string, no echo needed)
+bc -l <<< 'sqrt(2)'            # 1.41421356237309504880
+bc <<< 'obase=16; 255'         # FF   (decimal -> hex)
+bc <<< 'ibase=16; FF'          # 255  (hex -> decimal, hex digits in UPPER case)
+```
+
+Average of column 4: build "total / count" and hand it to `bc`:
+
+```bash
+sum=$(tail -n +2 data.csv | cut -d, -f4 | paste -sd+)
+n=$(tail -n +2 data.csv | wc -l)
+bc <<< "scale=2; ($sum) / $n"
+```
+
+`bc` prints `0.5` as `.5`. For tidy output, awk can do the sum and the
+formatting in one step (awk is e09):
+`cut -d, -f4 f | awk '{s+=$1} END {printf "%.2f\n", s/NR}'`.
+For whole numbers the shell can do the maths itself: `echo $((7 * 6))`.
+
 ## 6. `wc`: counting
 
 ```bash
@@ -220,7 +261,6 @@ fold -w 40 file         # wrap at 40 characters
 expand / unexpand       # tabs <-> spaces
 comm -12 a.sorted b.sorted   # lines in both sorted files (-23: only in a, -13: only in b)
 join -t, a.csv b.csv    # join two sorted files on the first field (like SQL)
-bc / awk                # arithmetic: echo '3.5*2' | bc -l
 ```
 
 ### Header lines
@@ -289,6 +329,8 @@ tail -n +2 data.csv | cut -d, -f4 | paste -sd+ | bc
 |---|---|
 | `paste -d' ' a b` | join files side by side |
 | `paste -sd+ \| bc` | sum a column |
+| `bc -l` / `scale=2;` | decimals (bc is integer by default) |
+| `bc <<< 'obase=16; 255'` | decimal to hex |
 | `comm a b` | compare sorted files |
 | `join a b` | join on common field |
 | `column -t -s,` | align CSV as table |
