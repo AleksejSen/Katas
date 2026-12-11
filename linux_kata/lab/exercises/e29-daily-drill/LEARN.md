@@ -113,6 +113,7 @@ such as `2.4.1.7.3`.
 ```bash
 cut -d, -f2 file.csv          # field 2, separator ","
 cut -d' ' -f1 access.log      # field 1, separator space
+cut -d' ' -f2,5- access.log   # filed 2 and from 5 to the end
 tail -n +2 file.csv           # skip the header line
 sort file                     # text order; -r reverse; -u unique
 sort -n                       # numbers; -h: human sizes (2K 1M); -V: versions
