@@ -3,7 +3,7 @@
 Practice on a disposable Ubuntu 24.04 machine called `cloud-vm-01`. There
 are two tracks:
 
-- **Exercises** (`e00`-`e28`): one tool family each (navigation, cut/sort,
+- **Exercises** (`e00`-`e29`): one tool family each (navigation, cut/sort,
   grep, awk, find, networking, systemd, storage, ssh, bash scripting ...). Each one comes
   with a thorough guide to the commands and **practice files** to work on.
 - **Challenges** (`01`-`11`): realistic incidents that combine those tools.
@@ -79,8 +79,9 @@ checked by inspecting the machine. You have passwordless
 | e26 | Bash basics | script files, quoting, `$1 $# "$@" $?`, `if`/`elif`, `[ ]` vs `[[ ]]` vs `(( ))`, file/string/number test flags, `case`, `for`, C-style `for`, `while`, `until`, `while read`, `break`/`continue`, functions, `local` |
 | e27 | Bash data, expansion, I/O | arrays and `declare -A` maps, `printf`, here-docs and here-strings, `${v:?}` `${v:=}` `${v:+}` substrings, `BASH_REMATCH`, brace expansion, `globstar`/`nullglob`/`extglob`, `export`, `source`, subshells, `<( )`, `exec` and fds, `PIPESTATUS`, `&` + `wait`, signals and `trap`, `at`, `select`, recursion, `expect` |
 | e28 | Bash scripts for admins | `set -euo pipefail`, exit codes, `getopts`, `mapfile`, `mktemp` + `trap`, `flock`, atomic deploys, dry-run, `logger`, cron, `shellcheck` |
+| e29 | Daily drill | the everyday commands in one kata: files, `find`, `grep`, `sort`/`uniq`, `sed`, `awk`, redirection, `tar`, users and groups, `ps`/`kill`, `journalctl`, `ip`, `ss`, `lsof`, `nc`, `curl`, `ssh`/`scp`/`rsync`, sshd, `vim`, `crontab`, loops. New random data at each start: repeat it often |
 
-Suggested order: e00 → e28, then the challenges.
+Suggested order: e00 → e28, then the challenges. Repeat e29 as a daily review.
 
 ## Challenges
 

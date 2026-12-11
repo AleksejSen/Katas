@@ -37,3 +37,10 @@ let mapleader = " "     " <Space> is the leader key
 nnoremap <leader>h :nohlsearch<CR>
 " jj in insert mode goes back to normal mode (same as <Esc>)
 inoremap jj <Esc>
+
+" --- Quickfix: dark grey current line, not bright yellow ---
+highlight QuickFixLine cterm=bold ctermfg=NONE ctermbg=238 gui=bold guifg=NONE guibg=#444444
+augroup qf_line_color
+  autocmd!
+  autocmd ColorScheme * highlight QuickFixLine cterm=bold ctermfg=NONE ctermbg=238 gui=bold guifg=NONE guibg=#444444
+augroup END

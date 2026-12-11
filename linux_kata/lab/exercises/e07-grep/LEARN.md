@@ -133,6 +133,48 @@ grep -F '$HOME' file    # literal $HOME (single quotes stop the shell, -F stops 
 grep -- '-v' file       # a pattern that starts with "-"
 ```
 
+### IP addresses
+
+Admins often must find IP addresses in logs: the attackers in a firewall
+log, the clients in an access log, the address of a host.
+
+```bash
+IP='([0-9]{1,3}\.){3}[0-9]{1,3}'                   # simple IPv4 pattern (keep it in a variable)
+grep -oE "$IP" fw.log                              # every IPv4 address, one on each line
+grep -oE "\b$IP\b" fw.log                          # not part of a longer string of digits
+grep -oE "$IP" fw.log | sort -u                    # each address one time
+grep -oE "$IP" fw.log | sort | uniq -c | sort -rn | head -n 5   # the most frequent addresses
+grep -oE 'SRC=[0-9.]+' fw.log | cut -d= -f2        # only the address after a key (SRC=)
+grep -oP '(?<=SRC=)[0-9.]+' fw.log                 # the same with a Perl lookbehind
+grep -wF 10.0.0.4 fw.log                           # exactly 10.0.0.4, not 10.0.0.40
+grep -cwF 10.0.0.4 fw.log                          # the number of lines with exactly 10.0.0.4
+grep -E '^(10\.|192\.168\.)' ips.txt               # private ranges 10.x.x.x and 192.168.x.x
+grep -E '^172\.(1[6-9]|2[0-9]|3[01])\.' ips.txt    # private range 172.16.x.x to 172.31.x.x
+sort -V ips.txt                                    # sort addresses in numerical order
+sort -t. -k1,1n -k2,2n -k3,3n -k4,4n ips.txt       # the same with sort keys
+ip -br addr | grep -oE "$IP/[0-9]+"                # the addresses of this machine, with prefix
+grep -oE '([0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}' log   # IPv6 (rough pattern)
+```
+
+Know these problems:
+
+- In a regex, `.` matches **any** character. `grep 10.0.0.4` also finds
+  `10a0b0c4` and `10.0.0.40`. Use `\.` in a regex, or `-F` for fixed text.
+  Add `-w` to stop at the end of the address. `.` is not a word
+  character, thus `-w 10.0.0.4` does not find `10.0.0.40`.
+- The simple pattern also finds text that is not an address:
+  `999.1.1.1`, or the first 4 parts of the version `2.4.1.7.3`. If this
+  is a problem, use a strict pattern for each part (0 to 255):
+
+  ```bash
+  O='(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])'
+  grep -oE "\b$O\.$O\.$O\.$O\b" fw.log
+  ```
+
+- Plain `sort` puts `10.0.0.100` before `10.0.0.20`. This order is
+  correct for `uniq` and `comm`. For a list that people read, use
+  `sort -V`.
+
 ## 6. grep in pipelines
 
 ```bash
