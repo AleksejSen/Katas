@@ -139,9 +139,15 @@ w(f"{P}/data/firewall.log", "".join(
 regions = ["north", "south", "east", "west", "central"]
 products = ["widget", "gadget", "gizmo", "doohickey"]
 qty = R.sample(range(1, 1000), 120)
+days = R.sample(range(1, 31), 30)
+n1 = R.randint(3, 5)
+once, more = days[:n1], days[n1:]          # 3-5 dates in only one row
+dates = once + more * 2
+dates += R.choices(more, k=len(qty) - len(dates))
+R.shuffle(dates)
 w(f"{P}/data/sales.csv", "date,region,product,qty,price\n" + "".join(
-    f"2026-11-{R.randint(1, 30):02},{R.choice(regions)},{R.choice(products)},{q},{R.randint(5, 200)}\n"
-    for q in qty))
+    f"2026-11-{d:02},{R.choice(regions)},{R.choice(products)},{q},{R.randint(5, 200)}\n"
+    for d, q in zip(dates, qty)))
 
 hosts = [f"srv-{i:02}" for i in range(1, 16)]
 down = set(R.sample(hosts, R.randint(3, 6)))
@@ -169,6 +175,18 @@ for i, k in enumerate(keys):
     body.append(k)
 cr = R.choice([i for i, l in enumerate(body) if " = " in l])
 w(f"{P}/config/app.conf", "".join(l + ("\r\n" if i == cr else "\n") for i, l in enumerate(body)))
+
+site = [f"server_name shop-{tok(3)}.example.com", "listen 80", "root /var/www/shop",
+        f"worker_connections {R.choice([256, 512, 1024])}", f"keepalive_timeout {R.randint(5, 30)}",
+        "gzip off", f"client_max_body_size {R.randint(1, 20)}m", "access_log /var/log/kata-web/access.log"]
+changes = {1: "listen 443", 3: "worker_connections 2048", 4: "keepalive_timeout 65",
+           5: "gzip on", 6: "client_max_body_size 50m"}
+new = list(site)
+for i in R.sample(sorted(changes), 2):                   # change 2 values
+    new[i] = changes[i]
+new.append("add_header X-Frame-Options DENY")
+w(f"{P}/config/site.conf", "\n".join(site) + "\n")
+w(f"{P}/config/site.conf.new", "\n".join(new) + "\n")
 
 w(f"{P}/config/vim-me.conf", f"""# service settings
 name = shop-{tok(3)}

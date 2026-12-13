@@ -1,0 +1,233 @@
+#!/usr/bin/env bash
+# kata - exercise runner for the C++ Kata Lab
+set -euo pipefail
+
+LAB=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+EXERCISES=$LAB/exercises
+WORK=${KATA_WORK:-$LAB/work}
+STATE=$WORK/.state
+
+usage() {
+    cat <<'EOF'
+Usage: kata <command> <id>
+
+  <id> is what the ID column of `kata list` shows: e0, e1, ... e25
+
+  list              show all exercises with their ID and status
+  start <id>        copy the starter files to work/eNN and show the task
+  task <id>         show the task again
+  learn <id>        read the guide: the C++ features with examples
+  hint <id>         show hints
+  check <id>        compile your code and run the checks
+  build <id> [f.cpp...]  compile main.cpp (or the files you give), show all errors
+  run <id> [f.cpp...]    build, then run the program
+  solution <id>     show a reference solution
+  reset <id>        delete your work for this exercise and start again
+  path <id>         show the work directory (cd "$(kata path e2)")
+
+Example:  kata start e0   ->  kata learn e0   ->  kata check e0
+EOF
+}
+
+resolve() {
+    local arg=${1:-} match
+    if [[ -z $arg ]]; then
+        echo "kata: give an ID, e.g. 'kata $cmd e0' (all IDs: kata list)" >&2
+        exit 1
+    fi
+    [[ $arg =~ ^[0-9]+$ ]] && arg="e$arg"
+    [[ $arg =~ ^[eE]([0-9])$ ]] && arg="e0${BASH_REMATCH[1]}"
+    arg=${arg,}
+    match=$(find "$EXERCISES" -mindepth 1 -maxdepth 1 -type d -name "${arg}*" | sort | head -n1)
+    if [[ -z $match ]]; then
+        echo "kata: nothing matches '$1' (use an ID from: kata list)" >&2
+        exit 1
+    fi
+    echo "$match"
+}
+
+show() {
+    if [[ -t 1 ]]; then less -R "$1"; else cat "$1"; fi
+}
+
+work_of() { local n; n=$(basename "$1"); echo "$WORK/${n%%-*}"; }
+
+status_of() {
+    local id=${1%%-*}
+    if [[ -f $STATE/$id.passed ]]; then echo "passed"
+    elif [[ -d $WORK/$id ]]; then echo "started"
+    else echo "-"
+    fi
+}
+
+# Copy the starter files and write compile_flags.txt for clangd
+setup_work() {
+    local dir=$1 w=$2
+    mkdir -p "$w" "$STATE"
+    [[ -d $dir/starter ]] && cp -r "$dir/starter/." "$w/"
+    printf '%s\n' -std=c++23 -Wall -Wextra -Wno-missing-field-initializers "-I$LAB/lib" "-I$w" > "$w/compile_flags.txt"
+}
+
+# build_main <dir> <work> [files...]: compile main.cpp (and task.cpp) or the
+# given files with the check flags. The program is <work>/.build/main.
+build_main() {
+    local dir=$1 w=$2 srcs=() f; shift 2
+    if [[ $# -eq 0 ]]; then
+        if [[ ! -f $w/main.cpp && -f $dir/starter/main.cpp ]]; then
+            cp "$dir/starter/main.cpp" "$w/main.cpp"
+            echo "Copied a new main.cpp to $w"
+        fi
+        if [[ ! -f $w/main.cpp ]]; then
+            echo "This exercise has no main.cpp. Give the files to build, for example:" >&2
+            local n; n=$(basename "$dir"); n=${n%%-*}; n=${n#e}
+            echo "  kata build e$((10#$n)) $(cd "$w" && ls *.cpp 2>/dev/null | head -n1)" >&2
+            echo "  make build $((10#$n)) $(cd "$w" && ls *.cpp 2>/dev/null | head -n1)" >&2
+            return 1
+        fi
+        srcs+=("$w/main.cpp")
+        [[ -f $w/task.cpp ]] && srcs+=("$w/task.cpp")
+    else
+        for f in "$@"; do
+            [[ $f == /* ]] || f=$w/$f
+            [[ -f $f ]] || { echo "kata: no file $f" >&2; return 1; }
+            srcs+=("$f")
+        done
+    fi
+    W=$w
+    source "$LAB/lib/flags.sh"
+    mkdir -p "$w/.build"
+    echo "Building: ${srcs[*]#"$w/"}"
+    if "$CXX" "${STD_FLAGS[@]}" "${SAN_FLAGS[@]}" -fdiagnostics-color=always \
+            "${srcs[@]}" -o "$w/.build/main"; then
+        echo -e "\e[32mBuild OK:\e[0m $w/.build/main"
+    else
+        echo -e "\e[31mBuild failed.\e[0m"
+        return 1
+    fi
+}
+
+# Run check.sh against a work directory
+run_check() {
+    LAB=$LAB W=$2 bash "$1/check.sh"
+}
+
+cmd=${1:-}
+[[ -z $cmd ]] && { usage; exit 0; }
+shift || true
+
+case $cmd in
+    list)
+        printf "\n  %-5s %-9s %s\n" "ID" "STATUS" "TITLE"
+        printf "  %-5s %-9s %s\n" "--" "------" "-----"
+        for d in "$EXERCISES"/*/; do
+            name=$(basename "$d")
+            num=${name%%-*}
+            title=$(head -n1 "$d/README.md" | sed 's/^# *//')
+            printf "  %-5s %-9s %s\n" "e$((10#${num#e}))" "$(status_of "$name")" "$title"
+        done
+        printf "\n  To begin:  kata start e0      (then: kata learn e0, kata check e0)\n\n"
+        ;;
+    start)
+        dir=$(resolve "${1:-}")
+        w=$(work_of "$dir")
+        if [[ -d $w ]]; then
+            echo "Your work is already in $w (to start again: kata reset ${1:-})."
+        else
+            setup_work "$dir" "$w"
+            echo "Ready. Your files are in $w"
+        fi
+        echo "Showing the task (press q to close the pager)."
+        sleep 1
+        show "$dir/README.md"
+        ;;
+    reset)
+        dir=$(resolve "${1:-}")
+        w=$(work_of "$dir")
+        if [[ -d $w ]]; then
+            read -r -p "Delete all your work in $w? [y/N] " ok
+            [[ $ok == [yY]* ]] || exit 0
+            rm -rf "$w"
+        fi
+        rm -f "$STATE/$(basename "$w").passed"
+        setup_work "$dir" "$w"
+        echo "Ready. Fresh files are in $w"
+        ;;
+    task)    show "$(resolve "${1:-}")/README.md" ;;
+    learn)   show "$(resolve "${1:-}")/LEARN.md" ;;
+    hint)    show "$(resolve "${1:-}")/HINTS.md" ;;
+    path)    work_of "$(resolve "${1:-}")" ;;
+    solution)
+        dir=$(resolve "${1:-}")
+        read -r -p "Show the solution? Try 'kata hint' first. [y/N] " ok
+        [[ $ok == [yY]* ]] && show "$dir/SOLUTION.md"
+        ;;
+    check)
+        dir=$(resolve "${1:-}")
+        w=$(work_of "$dir")
+        if [[ ! -d $w ]]; then
+            echo "Exercise not started yet. Run: kata start ${1:-}"
+            exit 1
+        fi
+        echo "Checking $(basename "$dir") ..."
+        if run_check "$dir" "$w"; then
+            touch "$STATE/$(basename "$w").passed"
+            echo -e "\n\e[32mAll checks passed. Well done!\e[0m"
+        else
+            echo -e "\n\e[31mSome checks failed. Keep going (kata hint ${1:-}).\e[0m"
+            exit 1
+        fi
+        ;;
+    build|run)
+        dir=$(resolve "${1:-}")
+        w=$(work_of "$dir")
+        if [[ ! -d $w ]]; then
+            echo "Exercise not started yet. Run: kata start ${1:-}"
+            exit 1
+        fi
+        shift
+        build_main "$dir" "$w" "$@" || exit 1
+        if [[ $cmd == run ]]; then
+            echo "Running ..."
+            echo
+            cd "$w" && exec ./.build/main
+        fi
+        ;;
+    selftest)
+        # For lab authors: the starter must fail and solution/ must pass.
+        # Usage: kata selftest [id...]   (no id: all exercises)
+        ids=("$@")
+        [[ ${#ids[@]} -eq 0 ]] && ids=($(cd "$EXERCISES" && ls -d e*/ | cut -c1-3))
+        tmp=$(mktemp -d)
+        rc=0
+        for id in "${ids[@]}"; do
+            dir=$(resolve "$id")
+            name=$(basename "$dir")
+            setup_work "$dir" "$tmp/starter-$name"
+            setup_work "$dir" "$tmp/solved-$name"
+            cp -r "$dir/solution/." "$tmp/solved-$name/"
+            s=$(run_check "$dir" "$tmp/starter-$name" 2>&1 | grep -c '✔' || true)
+            out=$(run_check "$dir" "$tmp/solved-$name" 2>&1) && ok=yes || ok=no
+            p=$(grep -c '✔' <<<"$out" || true)
+            f=$(grep -c '✘' <<<"$out" || true)
+            printf "%-28s solved: %3d ✔ %3d ✘   starter: %3d ✔\n" "$name" "$p" "$f" "$s"
+            if [[ $ok == no ]]; then rc=1; grep '✘' -A3 <<<"$out" | head -n 20; fi
+            if [[ -f $dir/starter/main.cpp ]]; then
+                # main.cpp must build with the starter files. With the solution
+                # files it must also run without a sanitizer error.
+                for v in starter solved; do
+                    if ! (build_main "$dir" "$tmp/$v-$name" >"$tmp/main.log" 2>&1 \
+                          && { [[ $v == starter ]] || { cd "$tmp/$v-$name" \
+                               && timeout 10 ./.build/main >>"$tmp/main.log" 2>&1; }; }); then
+                        rc=1
+                        echo "  main.cpp fails with the $v files:"
+                        grep -E 'error|ERROR|runtime' "$tmp/main.log" | head -n 5
+                    fi
+                done
+            fi
+        done
+        rm -rf "$tmp"
+        exit $rc
+        ;;
+    -h|--help|help) usage ;;
+    *) echo "kata: unknown command '$cmd'" >&2; usage; exit 1 ;;
+esac

@@ -44,6 +44,10 @@ Read the guide first: `kata learn e29`.
 7. Save lines 50 to 60 of `access.log` (11 lines) → `q7`.
 8. One line in `config/app.conf` has a Windows line ending (`\r\n`). Save
    the number of that line → `q8`.
+83. `config/site.conf.new` is a new version of `config/site.conf`. Save
+    the differences in the unified format → `q83`.
+84. Apply the patch from q83 to `config/site.conf` with `patch`. After
+    this step, `config/site.conf` is the same as `config/site.conf.new`.
 
 ## 3. find
 
@@ -90,6 +94,14 @@ Tasks 80 to 82 use `data/firewall.log`.
 22. `data/inventory.txt` lists hosts. Show the hosts with the status
     `down` on the screen, and save the same lines to `q22`, with one
     command line (`tee`).
+85. Save the total of the `qty` column (column 4) of `sales.csv`. Use
+    `paste` and `bc` → `q85`.
+86. Which dates occur in only one row of `sales.csv`? Save these dates,
+    sorted → `q86`.
+87. Sort `sales.csv` by region (A to Z). In each region, sort by `qty`,
+    highest first. Keep the header line on top → `q87`.
+88. Save `sales.csv` without the `date` column. Keep the header line
+    → `q88`.
 
 ## 6. sed
 

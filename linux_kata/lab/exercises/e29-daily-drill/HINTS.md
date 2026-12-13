@@ -18,6 +18,9 @@ section numbers here.
 6. `tail -n`
 7. `sed -n 'A,Bp'`
 8. `cat -A` shows `\r` as `^M`. Then use `grep -n`.
+83. `diff -u OLD NEW`. `diff` gives the exit status 1 when the files are
+    different. This is not an error.
+84. `patch FILE < PATCH`. Test with `--dry-run` first.
 
 ## 3. find
 
@@ -45,6 +48,11 @@ section numbers here.
 20. `cut -d' ' -f1 | sort | uniq -c | sort -rn | head -n 5`
 21. `sort -t, -k4,4nr`
 22. `grep ' down$' FILE | tee FILE2`
+85. `cut -d, -f4`, then `paste -sd+` and `bc`. Skip the header first.
+86. `cut -d, -f1 | sort | uniq -u` (`-u`: only one time, `-d`: more than one time).
+87. Two keys: `sort -t, -k2,2 -k4,4nr`. Put `head -n 1` and the sorted
+    lines in `( ...; ... )`.
+88. `cut -d, -f1 --complement` or `cut -d, -f2-`.
 
 ## 6. sed
 

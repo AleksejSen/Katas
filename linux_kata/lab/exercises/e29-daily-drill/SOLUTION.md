@@ -22,6 +22,9 @@ wc -l < $L/access.log > $A/q5
 tail -n 20 $L/access.log > $A/q6
 sed -n '50,60p' $L/access.log > $A/q7       # or: head -n 60 ... | tail -n 11
 cat -A config/app.conf | grep -n '\^M\$$' | cut -d: -f1 > $A/q8   # cat -A shows \r as ^M
+diff -u config/site.conf config/site.conf.new > $A/q83   # exit status 1: the files are different
+patch --dry-run config/site.conf < $A/q83                # test first
+patch config/site.conf < $A/q83                          # q84
 
 # 3. find
 find project -type f -size +1M > $A/q9
@@ -45,6 +48,10 @@ tail -n +2 data/sales.csv | cut -d, -f2 | sort -u | tr a-z A-Z > $A/q19
 cut -d' ' -f1 $L/access.log | sort | uniq -c | sort -rn | head -n 5 > $A/q20
 tail -n +2 data/sales.csv | sort -t, -k4,4nr | head -n 3 > $A/q21
 grep ' down$' data/inventory.txt | tee $A/q22
+tail -n +2 data/sales.csv | cut -d, -f4 | paste -sd+ | bc > $A/q85
+tail -n +2 data/sales.csv | cut -d, -f1 | sort | uniq -u > $A/q86
+(head -n 1 data/sales.csv; tail -n +2 data/sales.csv | sort -t, -k2,2 -k4,4nr) > $A/q87
+cut -d, -f1 --complement data/sales.csv > $A/q88     # or: cut -d, -f2-
 
 # 6. sed
 sed -e '/^#/d' -e '/^$/d' config/app.conf > $A/q23

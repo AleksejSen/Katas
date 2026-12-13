@@ -53,8 +53,14 @@ tail -f file                # follow a file that grows; stop with Ctrl+C
 sed -n '50,60p' file        # lines 50 to 60
 wc -l < file                # number of lines, without the file name
 wc -c < file                # number of bytes
-diff -u old new             # differences, unified format
+diff -u old new > fix.patch # differences, unified format (exit status 1: different)
+patch --dry-run file < fix.patch   # test the patch, do not change the file
+patch file < fix.patch      # apply the patch to file
+patch -R file < fix.patch   # undo the patch
 ```
+
+`diff -u` marks removed lines with `-` and added lines with `+`.
+`patch` reads this format and makes the same changes (more in e25).
 
 ## 3. find (more in e10)
 
@@ -113,21 +119,56 @@ such as `2.4.1.7.3`.
 ```bash
 cut -d, -f2 file.csv          # field 2, separator ","
 cut -d' ' -f1 access.log      # field 1, separator space
-cut -d' ' -f2,5- access.log   # filed 2 and from 5 to the end
+cut -d' ' -f2,5- access.log   # field 2 and from 5 to the end
+cut -d, -f2 --complement f    # all fields, but not field 2
+cut -c1-5 file                # characters 1 to 5
+tr -s ' ' | cut -d' ' -f5     # many spaces: make them one space first
 tail -n +2 file.csv           # skip the header line
-sort file                     # text order; -r reverse; -u unique
+head -n 20 f | tail -n 10     # lines 11 to 20
+```
+
+`cut` uses one character as the separator. Two spaces make an empty field.
+For `ps` or `ls -l` output, use `tr -s ' '` first or `awk '{print $2}'`.
+
+```bash
+sort file                     # text order; -r reverse; -u unique; -f ignore case
 sort -n                       # numbers; -h: human sizes (2K 1M); -V: versions
 sort -t, -k4,4nr file.csv     # by field 4, numbers, highest first
+sort -t, -k2,2 -k4,4nr f      # by field 2, then by field 4 for equal values
+LC_ALL=C sort                 # byte order, fast and predictable
 uniq -c                       # count equal ADJACENT lines (sort first!)
-tr a-z A-Z                    # lowercase to uppercase; tr -d '\r' deletes characters
+uniq -d                       # only lines that occur more than once; -u: only one time
+wc -l < file                  # only the number of lines; -w words; -c bytes
+```
+
+`-k4,4` is "start at field 4, stop at field 4". Without `,4` the key
+continues to the end of the line.
+
+```bash
+tr a-z A-Z                    # lowercase to uppercase
+tr -d '\r'                    # delete characters (Windows line ends)
+tr ':' '\n' <<< "$PATH"       # one item on each line
+tr ',' '\t' < a.csv           # comma to TAB
+paste a b                     # line 1 of a, TAB, line 1 of b ...
+paste -sd, file               # all lines on one line: a,b,c
+paste -sd+ nums | bc          # 1+2+3, then bc calculates it
+bc -l <<< '10/3'              # decimals (bc uses whole numbers by default)
+echo 'scale=2; 10/3' | bc     # 3.33
 column -t -s,                 # align columns
 command | tee file            # show on the screen AND write to a file (tee -a: append)
+comm -12 a.sorted b.sorted    # lines in the two sorted files
 ```
 
 The "top N" pipeline. Learn it by heart:
 
 ```bash
 cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -n 5
+```
+
+Sort a CSV file, but keep the header on top:
+
+```bash
+(head -n 1 f.csv; tail -n +2 f.csv | sort -t, -k4,4n)
 ```
 
 ## 6. sed (more in e08)
@@ -160,7 +201,7 @@ awk -F, '{t[$2] += $4} END {for (k in t) print k, t[k]}' file.csv   # sum for ea
 awk 'NR > 1' file.csv                      # skip the header
 ```
 
-Without awk: `paste -sd+` joins the lines with `+`, and `bc` calculates the result.
+Without awk (see section 5): `paste -sd+` joins the lines with `+`, and `bc` calculates the result.
 
 ```bash
 cut -d' ' -f10 access.log | paste -sd+ | bc     # sum of field 10

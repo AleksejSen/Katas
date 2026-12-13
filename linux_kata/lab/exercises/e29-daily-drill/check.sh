@@ -35,6 +35,15 @@ check_output q5 "$(wc -l < "$LG/access.log")"                           "5 lines
 check_output q6 "$(tail -n 20 "$LG/access.log")"                        "6 last 20 lines"
 check_output q7 "$(sed -n '50,60p' "$LG/access.log")"                   "7 lines 50-60"
 check_output q8 "$(grep -n $'\r' "$O/config/app.conf" | cut -d: -f1)"   "8 line with a Windows line ending"
+if [[ -f $A/q83 ]] && grep -q '^@@' "$A/q83" \
+    && cp "$O/config/site.conf" "$T/site.conf" \
+    && TMPDIR=$T patch -s "$T/site.conf" < "$A/q83" &>/dev/null \
+    && cmp -s "$T/site.conf" "$O/config/site.conf.new"; then
+    pass "83 unified diff of site.conf and site.conf.new"
+else
+    fail "83 unified diff of site.conf and site.conf.new  (~/answers/$EX/q83 is not right yet)"
+fi
+ok cmp -s config/site.conf "$O/config/site.conf.new"                    -- "84 patch applied to config/site.conf"
 
 echo "3. find"
 cd "$O"
@@ -67,6 +76,10 @@ check_output q19 "$(tail -n +2 "$O/data/sales.csv" | cut -d, -f2 | sort -u | tr 
 check_output q20 "$(cut -d' ' -f1 "$LG/access.log" | sort | uniq -c | sort -rn | head -n5)" "20 top 5 IPs"
 check_output q21 "$(tail -n +2 "$O/data/sales.csv" | sort -t, -k4,4nr | head -n3)" "21 3 rows with the highest qty"
 check_output q22 "$(grep ' down$' "$O/data/inventory.txt")"             "22 hosts that are down"
+check_output q85 "$(tail -n +2 "$O/data/sales.csv" | cut -d, -f4 | paste -sd+ | bc)" "85 total qty"
+check_output q86 "$(tail -n +2 "$O/data/sales.csv" | cut -d, -f1 | sort | uniq -u)" "86 dates in only one row"
+check_output q87 "$(head -n 1 "$O/data/sales.csv"; tail -n +2 "$O/data/sales.csv" | sort -t, -k2,2 -k4,4nr)" "87 sorted by region and qty, header on top"
+check_output q88 "$(cut -d, -f2- "$O/data/sales.csv")"                 "88 sales.csv without the date column"
 
 echo "6. sed"
 conf_clean=$(grep -v '^#' "$O/config/app.conf" | grep -v '^$')
