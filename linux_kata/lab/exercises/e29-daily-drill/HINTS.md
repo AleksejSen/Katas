@@ -57,7 +57,8 @@ section numbers here.
 
 26. `awk -F, '{s[$2] += $4 * $5} END {for (r in s) print r, s[r]}'`, then
     `sort`. Skip the header first.
-27. `{s += $10} END {print s}`
+27. `{s += $10} END {print s}`, or without awk:
+    `cut -d' ' -f10 /var/log/kata-web/access.log | paste -sd+ | bc > $A/q27`
 28. `$9 == 500 {print $1, $7}`
 
 ## 8. Pipes and redirection

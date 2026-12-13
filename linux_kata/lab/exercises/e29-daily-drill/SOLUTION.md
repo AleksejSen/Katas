@@ -54,6 +54,7 @@ sed -nE 's/^[0-9-]+ ([0-9:]+) ERROR \[[a-z]+\] (.*)$/\1 \2/p' logs/app.log > $A/
 # 7. awk
 tail -n +2 data/sales.csv | awk -F, '{s[$2] += $4 * $5} END {for (r in s) print r, s[r]}' | sort > $A/q26
 awk '{s += $10} END {print s}' $L/access.log > $A/q27
+# or: cut -d' ' -f10 $L/access.log | paste -sd+ | bc > $A/q27
 awk '$9 == 500 {print $1, $7}' $L/access.log > $A/q28
 
 # 8. Pipes and redirection

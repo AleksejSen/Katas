@@ -160,6 +160,12 @@ awk -F, '{t[$2] += $4} END {for (k in t) print k, t[k]}' file.csv   # sum for ea
 awk 'NR > 1' file.csv                      # skip the header
 ```
 
+Without awk: `paste -sd+` joins the lines with `+`, and `bc` calculates the result.
+
+```bash
+cut -d' ' -f10 access.log | paste -sd+ | bc     # sum of field 10
+```
+
 ## 8. Pipes and redirection (more in e06)
 
 ```bash
