@@ -236,6 +236,8 @@ tar -tzf out.tar.gz                 # t = list the content
 tar -xzf out.tar.gz                 # x = extract here
 tar -xzf out.tar.gz -C /tmp         # extract into /tmp
 tar -xzf out.tar.gz path/in/archive # extract only one member
+tar -xzf out.tar.gz -C /tmp path/in/archive  # -C before the member: tar reads options in sequence
+tar -xzf out.tar.gz --strip-components=2 -C /tmp path/in/archive  # result: /tmp/archive, not /tmp/path/in/archive
 tar -czf out.tar.gz -C /parent name # archive paths start with name/
 gzip -k file / gunzip file.gz       # -k: keep the original
 zcat file.gz / zgrep text file.gz   # read without extracting

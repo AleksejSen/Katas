@@ -20,3 +20,12 @@
 17. `id -G` prints numbers, `id -nG` names.
 18. `sudo -l -U leo` lists leo's rules. The command is at the end of the
     rule line.
+19. `/etc/shells`. Remove the lines that start with `#`.
+20. Loop over `getent passwd`. Test field 7 with `[[ -x $shell ]]`.
+21. `grep dash /etc/shells` shows the path. Then do
+    `sudo chsh -s /usr/bin/dash mia`. Check with `getent passwd mia`.
+22. `chsh` or `usermod -s`, as root.
+23. Copy `/etc/skel` with `cp -rT`, then `chown -R` and `chmod 750` (or
+    700). Or use `mkhomedir_helper omar 0027`: without the umask argument,
+    others can read the home.
+24. `sudo chfn -f "Omar Olsson" omar`, or `usermod -c`.

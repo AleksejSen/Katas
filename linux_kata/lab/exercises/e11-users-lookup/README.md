@@ -2,17 +2,18 @@
 
 **Scenario:** an auditor asks: who has accounts on this machine? Who can
 log in? Who has admin rights? Which groups does each person really belong
-to? Answer with lookups only: **don't change any account** (challenge 01
-covers creating and changing them).
+to? In part 1, use lookups only: **don't change any account**. In part 2,
+repair the problems that the audit found (challenge 01 covers creating
+accounts).
 
 Practice files: none · Answers: `~/answers/e11/`
 
 The setup created the groups `e11devs`, `e11ops`, `e11audit` and the users
-`kate`, `leo`, `mia`, `nina` and `svc-backup`.
+`kate`, `leo`, `mia`, `nina`, `omar` and `svc-backup`.
 
 ---
 
-## Tasks
+## Part 1: look up (do not change anything)
 
 1. Every **username** on the system, sorted → `q1`.
 2. The **number of groups** on the system → `q2`.
@@ -44,5 +45,21 @@ The setup created the groups `e11devs`, `e11ops`, `e11audit` and the users
     root? Ask sudo itself (as yourself, you can list another user's
     rights), and save the full path of the command with its arguments
     → `q18`.
+
+## Part 2: repair and adjust accounts
+
+Do part 1 first: some part 1 answers show the accounts before these changes.
+You need `sudo` for the changes. Read section 8 of `kata learn e11` first.
+
+19. Which shells does the system accept as **valid login shells**? Save
+    the list without comment lines → `q19`.
+20. Which accounts have a login shell that **does not exist** on disk?
+    These users cannot log in. Usernames, one per line → `q20`.
+21. mia wants **dash** as her login shell. Change it with `chsh`.
+22. omar cannot log in. Give him `/bin/bash` as his login shell.
+23. omar also has **no home directory**. Make `/home/omar` with the
+    default files from `/etc/skel`. omar must own it, and other users must
+    not have access to it.
+24. omar's full name is wrong. Change it to `Omar Olsson`.
 
 When you are done: `kata check e11`. Stuck? `kata hint e11`.

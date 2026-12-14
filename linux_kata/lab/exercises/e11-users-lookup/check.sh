@@ -32,4 +32,17 @@ check_output q16 22                                                  "16 ssh por
 check_output q17 "$(id -G kate | tr ' ' '\n' | sort -n)"             "17 kate's GIDs"
 check_cmd    q18 '^[[:space:]]*(\(root\)[[:space:]]+)?(NOPASSWD:[[:space:]]*)?/usr/bin/systemctl restart nginx[[:space:]]*$' "18 leo's sudo command"
 
+
+# part 2: repairs
+check_output q19 "$(grep -v '^#' /etc/shells)"                       "19 valid login shells"
+check_list   q20 omar                                                "20 accounts whose shell is missing"
+sh_of() { getent passwd "$1" | cut -d: -f7; }
+ok grep -qE '^(/usr)?/bin/dash$' <<< "$(sh_of mia)"   -- "21 mia's shell is dash"
+ok test "$(sh_of omar)" = /bin/bash                  -- "22 omar's shell is /bin/bash"
+ok test "$(stat -c %U:%G /home/omar 2>/dev/null)" = omar:omar -- "23 /home/omar exists and omar owns it"
+ok test -f /home/omar/.bashrc -a -f /home/omar/.profile -- "23 /home/omar has the /etc/skel files"
+ok test "$(stat -c %U /home/omar/.bashrc 2>/dev/null)" = omar -- "23 omar owns the files in his home"
+ok test "$(( 0$(stat -c %a /home/omar 2>/dev/null || echo 777) & 07 ))" = 0 -- "23 others have no access to /home/omar"
+ok test "$(getent passwd omar | cut -d: -f5 | cut -d, -f1)" = "Omar Olsson" -- "24 omar's full name"
+
 finish

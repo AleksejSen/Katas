@@ -1,7 +1,8 @@
 # Learn: looking up users, groups and other system databases
 
 Challenge 01's guide (`kata learn 1`) shows how to **change** accounts.
-This one is about **reading** them quickly and correctly.
+This one is about **reading** them quickly and correctly. Section 8 shows
+how to change a login shell and how to repair a broken account.
 
 ---
 
@@ -156,6 +157,125 @@ sudo cat /etc/sudoers
 sudo ls /etc/sudoers.d/  # drop-in rules: check these too in an audit
 ```
 
+## 8. Change the login shell and repair accounts
+
+### Valid shells: `/etc/shells`
+
+`/etc/shells` is the list of permitted login shells. `chsh` refuses a
+shell that is not in it (root can override with a warning).
+
+```bash
+cat /etc/shells                 # all valid login shells
+grep -v '^#' /etc/shells        # without comment lines
+chsh -l                         # same list (util-linux chsh only; Ubuntu chsh has no -l)
+```
+
+When you install a new shell, the package adds it to `/etc/shells`:
+
+```bash
+sudo apt install zsh            # adds /bin/zsh and /usr/bin/zsh to /etc/shells
+command -v zsh                  # full path of the shell, use this in chsh
+```
+
+### Change the login shell: `chsh` and `usermod -s`
+
+```bash
+chsh -s /usr/bin/zsh            # your own shell (asks for YOUR password)
+sudo chsh -s /usr/bin/zsh kate  # shell of a different user
+sudo usermod -s /bin/bash kate  # same change, with usermod
+getent passwd kate | cut -d: -f7   # check: field 7
+```
+
+The change applies at the **next login**. `$SHELL` in the current session
+still shows the old shell. To use the new shell now, start it: `exec zsh`.
+
+| Shell | Use |
+|---|---|
+| `/bin/bash`, `/usr/bin/zsh`, `/bin/dash`, `/usr/bin/fish` | interactive login |
+| `/usr/sbin/nologin` | no login, prints "This account is currently not available" |
+| `/bin/false` | no login, no message |
+
+### Change the full name and other GECOS fields: `chfn`
+
+```bash
+chfn                                  # your own fields, interactive
+sudo chfn -f "Kate Karlsson" kate     # full name
+sudo chfn -r "Room 5" -w 555-0199 kate   # room, work phone
+sudo usermod -c "Kate Karlsson" kate  # replaces ALL of field 5
+```
+
+### Repair: the shell does not exist
+
+Symptom: the login stops at once, or `su - kate` shows
+`su: failed to execute /bin/zsh: No such file or directory`. Usually the
+shell package was removed, or the path has a typo.
+
+```bash
+getent passwd kate | cut -d: -f7          # which shell is set?
+ls -l /bin/zsh                            # does it exist?
+
+# find all accounts whose shell is missing
+getent passwd | while IFS=: read -r user _ _ _ _ _ shell; do
+    [[ -x $shell ]] || echo "$user  $shell"
+done
+
+sudo usermod -s /bin/bash kate            # repair: set a shell that exists
+sudo su -s /bin/bash - kate               # or log in with a different shell, one time
+```
+
+Caution: if YOUR shell is broken, you cannot open a terminal to repair it.
+Before you change your own shell, keep a second root session open.
+Then use `sudo` from that session, or a recovery console, to set a good
+shell.
+
+### Repair: the home directory is missing
+
+Symptom: `Could not chdir to home directory /home/kate`, and the session
+starts in `/`. The cause is usually `useradd` without `-m`.
+
+```bash
+getent passwd kate | cut -d: -f6          # where must the home be?
+sudo mkhomedir_helper kate 0027           # makes it from /etc/skel; 0027 = umask, gives mode 750
+
+# or by hand
+sudo cp -rT /etc/skel /home/kate          # -T: copy the contents, also dot files
+sudo chown -R kate:kate /home/kate        # the user must own it
+sudo chmod 750 /home/kate                 # others: no access
+```
+
+Note: `cp -r /etc/skel/* /home/kate` does not copy dot files such as
+`.bashrc`, because `*` does not match them.
+
+### Repair: the home directory is in the wrong place
+
+```bash
+sudo usermod -d /data/kate -m kate        # set the new path and move the files
+sudo usermod -d /data/kate kate           # set the path only (the files are already there)
+```
+
+### Repair: a user lost a group, or `sudo` stopped working
+
+`usermod -G` without `-a` replaces all supplementary groups. If an admin
+loses `sudo`, use a different admin account, `su -` (root password) or
+a recovery console:
+
+```bash
+su -                                      # root shell, needs the root password
+usermod -aG sudo alex                     # put the group back
+```
+
+### Check the account files: `pwck`, `grpck`, `vipw`
+
+```bash
+sudo pwck -r      # read-only check of /etc/passwd and /etc/shadow (missing homes, bad lines)
+sudo grpck -r     # same check for /etc/group and /etc/gshadow
+sudo vipw         # edit /etc/passwd with a lock (vipw -s: /etc/shadow)
+sudo vigr         # edit /etc/group with a lock
+```
+
+Caution: do not edit `/etc/passwd` with a normal editor while users log in
+or change passwords. `vipw` and `vigr` lock the file and prevent damage.
+
 ## Cheat sheet
 
 **Look up**
@@ -200,3 +320,17 @@ sudo ls /etc/sudoers.d/  # drop-in rules: check these too in an audit
 | `who` / `w` | logged in now |
 | `last` | login history |
 | `lastlog` | last login per user |
+
+**Change and repair**
+
+| Command | Does |
+|---|---|
+| `cat /etc/shells` | valid login shells |
+| `chsh -s SHELL [user]` | change login shell |
+| `usermod -s SHELL user` | same, with usermod |
+| `chfn -f "Name" user` | change full name |
+| `mkhomedir_helper user 0027` | make a missing home from `/etc/skel`, mode 750 |
+| `cp -rT /etc/skel DIR` | copy skel, also dot files |
+| `usermod -d DIR -m user` | move home directory |
+| `pwck -r` / `grpck -r` | check account files |
+| `vipw` / `vigr` | edit passwd / group with a lock |

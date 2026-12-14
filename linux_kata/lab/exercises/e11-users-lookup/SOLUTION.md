@@ -27,4 +27,18 @@ getent services ssh | awk '{print $2}' | cut -d/ -f1          > $A/q16
 id -G kate | tr ' ' '\n' | sort -n                             > $A/q17
 sudo -l -U leo                                                 # (root) NOPASSWD: /usr/bin/systemctl restart nginx
 echo '/usr/bin/systemctl restart nginx'                        > $A/q18
+
+# part 2
+grep -v '^#' /etc/shells                                       > $A/q19
+getent passwd | while IFS=: read -r user _ _ _ _ _ shell; do
+    [[ -x $shell ]] || echo "$user"
+done                                                           > $A/q20
+
+sudo chsh -s /usr/bin/dash mia          # the path that /etc/shells lists
+sudo usermod -s /bin/bash omar          # or: sudo chsh -s /bin/bash omar
+sudo cp -rT /etc/skel /home/omar        # -T: copy the contents, also dot files
+sudo chown -R omar:omar /home/omar
+sudo chmod 750 /home/omar
+sudo chfn -f "Omar Olsson" omar         # or: sudo usermod -c "Omar Olsson" omar
+getent passwd omar                      # omar:x:2005:2005:Omar Olsson:/home/omar:/bin/bash
 ```

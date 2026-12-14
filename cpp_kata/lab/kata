@@ -68,6 +68,25 @@ setup_work() {
     printf '%s\n' -std=c++23 -Wall -Wextra -Wno-missing-field-initializers "-I$LAB/lib" "-I$w" > "$w/compile_flags.txt"
 }
 
+# write_compile_commands <work> <srcs...>: write compile_commands.json for
+# clangd with the same flags as the build.
+write_compile_commands() {
+    local w=$1 src a sep="" args=""; shift
+    for a in "$CXX" "${STD_FLAGS[@]}"; do
+        a=${a//\\/\\\\}; args+="$sep\"${a//\"/\\\"}\""; sep=", "
+    done
+    {
+        echo "["
+        sep=""
+        for src in "$@"; do
+            printf '%s  {"directory": "%s", "file": "%s", "arguments": [%s, "-c", "%s"]}' \
+                "$sep" "$w" "$src" "$args" "$src"
+            sep=$',\n'
+        done
+        printf '\n]\n'
+    } > "$w/compile_commands.json"
+}
+
 # build_main <dir> <work> [files...]: compile main.cpp (and task.cpp) or the
 # given files with the check flags. The program is <work>/.build/main.
 build_main() {
@@ -96,6 +115,7 @@ build_main() {
     W=$w
     source "$LAB/lib/flags.sh"
     mkdir -p "$w/.build"
+    write_compile_commands "$w" "${srcs[@]}"
     echo "Building: ${srcs[*]#"$w/"}"
     if "$CXX" "${STD_FLAGS[@]}" "${SAN_FLAGS[@]}" -fdiagnostics-color=always \
             "${srcs[@]}" -o "$w/.build/main"; then

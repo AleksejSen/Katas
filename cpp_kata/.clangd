@@ -1,5 +1,6 @@
 CompileFlags:
-  # Use the exact flags from the CMake build (run `make build` once)
-  CompilationDatabase: katas/build
+  # clangd finds the nearest compile_commands.json:
+  #   katas/       -> katas/build/compile_commands.json (written by `make build`)
+  #   lab/work/eN/ -> written by `make build N` (compile_flags.txt before that)
   # Fallback/consistency: the project is C++23
   Add: [-std=c++23]
